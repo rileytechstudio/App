@@ -415,13 +415,13 @@
       filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.09));
     }
 
-    /* Universal Apple Liquid Glass Header Button - Rebranded Berry Liquid Glass */
+    /* Universal Apple Liquid Glass Header Button - Secondary Gray (#ecebee) with Darker Translucent Opacity Gradient */
     .header-glass-btn {
-      background: linear-gradient(145deg, rgba(148, 18, 98, 0.92) 0%, rgba(123, 3, 80, 0.90) 50%, rgba(99, 2, 64, 0.94) 100%) !important;
+      background: linear-gradient(145deg, rgba(236, 235, 238, 0.78) 0%, rgba(214, 212, 220, 0.84) 52%, rgba(190, 188, 198, 0.88) 100%) !important;
       backdrop-filter: blur(24px) saturate(190%) !important;
       -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.40) !important;
-      box-shadow: 0 6px 18px rgba(78, 4, 52, 0.40), 0 2px 6px rgba(0, 0, 0, 0.16), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.35) !important;
+      border: 1.5px solid rgba(75, 75, 75, 0.34) !important;
+      box-shadow: 0 6px 18px rgba(55, 91, 114, 0.24), 0 2px 6px rgba(0, 0, 0, 0.16), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 3px 0 rgba(0, 0, 0, 0.14) !important;
       border-radius: 50% !important;
       cursor: pointer !important;
       padding: 0 !important;
@@ -439,10 +439,10 @@
     }
 
     .header-glass-btn:hover {
-      background: linear-gradient(145deg, rgba(170, 25, 114, 0.95) 0%, rgba(142, 6, 92, 0.94) 50%, rgba(114, 3, 74, 0.96) 100%) !important;
-      border-color: rgba(255, 255, 255, 0.65) !important;
+      background: linear-gradient(145deg, rgba(242, 241, 244, 0.85) 0%, rgba(224, 222, 228, 0.88) 52%, rgba(202, 200, 210, 0.92) 100%) !important;
+      border-color: rgba(75, 75, 75, 0.48) !important;
       transform: scale(1.08) !important;
-      box-shadow: 0 8px 24px rgba(78, 4, 52, 0.50), 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.75), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.35) !important;
+      box-shadow: 0 8px 24px rgba(55, 91, 114, 0.28), 0 3px 8px rgba(0, 0, 0, 0.18), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -2px 3px 0 rgba(0, 0, 0, 0.14) !important;
     }
 
     .header-glass-btn.home-setting-btn:hover {
@@ -451,23 +451,23 @@
 
     .header-glass-btn:active,
     .header-glass-btn.home-setting-btn:active {
-      background: linear-gradient(145deg, rgba(110, 2, 72, 0.95) 0%, rgba(88, 2, 58, 0.96) 100%) !important;
+      background: linear-gradient(145deg, rgba(204, 202, 210, 0.90) 0%, rgba(180, 178, 188, 0.94) 100%) !important;
       transform: scale(0.94) !important;
-      box-shadow: 0 3px 10px rgba(78, 4, 52, 0.30), inset 0 1px 1px 0 rgba(255, 255, 255, 0.40) !important;
+      box-shadow: 0 3px 10px rgba(55, 91, 114, 0.18), inset 0 1px 1px 0 rgba(255, 255, 255, 0.55) !important;
     }
 
     .header-glass-btn svg {
       width: 52% !important;
       height: 52% !important;
-      fill: #ffffff !important;
-      color: #ffffff !important;
+      fill: #7b0050 !important;
+      color: #7b0050 !important;
       display: block !important;
       pointer-events: none !important;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)) !important;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55)) !important;
     }
 
     .header-glass-btn svg path {
-      fill: #ffffff !important;
+      fill: #7b0050 !important;
     }
 
     .screen-content {
@@ -623,33 +623,96 @@
       width: 100%;
       gap: 24px;
       margin: auto 0;
-      /* Counteract the asymmetric 10px / 421px drop shadow baked into card PNGs to align to screen midline */
-      transform: translateX(8px);
+      /* Centered symmetric liquid glass cards */
+      transform: none;
     }
 
     .card-btn {
-      background: transparent;
-      border: none;
+      background: linear-gradient(145deg, rgba(148, 12, 98, 0.88) 0%, rgba(123, 0, 80, 0.86) 52%, rgba(95, 0, 62, 0.92) 100%) !important;
+      backdrop-filter: blur(24px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+      border: 1.5px solid rgba(189, 217, 234, 0.55) !important;
+      box-shadow: 0 12px 28px rgba(72, 0, 46, 0.38), 0 3px 8px rgba(0, 0, 0, 0.16), inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 3px 0 rgba(0, 0, 0, 0.34), inset 0 0 12px rgba(189, 217, 234, 0.18) !important;
+      border-radius: 28px !important;
       outline: none;
       cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
-      display: block;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      aspect-ratio: 2.24 / 1;
       max-width: 462px;
       width: 100%;
-      padding: 0 !important;
+      padding: 12px 20px !important;
       margin: 0 !important;
       box-sizing: border-box !important;
-      line-height: 0 !important;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 46% 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(189, 217, 234, 0.10) 55%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      border-radius: inherit;
     }
 
     .card-btn:hover {
-      transform: scale(1.035);
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.22));
+      background: linear-gradient(145deg, rgba(166, 20, 112, 0.92) 0%, rgba(138, 6, 92, 0.90) 52%, rgba(108, 0, 72, 0.95) 100%) !important;
+      border-color: rgba(255, 255, 255, 0.72) !important;
+      transform: translateY(-2px) scale(1.035) !important;
+      box-shadow: 0 14px 34px rgba(72, 0, 46, 0.48), 0 4px 10px rgba(0, 0, 0, 0.22), inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.80), inset 0 -2px 3px 0 rgba(0, 0, 0, 0.34), inset 0 0 14px rgba(189, 217, 234, 0.24) !important;
     }
 
     .card-btn:active {
-      transform: scale(0.96);
-      filter: brightness(0.96);
+      background: linear-gradient(145deg, rgba(108, 0, 70, 0.94) 0%, rgba(84, 0, 54, 0.96) 100%) !important;
+      transform: translateY(1px) scale(0.96) !important;
+      box-shadow: 0 5px 14px rgba(72, 0, 46, 0.30), inset 0 1px 1px 0 rgba(255, 255, 255, 0.40) !important;
+    }
+
+    .card-btn-label {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: clamp(20px, 2.5vw, 30px);
+      line-height: 1.15;
+      letter-spacing: 0.4px;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card-btn-watermark {
+      position: absolute;
+      right: -6%;
+      bottom: -14%;
+      height: 112%;
+      width: auto;
+      color: rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      transform: rotate(-14deg);
+    }
+
+    #portraitGrid .card-btn {
+      border-radius: 20px !important;
+      padding: 8px 12px !important;
+    }
+
+    #portraitGrid .card-btn-label {
+      font-size: 16px;
+    }
+
+    #portraitGrid .card-btn-watermark {
+      right: -8%;
+      bottom: -16%;
+      height: 108%;
     }
 
     .card-btn img {
@@ -13903,19 +13966,38 @@
                 <div class="home-main-cards">
                   <div class="grid-row-top">
                     <button class="card-btn" onclick="goToAnatomyExplorer()" style="width: 396px;">
-                      <img src="assets/Anatomy Explorer.png" alt="Anatomy Explorer" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 14a6 6 0 1 1 8 6l18 18a6 6 0 1 1-6 8 6 6 0 1 1-8-6L12 22a6 6 0 1 1 6-8z"/>
+                      </svg>
+                      <span class="card-btn-label">Anatomy Explorer</span>
                     </button>
                     <button class="card-btn" onclick="openSheet('Gallery')" style="width: 396px;">
-                      <img src="assets/Gallery.png" alt="Gallery" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="10" y="14" width="44" height="36" rx="6"/>
+                        <circle cx="24" cy="27" r="4"/>
+                        <path d="M14 44l12-12 9 9 7-7 10 10"/>
+                      </svg>
+                      <span class="card-btn-label">Gallery</span>
                     </button>
                   </div>
 
                   <div class="grid-row-mid">
                     <button class="card-btn" onclick="goToGames()" style="width: 396px;">
-                      <img src="assets/Games.png" alt="Games" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="8" y="18" width="48" height="28" rx="14"/>
+                        <path d="M20 26v12M14 32h12"/>
+                        <circle cx="42" cy="28" r="2.2" fill="currentColor"/>
+                        <circle cx="48" cy="34" r="2.2" fill="currentColor"/>
+                      </svg>
+                      <span class="card-btn-label">Games</span>
                     </button>
                     <button class="card-btn" onclick="goToPreparations()" style="width: 396px;">
-                      <img src="assets/Preparations.png" alt="Preparations" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="14" y="14" width="36" height="40" rx="6"/>
+                        <path d="M24 14v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>
+                        <path d="M32 27v14M25 34h14"/>
+                      </svg>
+                      <span class="card-btn-label">Preparations</span>
                     </button>
                   </div>
                 </div>
@@ -13927,18 +14009,37 @@
                 <div class="portrait-grid-cards">
                   <div class="portrait-grid-row">
                     <button class="card-btn" onclick="goToAnatomyExplorer()" style="width: 156px;">
-                      <img src="assets/Anatomy Explorer.png" alt="Anatomy Explorer" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 14a6 6 0 1 1 8 6l18 18a6 6 0 1 1-6 8 6 6 0 1 1-8-6L12 22a6 6 0 1 1 6-8z"/>
+                      </svg>
+                      <span class="card-btn-label">Anatomy Explorer</span>
                     </button>
                     <button class="card-btn" onclick="openSheet('Gallery')" style="width: 156px;">
-                      <img src="assets/Gallery.png" alt="Gallery" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="10" y="14" width="44" height="36" rx="6"/>
+                        <circle cx="24" cy="27" r="4"/>
+                        <path d="M14 44l12-12 9 9 7-7 10 10"/>
+                      </svg>
+                      <span class="card-btn-label">Gallery</span>
                     </button>
                   </div>
                   <div class="portrait-grid-row">
                     <button class="card-btn" onclick="goToGames()" style="width: 156px;">
-                      <img src="assets/Games.png" alt="Games" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="8" y="18" width="48" height="28" rx="14"/>
+                        <path d="M20 26v12M14 32h12"/>
+                        <circle cx="42" cy="28" r="2.2" fill="currentColor"/>
+                        <circle cx="48" cy="34" r="2.2" fill="currentColor"/>
+                      </svg>
+                      <span class="card-btn-label">Games</span>
                     </button>
                     <button class="card-btn" onclick="goToPreparations()" style="width: 156px;">
-                      <img src="assets/Preparations.png" alt="Preparations" decoding="async" />
+                      <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="14" y="14" width="36" height="40" rx="6"/>
+                        <path d="M24 14v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>
+                        <path d="M32 27v14M25 34h14"/>
+                      </svg>
+                      <span class="card-btn-label">Preparations</span>
                     </button>
                   </div>
                 </div>
@@ -18685,7 +18786,7 @@
         'older-boy': 'OlderBoy',
         'older-girl': 'OlderGirl'
       };
-      const charAssetSuffix = charAssetSuffixMap[charId] || 'YoungerBoy';
+      const charAssetSuffix = charAssetSuffixMap[selectedAnatomyCharacter] || 'YoungerBoy';
 
       const muscularImg = document.getElementById('anatomyExplorationMuscularImg');
       if (muscularImg) {
@@ -25377,9 +25478,7 @@
         const portraitCards = document.querySelector('.portrait-grid-cards');
         if (portraitCards) {
           portraitCards.style.gap = '14px';
-          // Counteract the 10px / 421px asymmetric drop-shadow in the PNG assets:
-          const shadowOffset = Math.round(cardW * (10 / 421));
-          portraitCards.style.transform = 'translateX(' + shadowOffset + 'px)';
+          portraitCards.style.transform = 'none';
         }
         const portraitBottom = document.querySelector('.portrait-grid-bottom');
         if (portraitBottom) {
@@ -25429,9 +25528,7 @@
         if (mainCards) {
           const vRowGap = Math.min(Math.max(availH * 0.045, 18), 32);
           mainCards.style.gap = vRowGap + 'px';
-          // Counteract the 10px / 421px asymmetric drop-shadow in the PNG assets so visible card bodies center on true screen midline
-          const shadowOffset = Math.round(cardW * (10 / 421));
-          mainCards.style.transform = 'translateX(' + shadowOffset + 'px)';
+          mainCards.style.transform = 'none';
         }
 
         const bottomRow = document.querySelector('.grid-row-bottom');

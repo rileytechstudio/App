@@ -31,18 +31,99 @@ public struct CategoryCardButton: View {
     }
     
     public var body: some View {
+        let cardHeight = width / AppTheme.cardAspectRatio
+        let cornerRadius = min(max(cardHeight * 0.24, 16), 28)
+        let fontSize = min(max(cardHeight * 0.20, 14), 28)
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        
         Button(action: {
             HapticManager.shared.buttonTap()
             action()
         }) {
-            Image(imageName)
-                .resizable()
-                .aspectRatio(AppTheme.cardAspectRatio, contentMode: .fit)
-                .frame(width: width)
+            ZStack {
+                // Berry (#7b0050) Liquid Glass Base
+                shape
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color(red: 148/255, green: 12/255, blue: 98/255).opacity(0.88),
+                                Color(red: 123/255, green: 0/255, blue: 80/255).opacity(0.86),
+                                Color(red: 95/255, green: 0/255, blue: 62/255).opacity(0.92)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .background(.ultraThinMaterial, in: shape)
+                
+                // Top Specular Highlight Sheen with #bdd9ea Rim Tint
+                shape
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(0.24),
+                                Color(red: 189/255, green: 217/255, blue: 234/255).opacity(0.10),
+                                Color.clear
+                            ],
+                            startPoint: .top,
+                            endPoint: .center
+                        )
+                    )
+                
+                // Specular Glass Border (#bdd9ea + White Rim)
+                shape
+                    .stroke(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(0.68),
+                                Color(red: 189/255, green: 217/255, blue: 234/255).opacity(0.45)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1.5
+                    )
+                
+                // Subtle Low-Opacity Watermark Motif
+                Image(systemName: watermarkSymbol)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(height: cardHeight * 0.85)
+                    .foregroundColor(Color.white.opacity(0.07))
+                    .rotationEffect(.degrees(-14))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    .offset(x: width * 0.04, y: cardHeight * 0.12)
+                    .clipShape(shape)
+                
+                Text(title)
+                    .font(.custom("Arial-BoldMT", size: fontSize))
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.75)
+                    .padding(.horizontal, max(width * 0.08, 12))
+                    .shadow(color: Color.black.opacity(0.35), radius: 2, x: 0, y: 1)
+            }
+            .frame(width: width, height: cardHeight)
+            .shadow(color: Color(red: 68/255, green: 12/255, blue: 48/255).opacity(0.36), radius: 12, x: 0, y: 6)
+            .shadow(color: Color.black.opacity(0.14), radius: 4, x: 0, y: 2)
         }
         .buttonStyle(BouncyButtonStyle())
         .accessibilityLabel(Text(title))
         .accessibilityHint(Text("Opens \(title)"))
+    }
+    
+    private var watermarkSymbol: String {
+        let lower = title.lowercased()
+        if lower.contains("anatomy") {
+            return "figure.stand"
+        } else if lower.contains("gallery") {
+            return "photo.on.rectangle.angled"
+        } else if lower.contains("game") {
+            return "gamecontroller.fill"
+        } else {
+            return "cross.case.fill"
+        }
     }
 }
 
@@ -146,8 +227,9 @@ public struct HeaderIconButton: View {
                     .fill(
                         LinearGradient(
                             colors: [
-                                Color.white.opacity(0.88),
-                                Color.white.opacity(0.74)
+                                Color(red: 236/255, green: 235/255, blue: 238/255).opacity(0.78),
+                                Color(red: 214/255, green: 212/255, blue: 220/255).opacity(0.84),
+                                Color(red: 190/255, green: 188/255, blue: 198/255).opacity(0.88)
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -159,8 +241,8 @@ public struct HeaderIconButton: View {
                     .stroke(
                         LinearGradient(
                             colors: [
-                                Color.white.opacity(0.85),
-                                Color.white.opacity(0.55)
+                                Color(red: 75/255, green: 75/255, blue: 75/255).opacity(0.32),
+                                Color(red: 55/255, green: 91/255, blue: 114/255).opacity(0.42)
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -172,12 +254,12 @@ public struct HeaderIconButton: View {
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: size * 0.50, height: size * 0.50)
-                    .foregroundColor(Color(red: 0.22, green: 0.21, blue: 0.23))
-                    .shadow(color: Color.white.opacity(0.4), radius: 0, x: 0, y: 1)
+                    .foregroundColor(Color(red: 123/255, green: 0/255, blue: 80/255))
+                    .shadow(color: Color.white.opacity(0.55), radius: 0, x: 0, y: 1)
             }
             .frame(width: size, height: size)
-            .shadow(color: Color(red: 28/255, green: 14/255, blue: 56/255).opacity(0.18), radius: 8, x: 0, y: 4)
-            .shadow(color: Color.black.opacity(0.08), radius: 3, x: 0, y: 1)
+            .shadow(color: Color(red: 55/255, green: 91/255, blue: 114/255).opacity(0.22), radius: 8, x: 0, y: 4)
+            .shadow(color: Color.black.opacity(0.14), radius: 3, x: 0, y: 1)
         }
         .buttonStyle(BouncyButtonStyle(scaleAmount: 0.92))
         .accessibilityLabel(Text(title))
