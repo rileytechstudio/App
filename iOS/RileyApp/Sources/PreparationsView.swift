@@ -32,6 +32,7 @@ public struct PreparationsView: View {
     @State private var isShowingIVGame: Bool = false
     @State private var isShowingMRIScreen: Bool = false
     @State private var isShowingNGTubeScreen: Bool = false
+    @State private var isShowingBurnDressingScreen: Bool = false
     
     public enum RibbonTab {
         case procedures
@@ -201,6 +202,18 @@ public struct PreparationsView: View {
                     }
                 })
             }
+            .fullScreenCover(isPresented: $isShowingBurnDressingScreen) {
+                BurnDressingProcedureView(onDismiss: {
+                    isShowingBurnDressingScreen = false
+                }, onBackToHome: {
+                    isShowingBurnDressingScreen = false
+                    if let onBackToHome = onBackToHome {
+                        onBackToHome()
+                    } else {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                })
+            }
             .fullScreenCover(isPresented: $isShowingMRIScreen) {
                 MRIProcedureView(onDismiss: {
                     isShowingMRIScreen = false
@@ -211,6 +224,18 @@ public struct PreparationsView: View {
                     isShowingNGTubeScreen = false
                 }, onBackToHome: {
                     isShowingNGTubeScreen = false
+                    if let onBackToHome = onBackToHome {
+                        onBackToHome()
+                    } else {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                })
+            }
+            .fullScreenCover(isPresented: $isShowingBurnDressingScreen) {
+                BurnDressingProcedureView(onDismiss: {
+                    isShowingBurnDressingScreen = false
+                }, onBackToHome: {
+                    isShowingBurnDressingScreen = false
                     if let onBackToHome = onBackToHome {
                         onBackToHome()
                     } else {
@@ -275,6 +300,8 @@ public struct PreparationsView: View {
                                 isShowingMRIScreen = true
                             } else if item.id == "ng-tube" {
                                 isShowingNGTubeScreen = true
+                            } else if item.id == "burn-dressing" {
+                                isShowingBurnDressingScreen = true
                             } else {
                                 selectedProcedure = item
                             }

@@ -39,7 +39,7 @@ public struct GamesView: View {
             
             ZStack(alignment: .top) {
                 // Base background color
-                AppTheme.primaryPurple
+                Color(red: 244 / 255, green: 244 / 255, blue: 244 / 255)
                     .ignoresSafeArea()
                 
                 // Animated Scrolling Background Pattern Layer
@@ -89,13 +89,16 @@ public struct GamesView: View {
     
     // MARK: - Animated Scrolling Background Pattern
     private func scrollingPatternLayer(size: CGSize) -> some View {
-        GeometryReader { _ in
+        let diag = hypot(size.width, size.height)
+        return GeometryReader { _ in
             if let pattern = UIImage(named: "GamesBackgroundPattern") {
                 Image(uiImage: pattern)
                     .resizable(resizingMode: .tile)
-                    .frame(width: size.width + 1366, height: size.height + 1024)
+                    .frame(width: diag + 780, height: diag + 780)
                     .offset(x: patternOffset.x, y: patternOffset.y)
-                    .opacity(0.475)
+                    .rotationEffect(.degrees(-15.26))
+                    .frame(width: size.width, height: size.height)
+                    .opacity(1.0)
                     .allowsHitTesting(false)
             }
         }
@@ -103,9 +106,9 @@ public struct GamesView: View {
     }
     
     private func startSlowBackgroundScroll() {
-        withAnimation(.linear(duration: 74).repeatForever(autoreverses: false)) {
-            // Smooth continuous drift matching exact angle and speed (23 px/s)
-            patternOffset = CGPoint(x: -1366, y: 1024)
+        withAnimation(.linear(duration: 42).repeatForever(autoreverses: false)) {
+            // Smooth continuous drift matching exact angle and speed
+            patternOffset = CGPoint(x: -780, y: 780)
         }
     }
     

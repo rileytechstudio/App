@@ -26,8 +26,8 @@ public struct SettingsView: View {
         GeometryReader { proxy in
             let isLandscape = proxy.size.width > proxy.size.height
             ZStack(alignment: .top) {
-                // Base background color #f5f7f7
-                Color(hex: "f5f7f7")
+                // Base background color #f4f4f4
+                Color(hex: "f4f4f4")
                     .ignoresSafeArea()
                 
                 // Animated Scrolling Gear Background Pattern carried up to top of screen
@@ -62,16 +62,14 @@ public struct SettingsView: View {
                             
                             // Card 1: Voice Assistant
                             settingsCard(
-                                titleImageName: "SettingsTitleVoiceAssistant",
-                                fallbackTitle: "VOICE ASSISTANT",
+                                title: "Voice Assistant",
                                 description: "Read text and descriptions out loud automatically",
                                 isOn: $voiceAssistantEnabled
                             )
                             
                             // Card 2: Haptics
                             settingsCard(
-                                titleImageName: "SettingsTitleHaptics",
-                                fallbackTitle: "HAPTICS",
+                                title: "Haptics",
                                 description: "Vibrations & taps when pressing buttons",
                                 isOn: $hapticsEnabled
                             ) { newValue in
@@ -82,8 +80,7 @@ public struct SettingsView: View {
                             
                             // Card 3: Sound Effects (Replacing Language)
                             settingsCard(
-                                titleImageName: "SettingsTitleSoundEffects",
-                                fallbackTitle: "SOUND EFFECTS",
+                                title: "Sound Effects",
                                 description: "Play sound effects and audio feedback throughout the app",
                                 isOn: $soundEffectsEnabled
                             ) { _ in
@@ -117,7 +114,7 @@ public struct SettingsView: View {
                     .resizable(resizingMode: .tile)
                     .frame(width: size.width + 650, height: size.height + 650)
                     .offset(x: patternOffset.x, y: patternOffset.y)
-                    .opacity(0.95)
+                    .opacity(0.6)
                     .allowsHitTesting(false)
             }
         }
@@ -133,28 +130,21 @@ public struct SettingsView: View {
     
     // MARK: - Settings Card View
     private func settingsCard(
-        titleImageName: String,
-        fallbackTitle: String,
+        title: String,
         description: String,
         isOn: Binding<Bool>,
         onChange: ((Bool) -> Void)? = nil
     ) -> some View {
         HStack(spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                if let uiImg = UIImage(named: titleImageName) {
-                    Image(uiImage: uiImg)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(height: 24)
-                } else {
-                    Text(fallbackTitle)
-                        .font(.system(size: 20, weight: .heavy, design: .rounded))
-                        .foregroundColor(Color(hex: "555555"))
-                }
+                Text(title)
+                    .font(.custom("Roboto-Bold", size: 21))
+                    .fontWeight(.bold)
+                    .foregroundColor(Color(hex: "375b72"))
                 
                 Text(description)
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
-                    .foregroundColor(Color(hex: "1e293b"))
+                    .font(.custom("ArialMT", size: 15))
+                    .foregroundColor(Color(hex: "4b4b4b"))
                     .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
             }

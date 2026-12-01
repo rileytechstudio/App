@@ -342,22 +342,22 @@
       background-repeat: no-repeat !important;
     }
 
-    /* Settings Screen Full-Bleed #f5f7f7 Backdrop & Safe Area Layout */
+    /* Settings Screen Full-Bleed #f4f4f4 Backdrop & Safe Area Layout */
     #screenSettings {
-      background: #f5f7f7 !important;
-      background-color: #f5f7f7 !important;
+      background: #f4f4f4 !important;
+      background-color: #f4f4f4 !important;
       background-image: none !important;
     }
 
     body:has(#screenSettings.active) {
-      background: #f5f7f7 !important;
-      background-color: #f5f7f7 !important;
+      background: #f4f4f4 !important;
+      background-color: #f4f4f4 !important;
       background-image: none !important;
     }
 
     body:has(#screenSettings.active) .device-screen {
-      background: #f5f7f7 !important;
-      background-color: #f5f7f7 !important;
+      background: #f4f4f4 !important;
+      background-color: #f4f4f4 !important;
       background-image: none !important;
     }
 
@@ -4967,6 +4967,276 @@
 
     /* ========================================================= */
     /* SCREEN 2D: PORT ACCESS PROCEDURE STYLES                   */
+    /* ========================================================= */
+    /* SCREEN 2E: BURN DRESSING CHANGE PROCEDURE STYLES          */
+    /* ========================================================= */
+    #screenBurnDressing {
+      background: linear-gradient(180deg, #8e97a1 0%, #768492 100%);
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    .burn-dressing-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #8e97a1 0%, #768492 100%);
+    }
+
+    .burn-dressing-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(max(24px, env(safe-area-inset-top, 0px)) + 10px) 20px 4px;
+      width: 100%;
+      z-index: 55;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+
+    .burn-dressing-top-bar button {
+      pointer-events: auto;
+    }
+
+    .burn-dressing-top-prompt-bar {
+      position: absolute;
+      top: calc(max(24px, env(safe-area-inset-top, 0px)) + 54px);
+      left: 0;
+      right: 0;
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 24px;
+      border-radius: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(14, 28, 32, 0.22) 0%, rgba(20, 38, 44, 0.28) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.3s ease;
+      pointer-events: auto;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 700px) {
+      .burn-dressing-top-prompt-bar {
+        top: calc(max(24px, env(safe-area-inset-top, 0px)) + 50px);
+        padding: 6px 16px;
+        min-height: 38px;
+      }
+    }
+
+    .burn-dressing-top-prompt-bar.highlight-advance {
+      background: linear-gradient(180deg, rgba(28, 54, 62, 0.36) 0%, rgba(36, 70, 80, 0.44) 100%);
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.30);
+    }
+
+    .burn-dressing-top-prompt-bar .step-instruction-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .burn-dressing-top-prompt-bar .step-instruction-text {
+      white-space: normal;
+      font-size: 15px;
+      line-height: 1.35;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      max-width: 900px;
+    }
+
+    .burn-dressing-stage-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, #8e97a1 0%, #768492 100%);
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .burn-dressing-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .burn-backdrop-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: blur(14px) brightness(0.96);
+      transform: scale(1.08);
+      display: block;
+    }
+
+    .burn-dressing-stage {
+      position: relative;
+      z-index: 2;
+      aspect-ratio: 1366 / 1024;
+      max-width: 100%;
+      max-height: 100%;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.14);
+    }
+
+    .burn-dressing-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .burn-med-item {
+      position: absolute;
+      z-index: 25;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+      animation: burnMedFloatGlow 2.4s infinite ease-in-out;
+    }
+
+    .burn-med-item.iv-item {
+      left: 14.5%;
+      top: 48%;
+      width: 10.5%;
+      aspect-ratio: 96 / 91;
+    }
+
+    .burn-med-item.nasal-item {
+      left: 14.0%;
+      top: 46%;
+      width: 11.5%;
+      aspect-ratio: 117 / 120;
+    }
+
+    @keyframes burnMedFloatGlow {
+      0%, 100% {
+        transform: translateY(0px);
+        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 28px rgba(14, 165, 233, 0.45)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+      }
+      50% {
+        transform: translateY(-9px);
+        filter: drop-shadow(0 0 22px rgba(56, 189, 248, 1)) drop-shadow(0 0 42px rgba(14, 165, 233, 0.72)) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.4));
+      }
+    }
+
+    .burn-med-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      display: block;
+    }
+
+    .burn-med-item.dragging {
+      cursor: grabbing;
+      filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.95)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+      z-index: 35;
+      transition: transform 0.16s ease;
+      animation: none;
+    }
+
+    .burn-med-item.iv-item.dragging,
+    .burn-med-item.iv-item.snapped {
+      transform: scale(0.67);
+    }
+
+    .burn-med-item.nasal-item.dragging,
+    .burn-med-item.nasal-item.snapped {
+      transform: scale(0.745);
+    }
+
+    .burn-med-item.snapped {
+      cursor: default;
+      z-index: 24;
+      animation: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
+    }
+
+    .burn-target-point {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .burn-med-choice-btn {
+      min-width: 148px;
+      background: linear-gradient(180deg, rgba(123, 0, 80, 0.92) 0%, rgba(89, 26, 63, 0.95) 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 22px rgba(45, 8, 32, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+    }
+
+    .burn-decision-overlay {
+      justify-content: center !important;
+      align-items: center !important;
+      padding-top: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    .burn-med-choice-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(45, 8, 32, 0.46), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .burn-med-choice-btn:active {
+      transform: scale(0.96);
+    }
+
     /* ========================================================= */
     #screenPortAccess {
       background: linear-gradient(180deg, #8e97a1 0%, #768492 100%);
@@ -10220,8 +10490,8 @@
     /* SCREEN 6: SETTINGS SCREEN                                 */
     /* ========================================================= */
     #screenSettings {
-      background: #f5f7f7 !important;
-      background-color: #f5f7f7 !important;
+      background: #f4f4f4 !important;
+      background-color: #f4f4f4 !important;
       background-image: none !important;
       color: #1e293b;
       overflow: hidden !important;
@@ -10276,7 +10546,7 @@
       background-size: 650px 650px;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.95;
+      opacity: 0.6;
       animation: scrollSettingsBg 40s linear infinite;
       will-change: background-position;
     }
@@ -10351,6 +10621,11 @@
       display: flex;
       align-items: center;
       margin-bottom: 6px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #375b72;
+      line-height: 1.2;
     }
 
     .settings-card-title img {
@@ -10363,9 +10638,10 @@
     }
 
     .settings-card-desc {
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 17px;
-      font-weight: 500;
-      color: #1e293b;
+      font-weight: 400;
+      color: #4b4b4b;
       margin: 0;
       line-height: 1.35;
       letter-spacing: -0.15px;
@@ -10581,13 +10857,18 @@
     /* Animated Scrolling Game Controllers Background Pattern - 100% Seamless Infinite Loop */
     .games-bg-pattern-layer {
       position: absolute;
-      inset: 0;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
       background-image: url('assets/GamesBackgroundPattern.png');
       background-repeat: repeat;
       background-size: 780px 780px;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.475;
+      opacity: 1;
+      transform: rotate(-15.26deg);
+      transform-origin: center center;
       animation: scrollGamesBg 42s linear infinite;
       will-change: background-position;
     }
@@ -14882,6 +15163,106 @@
         <!-- ========================================================= -->
         <!-- SCREEN 2D: PORT ACCESS PROCEDURE                          -->
         <!-- ========================================================= -->
+        <!-- SCREEN 2E: BURN DRESSING CHANGE PROCEDURE                 -->
+        <!-- ========================================================= -->
+        <div id="screenBurnDressing" class="app-screen">
+          <div class="burn-dressing-content">
+            <!-- Top Navigation Header -->
+            <div class="mri-top-bar game-top-bar burn-dressing-top-bar">
+              <button class="game-top-btn" onclick="goToPreparations()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Procedures</span>
+              </button>
+              <div class="game-top-actions">
+                <button class="game-top-btn-icon sound-toggle-btn" onclick="toggleSound()" title="Mute/Unmute Sound" aria-label="Toggle Sound">
+                  <svg class="sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <svg class="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                </button>
+                <button class="game-top-btn-icon game-restart-btn" onclick="handleBurnDressingRestartClick()" title="Restart Preparation" aria-label="Restart Preparation">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </button>
+                <button class="game-top-btn-icon" onclick="goToHome()" title="Home" aria-label="Home">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Top Transparent Instruction & Prompt Bar -->
+            <div class="burn-dressing-top-prompt-bar visible" id="burnDressingPromptBar" role="status" aria-live="polite" onclick="advanceBurnDressingIntro()">
+              <div class="step-instruction-card">
+                <span class="step-instruction-dot confirm-pulse" id="burnDressingPromptDot" aria-hidden="true"></span>
+                <span class="step-instruction-text" id="burnDressingPromptText">Lets help our patient change their burn dressing!</span>
+              </div>
+            </div>
+
+            <!-- Burn Dressing Stage Wrapper (1366:1024 Aspect Ratio) -->
+            <div class="burn-dressing-stage-wrapper" id="burnDressingStageWrapper">
+              <div id="burnDressingBackdrop" class="burn-dressing-backdrop" aria-hidden="true">
+                <img class="burn-backdrop-img" src="assets/BurnDressing/WelcomeScreen.png" alt="" />
+              </div>
+              <div class="burn-dressing-stage" id="burnDressingStage" onclick="advanceBurnDressingIntro()">
+                <img id="burnDressingWelcomeBG" class="burn-dressing-layer" src="assets/BurnDressing/WelcomeScreen.png" alt="Preparing for Burn Dressing Change" decoding="async" draggable="false" />
+
+                <!-- Target guidance circle glow points (MRI-style) -->
+                <div id="burnDressingArmTarget" class="burn-target-point" style="display: none; left: 70.5%; top: 62.5%;" aria-hidden="true">
+                  <div class="ng-tube-glowing-circle">
+                    <div class="ng-tube-glow-ring"></div>
+                    <div class="ng-tube-pulse-ring"></div>
+                  </div>
+                </div>
+                <div id="burnDressingNoseTarget" class="burn-target-point" style="display: none; left: 66.8%; top: 39.2%; transform: translate(-50%, -50%) scale(0.62);" aria-hidden="true">
+                  <div class="ng-tube-glowing-circle">
+                    <div class="ng-tube-glow-ring"></div>
+                    <div class="ng-tube-pulse-ring"></div>
+                  </div>
+                </div>
+
+                <!-- Draggable Floating & Glowing Meds -->
+                <div id="burnDressingIVMeds" class="burn-med-item iv-item" style="display: none;" onpointerdown="startDragBurnMed(event, 'iv')">
+                  <img src="assets/BurnDressing/IVMeds.png" alt="IV Pain Medicine" decoding="async" draggable="false" />
+                </div>
+                <div id="burnDressingNasalMeds" class="burn-med-item nasal-item" style="display: none;" onpointerdown="startDragBurnMed(event, 'nasal')">
+                  <img src="assets/BurnDressing/NasalMeds.png" alt="Nasal Pain Medicine" decoding="async" draggable="false" />
+                </div>
+
+                <!-- Nasal Spray Mist Particles at Nose -->
+                <div id="burnDressingSprayMist" class="ng-tube-spray-mist" style="display: none; left: 66.5%; top: 38.5%;">
+                  <div class="spray-cloud sc1"></div>
+                  <div class="spray-cloud sc2"></div>
+                  <div class="spray-cloud sc3"></div>
+                  <div class="spray-particle sp1"></div>
+                  <div class="spray-particle sp2"></div>
+                  <div class="spray-particle sp3"></div>
+                  <div class="spray-particle sp4"></div>
+                  <div class="spray-particle sp5"></div>
+                </div>
+
+                <!-- Interactive Decision: IV vs Nasal pain medicine (positioned over open wall left of patient) -->
+                <div id="burnDressingDecisionOverlay" class="ng-tube-decision-overlay burn-decision-overlay" onclick="event.stopPropagation()">
+                  <div class="ng-tube-decision-buttons">
+                    <button id="burnDressingBtnIV" class="ng-tube-choice-btn burn-med-choice-btn" onclick="handleBurnDressingMedChoice('iv')">
+                      <span>IV</span>
+                    </button>
+                    <button id="burnDressingBtnNose" class="ng-tube-choice-btn burn-med-choice-btn" onclick="handleBurnDressingMedChoice('nasal')">
+                      <span>Nasal</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
         <div id="screenPortAccess" class="app-screen">
           <div class="port-access-content">
             <!-- Top Navigation Header -->
@@ -15652,9 +16033,7 @@
                   <!-- Card 1: Voice Assistant -->
                   <div class="settings-card" id="cardVoiceAssistant">
                     <div class="settings-card-text">
-                      <div class="settings-card-title">
-                        <img src="assets/SettingsTitleVoiceAssistant.png" alt="VOICE ASSISTANT" loading="lazy" decoding="async" />
-                      </div>
+                      <div class="settings-card-title">Voice Assistant</div>
                       <p class="settings-card-desc">Read text and descriptions out loud automatically</p>
                     </div>
                     <div class="settings-card-action">
@@ -15667,9 +16046,7 @@
                   <!-- Card 2: Haptics -->
                   <div class="settings-card" id="cardHaptics">
                     <div class="settings-card-text">
-                      <div class="settings-card-title">
-                        <img src="assets/SettingsTitleHaptics.png" alt="HAPTICS" loading="lazy" decoding="async" />
-                      </div>
+                      <div class="settings-card-title">Haptics</div>
                       <p class="settings-card-desc">Vibrations & taps when pressing buttons</p>
                     </div>
                     <div class="settings-card-action">
@@ -15682,9 +16059,7 @@
                   <!-- Card 3: Sound Effects (Replacing Language) -->
                   <div class="settings-card" id="cardSoundEffects">
                     <div class="settings-card-text">
-                      <div class="settings-card-title">
-                        <img src="assets/SettingsTitleSoundEffects.png" alt="SOUND EFFECTS" loading="lazy" decoding="async" />
-                      </div>
+                      <div class="settings-card-title">Sound Effects</div>
                       <p class="settings-card-desc">Play sound effects and audio feedback throughout the app</p>
                     </div>
                     <div class="settings-card-action">
@@ -16927,6 +17302,7 @@
       const screenMRI = document.getElementById('screenMRI');
       const screenNGTube = document.getElementById('screenNGTube');
       const screenPortAccess = document.getElementById('screenPortAccess');
+      const screenBurnDressing = document.getElementById('screenBurnDressing');
       const screenGames = document.getElementById('screenGames');
       const screenCLZPuzzle = document.getElementById('screenCLZPuzzle');
       const screenMatchingGame = document.getElementById('screenMatchingGame');
@@ -16948,6 +17324,7 @@
         else if (screenMRI && screenMRI.classList.contains('active')) previousScreen = 'mri';
         else if (screenNGTube && screenNGTube.classList.contains('active')) previousScreen = 'ng-tube';
         else if (screenPortAccess && screenPortAccess.classList.contains('active')) previousScreen = 'port-access';
+        else if (screenBurnDressing && screenBurnDressing.classList.contains('active')) previousScreen = 'burn-dressing';
         else if (screenGames && screenGames.classList.contains('active')) previousScreen = 'games';
         else if (screenCLZPuzzle && screenCLZPuzzle.classList.contains('active')) previousScreen = 'clz-puzzle';
         else if (screenMatchingGame && screenMatchingGame.classList.contains('active')) previousScreen = 'matching-game';
@@ -16966,6 +17343,7 @@
         'mri': screenMRI,
         'ng-tube': screenNGTube,
         'port-access': screenPortAccess,
+        'burn-dressing': screenBurnDressing,
         'games': screenGames,
         'clz-puzzle': screenCLZPuzzle,
         'matching-game': screenMatchingGame
@@ -16997,7 +17375,7 @@
       // Deactivate other screens immediately
       const allScreens = [
         screenHome, screenPrep, screenGame, screenMask, screenAbout, screenSettings,
-        screenAnatomy, screenMRI, screenNGTube, screenPortAccess, screenGames,
+        screenAnatomy, screenMRI, screenNGTube, screenPortAccess, screenBurnDressing, screenGames,
         screenCLZPuzzle, screenMatchingGame
       ];
       allScreens.forEach(s => {
@@ -17211,6 +17589,29 @@
         if (select) select.value = 'port-access';
         if (statusSpan) statusSpan.textContent = 'Port Access Active • Helping patient prepare for port access';
         initPortAccess();
+      } else if (screenName === 'burn-dressing') {
+        try {
+          clearAnatomyTimers();
+          clearIVIntroTimers();
+          clearMRITimers();
+          clearNGTubeTimers();
+          clearPortAccessTimers();
+          stopIVBackgroundMusic();
+          stopMaskBackgroundMusic();
+          stopPortBackgroundMusic();
+          resetMaskScene();
+          stopClothWipeSound(true);
+          stopClothWetWipeSound(true);
+          stopYouDidItSound(true);
+          if (typeof stopYouDidItChimeSound === 'function') stopYouDidItChimeSound(true);
+          if (typeof stopMaskConfetti === 'function') stopMaskConfetti();
+        } catch (err) {
+          console.warn('Cleanup warning:', err);
+        }
+        if (screenBurnDressing) screenBurnDressing.classList.add('active');
+        if (select) select.value = 'burn-dressing';
+        if (statusSpan) statusSpan.textContent = 'Burn Dressing Active • Helping patient prepare for bandage change';
+        initBurnDressing();
       } else {
         // Navigating away from games stops background music and audio
         clearAnatomyTimers();
@@ -25704,6 +26105,29 @@
         }
       }
 
+      // Responsive Burn Dressing Stage Sizing
+      const burnWrapper = document.getElementById('burnDressingStageWrapper');
+      const burnStage = document.getElementById('burnDressingStage');
+      if (burnWrapper && burnStage) {
+        const wrapW = burnWrapper.clientWidth;
+        const wrapH = burnWrapper.clientHeight;
+        if (wrapW > 0 && wrapH > 0) {
+          const targetAspect = 1366 / 1024;
+          const currentAspect = wrapW / wrapH;
+          let stageW, stageH;
+          if (currentAspect > targetAspect) {
+            const fillFactor = Math.min(1.05, currentAspect / targetAspect);
+            stageH = Math.round(wrapH * fillFactor);
+            stageW = Math.round(stageH * targetAspect);
+          } else {
+            stageW = wrapW;
+            stageH = Math.round(stageW / targetAspect);
+          }
+          burnStage.style.width = stageW + 'px';
+          burnStage.style.height = stageH + 'px';
+        }
+      }
+
       updateArrowStates();
     }
 
@@ -25813,8 +26237,323 @@
         goToNGTube();
       } else if (name === 'Port Access') {
         goToPortAccess();
+      } else if (name === 'Burn Dressing Change') {
+        goToBurnDressing();
       } else {
         openSheet(name);
+      }
+    }
+
+    // =========================================================
+    // BURN DRESSING CHANGE PROCEDURE
+    // =========================================================
+    let burnDressingCurrentStep = 'intro';
+    let burnDressingMedRoute = null;
+    let burnDressingIntroTimer = null;
+    let isBurnMedDelivered = false;
+    let isDraggingBurnMed = false;
+    let burnMedCurrentLeftPct = 14.5;
+    let burnMedCurrentTopPct = 48.0;
+
+    function goToBurnDressing() {
+      switchScreen('burn-dressing');
+      setTimeout(updateResponsiveLayout, 20);
+    }
+
+    function handleBurnDressingRestartClick() {
+      initBurnDressing();
+    }
+
+    function clearBurnDressingTimers() {
+      if (burnDressingIntroTimer) {
+        clearTimeout(burnDressingIntroTimer);
+        burnDressingIntroTimer = null;
+      }
+    }
+
+    function initBurnDressing() {
+      clearBurnDressingTimers();
+      burnDressingCurrentStep = 'intro';
+      burnDressingMedRoute = null;
+      isBurnMedDelivered = false;
+      isDraggingBurnMed = false;
+
+      const ivEl = document.getElementById('burnDressingIVMeds');
+      const nasalEl = document.getElementById('burnDressingNasalMeds');
+      const mistEl = document.getElementById('burnDressingSprayMist');
+      const armTarget = document.getElementById('burnDressingArmTarget');
+      const noseTarget = document.getElementById('burnDressingNoseTarget');
+      const overlay = document.getElementById('burnDressingDecisionOverlay');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (ivEl) {
+        ivEl.style.display = 'none';
+        ivEl.style.left = '14.5%';
+        ivEl.style.top = '48%';
+        ivEl.style.opacity = '';
+        ivEl.style.transform = '';
+        ivEl.classList.remove('dragging', 'snapped');
+      }
+      if (nasalEl) {
+        nasalEl.style.display = 'none';
+        nasalEl.style.left = '14.0%';
+        nasalEl.style.top = '46%';
+        nasalEl.style.opacity = '';
+        nasalEl.style.transform = '';
+        nasalEl.classList.remove('dragging', 'snapped', 'spraying');
+      }
+      if (mistEl) {
+        mistEl.classList.remove('active');
+        mistEl.style.display = 'none';
+      }
+      if (armTarget) armTarget.style.display = 'none';
+      if (noseTarget) noseTarget.style.display = 'none';
+      if (overlay) overlay.classList.remove('active');
+      if (promptText) {
+        promptText.textContent = 'Lets help our patient change their burn dressing!';
+      }
+      if (promptBar) {
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+      burnDressingIntroTimer = setTimeout(() => {
+        advanceBurnDressingIntro();
+      }, 2400);
+    }
+
+    function advanceBurnDressingIntro() {
+      if (burnDressingCurrentStep !== 'intro') return;
+      clearBurnDressingTimers();
+      burnDressingCurrentStep = 'choose_meds';
+
+      const overlay = document.getElementById('burnDressingDecisionOverlay');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (promptText) {
+        promptText.textContent = 'Step 1: Give pain medicine. Should we use an IV or nasal medicine?';
+      }
+      if (promptBar) {
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+      if (overlay) overlay.classList.add('active');
+    }
+
+    function handleBurnDressingMedChoice(route) {
+      burnDressingMedRoute = route;
+      burnDressingCurrentStep = route === 'iv' ? 'drag_iv' : 'drag_nasal';
+      isBurnMedDelivered = false;
+
+      const ivEl = document.getElementById('burnDressingIVMeds');
+      const nasalEl = document.getElementById('burnDressingNasalMeds');
+      const armTarget = document.getElementById('burnDressingArmTarget');
+      const noseTarget = document.getElementById('burnDressingNoseTarget');
+      const overlay = document.getElementById('burnDressingDecisionOverlay');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (overlay) overlay.classList.remove('active');
+      if (ivEl) {
+        ivEl.style.display = route === 'iv' ? 'block' : 'none';
+        ivEl.style.left = '14.5%';
+        ivEl.style.top = '48%';
+        ivEl.classList.remove('dragging', 'snapped');
+      }
+      if (nasalEl) {
+        nasalEl.style.display = route === 'nasal' ? 'block' : 'none';
+        nasalEl.style.left = '14.0%';
+        nasalEl.style.top = '46%';
+        nasalEl.classList.remove('dragging', 'snapped');
+      }
+      burnMedCurrentLeftPct = route === 'iv' ? 14.5 : 14.0;
+      burnMedCurrentTopPct = route === 'iv' ? 48.0 : 46.0;
+
+      if (armTarget) armTarget.style.display = route === 'iv' ? 'flex' : 'none';
+      if (noseTarget) noseTarget.style.display = route === 'nasal' ? 'flex' : 'none';
+
+      if (promptText) {
+        promptText.textContent = route === 'iv'
+          ? "Drag the IV to the patient's non-burned arm."
+          : "Drag the nasal medicine to the patient's nose.";
+      }
+      if (promptBar) {
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+      if (typeof playYouDidItChimeSound === 'function') {
+        playYouDidItChimeSound();
+      }
+    }
+
+    function startDragBurnMed(e, route) {
+      if (isBurnMedDelivered) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isDraggingBurnMed = true;
+
+      const stage = document.getElementById('burnDressingStage');
+      const itemEl = document.getElementById(route === 'iv' ? 'burnDressingIVMeds' : 'burnDressingNasalMeds');
+      if (!stage || !itemEl) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const clientX = e.clientX ?? (e.touches && e.touches[0].clientX);
+      const clientY = e.clientY ?? (e.touches && e.touches[0].clientY);
+
+      itemEl.classList.add('dragging');
+      if (e.pointerId && itemEl.setPointerCapture) {
+        try { itemEl.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      const currentLeftPx = (burnMedCurrentLeftPct / 100) * stageRect.width;
+      const currentTopPx = (burnMedCurrentTopPct / 100) * stageRect.height;
+      const pointerOffsetLeft = (clientX - stageRect.left) - currentLeftPx;
+      const pointerOffsetTop = (clientY - stageRect.top) - currentTopPx;
+
+      const targetX = route === 'iv' ? 70.5 : 66.5;
+      const targetY = route === 'iv' ? 62.5 : 38.5;
+      const hitRadius = route === 'iv' ? 11.5 : 10.0;
+
+      function getCenterPct() {
+        const wPct = route === 'iv' ? 10.5 : 11.5;
+        const hPct = wPct * (route === 'iv' ? (91 / 96) : (120 / 117)) * (1366 / 1024);
+        return { x: burnMedCurrentLeftPct + wPct * 0.5, y: burnMedCurrentTopPct + hPct * 0.5 };
+      }
+
+      function onPointerMove(moveEvent) {
+        if (!isDraggingBurnMed || isBurnMedDelivered) return;
+        const curX = moveEvent.clientX ?? (moveEvent.touches && moveEvent.touches[0].clientX);
+        const curY = moveEvent.clientY ?? (moveEvent.touches && moveEvent.touches[0].clientY);
+        const newLeftPx = (curX - stageRect.left) - pointerOffsetLeft;
+        const newTopPx = (curY - stageRect.top) - pointerOffsetTop;
+
+        burnMedCurrentLeftPct = (newLeftPx / stageRect.width) * 100;
+        burnMedCurrentTopPct = (newTopPx / stageRect.height) * 100;
+        itemEl.style.left = `${burnMedCurrentLeftPct}%`;
+        itemEl.style.top = `${burnMedCurrentTopPct}%`;
+
+        const c = getCenterPct();
+        const dist = Math.hypot(c.x - targetX, (c.y - targetY) * (1024 / 1366));
+        if (dist < hitRadius) {
+          deliverBurnMed(route);
+          cleanupDrag();
+        }
+      }
+
+      function onPointerUp() {
+        if (!isDraggingBurnMed) return;
+        cleanupDrag();
+        if (!isBurnMedDelivered) {
+          const c = getCenterPct();
+          const dist = Math.hypot(c.x - targetX, (c.y - targetY) * (1024 / 1366));
+          if (dist < hitRadius) {
+            deliverBurnMed(route);
+          } else {
+            // Spring back to bedside table
+            burnMedCurrentLeftPct = route === 'iv' ? 14.5 : 14.0;
+            burnMedCurrentTopPct = route === 'iv' ? 48.0 : 46.0;
+            itemEl.style.transition = 'left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            itemEl.style.left = `${burnMedCurrentLeftPct}%`;
+            itemEl.style.top = `${burnMedCurrentTopPct}%`;
+            setTimeout(() => { itemEl.style.transition = ''; }, 360);
+          }
+        }
+      }
+
+      function cleanupDrag() {
+        isDraggingBurnMed = false;
+        itemEl.classList.remove('dragging');
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+      }
+
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    }
+
+    function deliverBurnMed(route) {
+      if (isBurnMedDelivered) return;
+      isBurnMedDelivered = true;
+      burnDressingCurrentStep = route === 'iv' ? 'iv_delivered' : 'nasal_delivered';
+
+      const itemEl = document.getElementById(route === 'iv' ? 'burnDressingIVMeds' : 'burnDressingNasalMeds');
+      const mistEl = document.getElementById('burnDressingSprayMist');
+      const armTarget = document.getElementById('burnDressingArmTarget');
+      const noseTarget = document.getElementById('burnDressingNoseTarget');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (armTarget) armTarget.style.display = 'none';
+      if (noseTarget) noseTarget.style.display = 'none';
+
+      if (route === 'nasal') {
+        if (itemEl) {
+          itemEl.classList.remove('dragging');
+          itemEl.classList.add('snapped', 'spraying');
+          itemEl.style.transition = 'left 0.22s ease-out, top 0.22s ease-out';
+          itemEl.style.left = '58.5%';
+          itemEl.style.top = '36.5%';
+        }
+        if (typeof playSpraySound === 'function') {
+          playSpraySound();
+        }
+        if (mistEl) {
+          mistEl.style.display = 'block';
+          mistEl.classList.add('active');
+        }
+        if (navigator.vibrate) {
+          try { navigator.vibrate([40, 60, 80]); } catch (e) {}
+        }
+        setTimeout(() => {
+          if (itemEl) {
+            itemEl.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+            itemEl.style.opacity = '0';
+            itemEl.style.transform = 'scale(0.6)';
+            setTimeout(() => {
+              if (itemEl) {
+                itemEl.style.display = 'none';
+                itemEl.style.opacity = '';
+                itemEl.style.transform = '';
+                itemEl.classList.remove('spraying', 'snapped');
+              }
+            }, 360);
+          }
+          if (mistEl) {
+            mistEl.classList.remove('active');
+            mistEl.style.display = 'none';
+          }
+          if (typeof playYouDidItChimeSound === 'function') {
+            playYouDidItChimeSound();
+          }
+        }, 950);
+      } else {
+        if (itemEl) {
+          itemEl.classList.remove('dragging');
+          itemEl.classList.add('snapped');
+          itemEl.style.left = '66.0%';
+          itemEl.style.top = '56.5%';
+        }
+        if (typeof playYouDidItChimeSound === 'function') {
+          playYouDidItChimeSound();
+        }
+      }
+
+      if (promptText) {
+        promptText.textContent = route === 'iv'
+          ? 'Great job! The IV pain medicine is helping our patient stay comfortable.'
+          : 'Great job! The nasal pain medicine is helping our patient stay comfortable.';
+      }
+      if (promptBar) {
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
       }
     }
 
