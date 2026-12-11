@@ -131,19 +131,14 @@ public struct BurnDressingProcedureView: View {
                 // 1366:1024 interactive stage
                 ZStack {
                     if isTubRoomPhase {
-                        Image("BurnDressingTubRoom")
-                            .resizable()
-                            .frame(width: stageSize.width, height: stageSize.height)
                         Image("BurnDressingTubRoomWithPt")
                             .resizable()
                             .frame(width: stageSize.width, height: stageSize.height)
-                            .opacity(currentStep == .tubRoomPt || currentStep == .tubRoomClickPt || currentStep == .tubRoomChanged ? 1 : 0)
-                            .animation(.easeInOut(duration: 1.1), value: currentStep)
                         Image("BurnDressingInTub")
                             .resizable()
                             .frame(width: stageSize.width, height: stageSize.height)
                             .opacity(currentStep == .tubRoomChanged ? 1 : 0)
-                            .animation(.easeInOut(duration: 0.85), value: currentStep)
+                            .animation(.easeInOut(duration: 0.75), value: currentStep)
 
                         if showTubMedPluses {
                             tubMedPlusOverlay(stageSize: stageSize)
