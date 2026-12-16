@@ -784,6 +784,7 @@
       position: relative;
       z-index: 20;
       width: 100%;
+      margin-top: auto;
       background: #ffffff;
       border-top: 1px solid rgba(15, 23, 42, 0.08);
       border-bottom: 9px solid #f4b828;
@@ -5199,6 +5200,205 @@
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.32));
     }
 
+    @keyframes burnWaterSoakPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.22);
+      }
+    }
+
+    .burn-water-droplet.is-soaking img {
+      animation: burnWaterSoakPulse 0.65s ease-in-out infinite;
+      transform-origin: center center;
+    }
+
+    .burn-water-droplet.is-soaking .ointment-progress-wrap {
+      opacity: 1;
+    }
+
+    .burn-washcloth.is-scrubbing .ointment-progress-wrap {
+      opacity: 1;
+    }
+
+    @keyframes burnWashSudPop {
+      0% {
+        transform: translate(-50%, -50%) scale(0.25);
+        opacity: 0;
+      }
+      22% {
+        transform: translate(-50%, -50%) scale(1.12);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    @keyframes burnWashDripDown {
+      0% {
+        transform: translate(-50%, -50%) scale(0.55);
+        opacity: 0;
+      }
+      15% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.92;
+      }
+      100% {
+        transform: translate(calc(-50% - 62px), calc(-50% + 92px)) scaleY(1.28);
+        opacity: 0;
+      }
+    }
+
+    .burn-wash-sud {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.98) 0%, rgba(224, 247, 255, 0.88) 58%, rgba(186, 230, 253, 0.42) 100%);
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.95), 0 2px 8px rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      pointer-events: auto;
+      cursor: pointer;
+      animation: burnWashSudPop 1.65s ease-out forwards;
+    }
+
+    .burn-wash-drip {
+      position: absolute;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(207, 242, 255, 0.82) 65%, rgba(147, 197, 253, 0.45) 100%);
+      box-shadow: 0 2px 6px rgba(56, 189, 248, 0.22);
+      pointer-events: none;
+      animation: burnWashDripDown 1.75s cubic-bezier(0.25, 0.65, 0.45, 1) forwards;
+    }
+
+    /* Bottom Section Scrub Bar */
+    .burn-scrub-bar {
+      position: absolute;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom, 12px));
+      transform: translateX(-50%);
+      width: min(560px, 84%);
+      padding: 10px 20px 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      z-index: 45;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    .burn-scrub-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .burn-scrub-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+      transition: width 0.22s ease;
+    }
+
+    .burn-scrub-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.75);
+      transform: translate(-50%, -50%);
+      transition: left 0.22s ease, transform 0.15s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .burn-scrub-bar.dragging .burn-scrub-fill,
+    .burn-scrub-bar.dragging .burn-scrub-thumb {
+      transition: none;
+    }
+
+    .burn-scrub-bar.dragging .burn-scrub-thumb {
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    .burn-scrub-dots {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .burn-scrub-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .burn-scrub-dot.active {
+      background: #38bdf8;
+      transform: scale(1.15);
+    }
+
+    .burn-scrub-dot span {
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .burn-scrub-dot.active span {
+      color: #ffffff;
+    }
+
+    @keyframes burnExamSparkleTwinkle {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+        opacity: 0.15;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.15) rotate(22deg);
+        opacity: 1;
+      }
+    }
+
+    .burn-exam-sparkle {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 14px rgba(254, 240, 138, 0.85));
+      animation: burnExamSparkleTwinkle var(--dur, 1.5s) ease-in-out var(--delay, 0s) infinite;
+    }
+
     .burn-target-point {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -5258,17 +5458,20 @@
 
     .burn-tub-patient-hit {
       position: absolute;
-      left: 20%;
-      top: 24%;
-      width: 24%;
-      height: 38%;
-      z-index: 33;
+      left: 14%;
+      top: 22%;
+      width: 32%;
+      height: 42%;
+      z-index: 35;
       cursor: pointer;
       border-radius: 28px;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.001);
       border: none;
       padding: 0;
       display: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      pointer-events: auto;
     }
 
     @keyframes burnTubBubbleRise {
@@ -5329,6 +5532,26 @@
       opacity: 0 !important;
     }
 
+    @keyframes burnDottedMarch {
+      to {
+        stroke-dashoffset: -32;
+      }
+    }
+
+    .burn-bandage-cut-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    #burnBandageDottedLine {
+      animation: burnDottedMarch 1.1s linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.45));
+    }
+
     .burn-iv-countdown-badge {
       position: absolute;
       left: 70.5%;
@@ -5382,6 +5605,31 @@
       z-index: 35;
       transition: none;
       animation: none;
+    }
+
+    .burn-ppe-label {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 6px);
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: clamp(11px, 1.35vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: opacity 0.15s ease;
+    }
+
+    .burn-ppe-item.dragging .burn-ppe-label {
+      opacity: 0;
     }
 
     .burn-ppe-hat { left: 8%; top: 20%; width: 13.5%; aspect-ratio: 931 / 810; }
@@ -15560,15 +15808,19 @@
                   <!-- Surrounding Draggable PPE Items -->
                   <div id="burnPPEHat" class="burn-ppe-item burn-ppe-hat" style="display: none;" onpointerdown="startDragBurnPPE(event, 'hat')">
                     <img src="assets/BurnDressing/PPEHairNet.png" alt="Surgical Hair Net" decoding="async" draggable="false" />
+                    <span class="burn-ppe-label">Hair cap</span>
                   </div>
                   <div id="burnPPEMask" class="burn-ppe-item burn-ppe-mask" style="display: none;" onpointerdown="startDragBurnPPE(event, 'mask')">
                     <img src="assets/BurnDressing/PPEMask.png" alt="Paper Mask" decoding="async" draggable="false" />
+                    <span class="burn-ppe-label">Mask</span>
                   </div>
                   <div id="burnPPEGown" class="burn-ppe-item burn-ppe-gown" style="display: none;" onpointerdown="startDragBurnPPE(event, 'gown')">
                     <img src="assets/BurnDressing/PPEGown.png" alt="Yellow Gown" decoding="async" draggable="false" />
+                    <span class="burn-ppe-label">Gown</span>
                   </div>
                   <div id="burnPPEGloves" class="burn-ppe-item burn-ppe-gloves" style="display: none;" onpointerdown="startDragBurnPPE(event, 'gloves')">
                     <img src="assets/BurnDressing/PPEGloves.png" alt="Medical Gloves" decoding="async" draggable="false" />
+                    <span class="burn-ppe-label">Gloves</span>
                   </div>
                 </div>
 
@@ -15578,7 +15830,135 @@
                   <img id="burnTubRoomInTubBG" class="burn-dressing-layer" src="assets/BurnDressing/InTub.png" alt="Patient Changed in Tub" decoding="sync" draggable="false" style="opacity: 0; transition: opacity 0.75s ease-in-out;" />
                   <div id="burnTubMedPlusContainer" style="position: absolute; inset: 0; pointer-events: none; z-index: 32;"></div>
                   <div id="burnTubBubbleContainer" style="position: absolute; inset: 0; pointer-events: none; z-index: 34;"></div>
-                  <button id="burnTubPatientHitArea" class="burn-tub-patient-hit" onclick="handleBurnTubPatientClick()" aria-label="Help patient change into tub"></button>
+                  <button id="burnTubPatientHitArea" type="button" class="burn-tub-patient-hit" onpointerdown="handleBurnTubPatientClick(event)" onclick="handleBurnTubPatientClick(event)" aria-label="Help patient change into tub"></button>
+                </div>
+
+                <!-- Bandage Removal Scene (prior to changing clothes in tub) -->
+                <div id="burnBandageCutScene" style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 28; opacity: 0; transition: opacity 0.55s ease-in-out; touch-action: none;">
+                  <img id="burnBandageBG" class="burn-dressing-layer" src="assets/BurnDressing/BandageBackground.png" alt="Bandage Removal Background" decoding="sync" draggable="false" />
+                  <img id="burnBandageArmImg" class="burn-dressing-layer" src="assets/BurnDressing/ArmWithBurn.png" alt="Patient Arm with Burn" decoding="sync" draggable="false" />
+                  <img id="burnBandageBitsArmImg" class="burn-dressing-layer" src="assets/BurnDressing/ArmWithBandageBits.png" alt="Burn with Stuck Bandage Bits" decoding="sync" draggable="false" style="opacity: 0; transition: opacity 0.45s ease-out;" />
+                  <img id="burnBandageWrapImg" class="burn-dressing-layer" src="assets/BurnDressing/Bandage.png" alt="Bandage on Arm" decoding="sync" draggable="false" style="transition: opacity 0.3s ease-out;" />
+                  <img id="burnBandageCutImg" class="burn-dressing-layer" src="assets/BurnDressing/ArmBandageCut.png" alt="Cut Open Bandage" decoding="sync" draggable="false" style="opacity: 0; transition: opacity 0.35s ease-out;" />
+                  <svg id="burnBandageDottedSVG" class="burn-bandage-cut-svg" viewBox="0 0 1366 1024" preserveAspectRatio="none" aria-hidden="true">
+                    <line id="burnBandageDottedLine" x1="797" y1="564" x2="550" y2="889" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 16" />
+                    <line id="burnBandageCutProgressLine" x1="797" y1="564" x2="797" y2="564" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+                  </svg>
+                  <img id="burnBandageScissorsImg" class="burn-dressing-layer" src="assets/BurnDressing/Scissors.png" alt="Medical Scissors" decoding="sync" draggable="false" style="z-index: 31; transition: transform 0.08s linear, opacity 0.3s ease-out;" />
+                  <div id="burnWaterDroplet" class="burn-med-item burn-water-droplet" style="display: none; left: 16%; top: 38%; width: 9.5%; aspect-ratio: 269 / 410; z-index: 33;" onpointerdown="startDragBurnWater(event)">
+                    <img src="assets/BurnDressing/WaterDroplet.png" alt="Water Droplet" decoding="sync" draggable="false" />
+                    <div class="ointment-progress-wrap" id="burnSoakProgressWrap">
+                      <svg class="ointment-progress-svg" viewBox="0 0 44 44">
+                        <circle class="prog-bg" cx="22" cy="22" r="18"></circle>
+                        <circle class="prog-bar" id="burnSoakProgressBar" cx="22" cy="22" r="18"></circle>
+                      </svg>
+                      <span class="squeeze-pct" id="burnSoakPctText">0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Burn Wash & Scrub Scene (after patient changes into tub) -->
+                <div id="burnWashScene" style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 29; opacity: 0; transition: opacity 0.55s ease-in-out; touch-action: none;">
+                  <img class="burn-dressing-layer" src="assets/BurnDressing/BandageBackground.png" alt="Wash Burn Background" decoding="sync" draggable="false" />
+                  <img id="burnWashArmImg" class="burn-dressing-layer" src="assets/BurnDressing/ArmWithBurnSplayed.png" alt="Outstretched Arm with Burn" decoding="sync" draggable="false" />
+                  <canvas id="burnWashSudsCanvas" width="1366" height="1024" class="burn-dressing-layer" style="z-index: 31; pointer-events: auto;" onclick="handleBurnWashCanvasTap(event)"></canvas>
+                  <div id="burnWashcloth" class="burn-med-item burn-washcloth" style="display: none; left: 9%; top: 10%; width: 29%; aspect-ratio: 530 / 512; z-index: 33;" onpointerdown="startDragBurnWashcloth(event)">
+                    <img src="assets/BurnDressing/Washcloth.png" alt="Washcloth" decoding="sync" draggable="false" />
+                    <div class="ointment-progress-wrap" id="burnWashProgressWrap">
+                      <svg class="ointment-progress-svg" viewBox="0 0 44 44">
+                        <circle class="prog-bg" cx="22" cy="22" r="18"></circle>
+                        <circle class="prog-bar" id="burnWashProgressBar" cx="22" cy="22" r="18"></circle>
+                      </svg>
+                      <span class="squeeze-pct" id="burnWashPctText">0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Burn Examined Scene (Doctor & Nurse admiring clean burn with sparkles) -->
+                <div id="burnExaminedScene" style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; opacity: 0; transition: opacity 0.6s ease-in-out; pointer-events: none;">
+                  <img class="burn-dressing-layer" src="assets/BurnDressing/InTubExamined.png" alt="Doctor and Nurse Examining Clean Burn" decoding="sync" draggable="false" />
+                  <div id="burnExamSparkleLayer" style="position: absolute; inset: 0; pointer-events: none; z-index: 32;">
+                    <svg class="burn-exam-sparkle" style="left: 37.5%; top: 48.0%; width: 3.2%; --dur: 1.45s; --delay: 0s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 42.2%; top: 47.2%; width: 2.3%; --dur: 1.75s; --delay: 0.35s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fef08a" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 40.2%; top: 53.6%; width: 2.8%; --dur: 1.55s; --delay: 0.65s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 35.6%; top: 52.8%; width: 2.1%; --dur: 1.85s; --delay: 0.2s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fef9c3" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 43.8%; top: 51.4%; width: 2.6%; --dur: 1.6s; --delay: 0.9s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 38.8%; top: 45.6%; width: 1.9%; --dur: 1.4s; --delay: 1.1s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fef08a" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 41.5%; top: 50.2%; width: 2.0%; --dur: 1.9s; --delay: 0.5s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                  </div>
+                </div>
+
+                <!-- OT Gentle Range of Motion Scene (after Doctor & Nurse exam) -->
+                <div id="burnOTROMScene" style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 31; opacity: 0; transition: opacity 0.6s ease-in-out; pointer-events: none;">
+                  <img id="burnOTROMFrame0" class="burn-dressing-layer" src="assets/BurnDressing/InTubOTROM1.png" alt="Occupational Therapist Range of Motion" decoding="sync" draggable="false" style="opacity: 1;" />
+                  <img id="burnOTROMFrame1" class="burn-dressing-layer" src="assets/BurnDressing/InTubOTROMMid.png" alt="" decoding="sync" draggable="false" style="opacity: 0;" />
+                  <img id="burnOTROMFrame2" class="burn-dressing-layer" src="assets/BurnDressing/InTubOTROM2.png" alt="" decoding="sync" draggable="false" style="opacity: 0;" />
+                </div>
+
+                <!-- Interactive Burn Redress Scene (Apply Ointment + Wrap Fresh Bandage) -->
+                <div id="burnRedressScene" style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 32; opacity: 0; transition: opacity 0.55s ease-in-out; touch-action: none;">
+                  <img class="burn-dressing-layer" src="assets/BurnDressing/BandageBackground.png" alt="Redress Burn Background" decoding="sync" draggable="false" />
+                  <img id="burnRedressArmImg" class="burn-dressing-layer" src="assets/BurnDressing/ArmWithBurnSplayed.png" alt="Clean Arm Ready for Redressing" decoding="sync" draggable="false" />
+                  <canvas id="burnRedressCanvas" width="1366" height="1024" class="burn-dressing-layer" style="z-index: 33; pointer-events: none;"></canvas>
+                  <img id="burnRedressBandageFinalImg" class="burn-dressing-layer" src="assets/BurnDressing/Bandage.png" alt="Fresh Wrapped Bandage" decoding="sync" draggable="false" style="opacity: 0; z-index: 34; transition: opacity 0.35s ease; pointer-events: none;" />
+                  <div id="burnRedressSparkleLayer" style="display: none; position: absolute; inset: 0; pointer-events: none; z-index: 35;">
+                    <svg class="burn-exam-sparkle" style="left: 44%; top: 62%; width: 3.4%; --dur: 1.4s; --delay: 0s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 52%; top: 56%; width: 2.6%; --dur: 1.7s; --delay: 0.3s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fef08a" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 48%; top: 73%; width: 3.0%; --dur: 1.5s; --delay: 0.6s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 39%; top: 70%; width: 2.3%; --dur: 1.8s; --delay: 0.2s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fef9c3" /></svg>
+                    <svg class="burn-exam-sparkle" style="left: 56%; top: 66%; width: 2.8%; --dur: 1.6s; --delay: 0.8s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                  </div>
+                  <div id="burnOintmentTube" class="burn-med-item" style="display: none; left: 10%; top: 12%; width: 22%; aspect-ratio: 1 / 1; z-index: 36; cursor: grab;" onpointerdown="startDragBurnOintment(event)">
+                    <img src="assets/BurnDressing/OintmentTube.png" alt="Soothing Ointment Tube" decoding="sync" draggable="false" />
+                    <div class="ointment-progress-wrap" id="burnOintmentProgressWrap">
+                      <svg class="ointment-progress-svg" viewBox="0 0 44 44">
+                        <circle class="prog-bg" cx="22" cy="22" r="18"></circle>
+                        <circle class="prog-bar" id="burnOintmentProgressBar" cx="22" cy="22" r="18"></circle>
+                      </svg>
+                      <span class="squeeze-pct" id="burnOintmentPctText">0%</span>
+                    </div>
+                  </div>
+                  <div id="burnGauzeRoll" class="burn-med-item" style="display: none; left: 10%; top: 12%; width: 23%; aspect-ratio: 1 / 1; z-index: 36; cursor: grab;" onpointerdown="startDragBurnGauze(event)">
+                    <img src="assets/BurnDressing/GauzeRoll.png" alt="Fresh Gauze Roll" decoding="sync" draggable="false" />
+                    <div class="ointment-progress-wrap" id="burnGauzeProgressWrap">
+                      <svg class="ointment-progress-svg" viewBox="0 0 44 44">
+                        <circle class="prog-bg" cx="22" cy="22" r="18"></circle>
+                        <circle class="prog-bar" id="burnGauzeProgressBar" cx="22" cy="22" r="18"></circle>
+                      </svg>
+                      <span class="squeeze-pct" id="burnGauzePctText">0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Burn Dressing Final Procedure Complete Overlay (Standardized You Did It Screen with Confetti) -->
+                <div id="burnDressingFinalVictoryOverlay" class="game-success-overlay" style="display: none; z-index: 45;">
+                  <canvas id="burnDressingConfettiCanvas" class="game-confetti-canvas"></canvas>
+                  <div class="success-content">
+                    <img class="game-you-did-it-img" src="assets/GameYouDidIt.png" alt="You Did It!" draggable="false" loading="lazy" decoding="async" />
+                    <div style="display: flex; gap: 14px; justify-content: center; margin-top: 18px;">
+                      <button class="ng-tube-choice-btn ng-tube-btn-yes" onclick="finishBurnDressingToProcedures()" style="padding: 10px 24px; font-size: 16px; border-radius: 24px;">Finished</button>
+                      <button class="game-btn-replay" onclick="restartBurnDressingFromVictory()" style="margin: 0; padding: 10px 24px; font-size: 16px; border-radius: 24px;">Play Again</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Section Scrub Bar -->
+                <div id="burnScrubBar" class="burn-scrub-bar" onpointerdown="startDragBurnScrubBar(event)" onclick="event.stopPropagation()">
+                  <div class="burn-scrub-track" id="burnScrubTrack">
+                    <div class="burn-scrub-fill" id="burnScrubFill"></div>
+                    <div class="burn-scrub-thumb" id="burnScrubThumb"></div>
+                    <div class="burn-scrub-dots">
+                      <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToBurnSection(0)" aria-label="Meds"><span>Meds</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToBurnSection(1)" aria-label="PPE"><span>PPE</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToBurnSection(2)" aria-label="Tub"><span>Tub</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToBurnSection(3)" aria-label="Bandage"><span>Bandage</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToBurnSection(4)" aria-label="Change"><span>Change</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToBurnSection(5)" aria-label="Scrub"><span>Scrub</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="6" onclick="jumpToBurnSection(6)" aria-label="Exam"><span>Exam</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="7" onclick="jumpToBurnSection(7)" aria-label="OT"><span>OT</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="8" onclick="jumpToBurnSection(8)" aria-label="Redress"><span>Redress</span></button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -26578,6 +26958,37 @@
     let burnTubRoomPtTimer = null;
     let burnTubChangePromptTimer = null;
     let burnTubBubbleInterval = null;
+    let burnBandageIntroTimer = null;
+    let burnBandageDoneTimer = null;
+    let burnSoakHoldInterval = null;
+    let burnSoakDoneTimer = null;
+    let burnWashIntroTimer = null;
+    let burnWashDoneTimer = null;
+    let burnOTROMTimer = null;
+    let burnOTROMInterval = null;
+    let burnRedressTimer = null;
+    let burnDressingVictoryTimer = null;
+    let burnDressingConfettiAnimId = null;
+    let burnRedressPhase = 'ointment';
+    let burnOintmentProgress = 0;
+    let burnGauzeProgress = 0;
+    let isDraggingBurnOintment = false;
+    let isDraggingBurnGauze = false;
+    let burnRedressBandageImg = null;
+    let isDraggingBurnBandageCut = false;
+    let isDraggingBurnWater = false;
+    let isDraggingBurnWashcloth = false;
+    let burnBandageCutCompleted = false;
+    let burnBandageSoakCompleted = false;
+    let burnWashCompleted = false;
+    let burnWashProgress = 0;
+    let burnWashMidPromptShown = false;
+    let burnWashParticles = [];
+    let burnWashRAF = null;
+    let burnWashLastFrameTime = 0;
+    let burnWashClothVel = { x: 0, y: 0, cx: -1, cy: -1 };
+    let burnBandageMinProj = 1.0;
+    let burnBandageMaxProj = 0.0;
     let burnIVCountdownTimer = null;
     let burnSelectedTeam = null;
     let burnWornPPE = { hat: false, mask: false, gown: false, gloves: false };
@@ -26623,6 +27034,56 @@
         clearInterval(burnTubBubbleInterval);
         burnTubBubbleInterval = null;
       }
+      if (burnBandageIntroTimer) {
+        clearTimeout(burnBandageIntroTimer);
+        burnBandageIntroTimer = null;
+      }
+      if (burnBandageDoneTimer) {
+        clearTimeout(burnBandageDoneTimer);
+        burnBandageDoneTimer = null;
+      }
+      if (burnSoakHoldInterval) {
+        clearInterval(burnSoakHoldInterval);
+        burnSoakHoldInterval = null;
+      }
+      if (burnSoakDoneTimer) {
+        clearTimeout(burnSoakDoneTimer);
+        burnSoakDoneTimer = null;
+      }
+      if (burnWashIntroTimer) {
+        clearTimeout(burnWashIntroTimer);
+        burnWashIntroTimer = null;
+      }
+      if (burnWashDoneTimer) {
+        clearTimeout(burnWashDoneTimer);
+        burnWashDoneTimer = null;
+      }
+      if (burnOTROMTimer) {
+        clearTimeout(burnOTROMTimer);
+        burnOTROMTimer = null;
+      }
+      if (burnOTROMInterval) {
+        clearInterval(burnOTROMInterval);
+        burnOTROMInterval = null;
+      }
+      if (burnRedressTimer) {
+        clearTimeout(burnRedressTimer);
+        burnRedressTimer = null;
+      }
+      if (burnDressingVictoryTimer) {
+        clearTimeout(burnDressingVictoryTimer);
+        burnDressingVictoryTimer = null;
+      }
+      if (typeof stopBurnDressingConfetti === 'function') {
+        stopBurnDressingConfetti();
+      }
+      isDraggingBurnOintment = false;
+      isDraggingBurnGauze = false;
+      if (burnWashRAF) {
+        cancelAnimationFrame(burnWashRAF);
+        burnWashRAF = null;
+      }
+      burnWashParticles = [];
       if (burnIVCountdownTimer) {
         clearInterval(burnIVCountdownTimer);
         burnIVCountdownTimer = null;
@@ -26630,8 +27091,140 @@
       document.removeEventListener('pointerdown', onBurnStagePokePointerDown, { capture: true });
     }
 
+    function syncBurnScrubBar(stepIdx, customPct) {
+      const clamped = Math.max(0, Math.min(8, stepIdx));
+      const pct = typeof customPct === 'number' ? Math.max(0, Math.min(100, customPct)) : (clamped / 8) * 100;
+      const fill = document.getElementById('burnScrubFill');
+      const thumb = document.getElementById('burnScrubThumb');
+      if (fill) fill.style.width = pct + '%';
+      if (thumb) thumb.style.left = pct + '%';
+      document.querySelectorAll('#burnScrubBar .burn-scrub-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === clamped);
+      });
+    }
+
+    function jumpToBurnSection(idx) {
+      const clamped = Math.max(0, Math.min(8, idx));
+      initBurnDressing();
+      if (burnDressingIntroTimer) {
+        clearTimeout(burnDressingIntroTimer);
+        burnDressingIntroTimer = null;
+      }
+
+      const decisionOverlay = document.getElementById('burnDressingDecisionOverlay');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+      const tubScene = document.getElementById('burnTubRoomScene');
+      const tubWithPtImg = document.getElementById('burnTubRoomWithPtBG');
+      const tubInTubImg = document.getElementById('burnTubRoomInTubBG');
+      const tubHitArea = document.getElementById('burnTubPatientHitArea');
+      const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
+
+      if (clamped === 0) {
+        burnDressingCurrentStep = 'choose_meds';
+        if (decisionOverlay) decisionOverlay.classList.add('active');
+        if (promptText) promptText.textContent = 'Step 1: Give pain medicine. Should we use an IV or nasal medicine?';
+        if (promptBar) {
+          promptBar.style.opacity = '1';
+          promptBar.style.pointerEvents = 'auto';
+        }
+        syncBurnScrubBar(0);
+      } else if (clamped === 1) {
+        enterBurnChangingRoom();
+      } else if (clamped === 2) {
+        enterBurnTubRoom();
+      } else if (clamped === 3) {
+        if (tubScene) {
+          tubScene.style.display = 'block';
+          tubScene.style.opacity = '1';
+        }
+        enterBurnBandageCutScene();
+      } else if (clamped === 4) {
+        burnDressingCurrentStep = 'tub_room_click_pt';
+        if (tubScene) {
+          tubScene.style.display = 'block';
+          tubScene.style.opacity = '1';
+        }
+        if (tubWithPtImg) {
+          tubWithPtImg.src = 'assets/BurnDressing/TubRoomWithPtBurnExposed.png';
+          tubWithPtImg.style.opacity = '1';
+        }
+        if (tubInTubImg) tubInTubImg.style.opacity = '0';
+        if (backdropImg) backdropImg.src = 'assets/BurnDressing/TubRoomWithPtBurnExposed.png';
+        if (tubHitArea) tubHitArea.style.display = 'block';
+        if (promptText) promptText.textContent = 'Click on the patient to help them change out of their clothing!';
+        if (promptBar) {
+          promptBar.style.opacity = '1';
+          promptBar.style.pointerEvents = 'auto';
+        }
+        syncBurnScrubBar(4);
+      } else if (clamped === 5) {
+        if (tubScene) {
+          tubScene.style.display = 'block';
+          tubScene.style.opacity = '1';
+        }
+        if (tubInTubImg) tubInTubImg.style.opacity = '1';
+        enterBurnWashStep();
+      } else if (clamped === 6) {
+        if (tubScene) {
+          tubScene.style.display = 'block';
+          tubScene.style.opacity = '1';
+        }
+        if (tubInTubImg) tubInTubImg.style.opacity = '1';
+        enterBurnExaminedStep();
+      } else if (clamped === 7) {
+        if (tubScene) {
+          tubScene.style.display = 'block';
+          tubScene.style.opacity = '1';
+        }
+        if (tubInTubImg) tubInTubImg.style.opacity = '1';
+        enterBurnOTROMStep();
+      } else if (clamped === 8) {
+        if (tubScene) {
+          tubScene.style.display = 'block';
+          tubScene.style.opacity = '1';
+        }
+        if (tubInTubImg) tubInTubImg.style.opacity = '1';
+        enterBurnRedressStep();
+      }
+    }
+
+    function startDragBurnScrubBar(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const bar = document.getElementById('burnScrubBar');
+      const track = document.getElementById('burnScrubTrack');
+      if (!bar || !track) return;
+
+      bar.classList.add('dragging');
+      let targetIdx = 0;
+
+      const updateScrub = (clientX) => {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        targetIdx = Math.round(ratio * 8);
+        syncBurnScrubBar(targetIdx, ratio * 100);
+      };
+
+      updateScrub(e.clientX);
+
+      const onMove = (ev) => updateScrub(ev.clientX);
+      const onUp = () => {
+        bar.classList.remove('dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        jumpToBurnSection(targetIdx);
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
     function initBurnDressing() {
       clearBurnDressingTimers();
+      syncBurnScrubBar(0);
       burnDressingCurrentStep = 'intro';
       burnDressingMedRoute = null;
       burnSelectedTeam = null;
@@ -26644,6 +27237,24 @@
 
       const changingScene = document.getElementById('burnChangingRoomScene');
       const tubScene = document.getElementById('burnTubRoomScene');
+      const bandageCutScene = document.getElementById('burnBandageCutScene');
+      const washScene = document.getElementById('burnWashScene');
+      const examinedScene = document.getElementById('burnExaminedScene');
+      const otRomScene = document.getElementById('burnOTROMScene');
+      const redressScene = document.getElementById('burnRedressScene');
+      const washSudsCanvas = document.getElementById('burnWashSudsCanvas');
+      const washArmImg = document.getElementById('burnWashArmImg');
+      const washcloth = document.getElementById('burnWashcloth');
+      const washProgressBar = document.getElementById('burnWashProgressBar');
+      const washPctText = document.getElementById('burnWashPctText');
+      const bandageBitsImg = document.getElementById('burnBandageBitsArmImg');
+      const bandageWrapImg = document.getElementById('burnBandageWrapImg');
+      const bandageCutImg = document.getElementById('burnBandageCutImg');
+      const bandageDottedSVG = document.getElementById('burnBandageDottedSVG');
+      const bandageScissorsImg = document.getElementById('burnBandageScissorsImg');
+      const waterDroplet = document.getElementById('burnWaterDroplet');
+      const soakProgressBar = document.getElementById('burnSoakProgressBar');
+      const soakPctText = document.getElementById('burnSoakPctText');
       const tubWithPtImg = document.getElementById('burnTubRoomWithPtBG');
       const tubInTubImg = document.getElementById('burnTubRoomInTubBG');
       const tubPlusBox = document.getElementById('burnTubMedPlusContainer');
@@ -26662,7 +27273,78 @@
         tubScene.style.display = 'none';
         tubScene.style.opacity = '0';
       }
-      if (tubWithPtImg) tubWithPtImg.style.opacity = '1';
+      isDraggingBurnBandageCut = false;
+      isDraggingBurnWater = false;
+      burnBandageCutCompleted = false;
+      burnBandageSoakCompleted = false;
+      burnWashCompleted = false;
+      burnWashProgress = 0;
+      burnWashMidPromptShown = false;
+      isDraggingBurnWashcloth = false;
+      burnWashParticles = [];
+      burnWashClothVel = { x: 0, y: 0, cx: -1, cy: -1 };
+      burnBandageMinProj = 1.0;
+      burnBandageMaxProj = 0.0;
+      if (washScene) {
+        washScene.style.display = 'none';
+        washScene.style.opacity = '0';
+      }
+      if (examinedScene) {
+        examinedScene.style.display = 'none';
+        examinedScene.style.opacity = '0';
+      }
+      if (otRomScene) {
+        otRomScene.style.display = 'none';
+        otRomScene.style.opacity = '0';
+      }
+      if (redressScene) {
+        redressScene.style.display = 'none';
+        redressScene.style.opacity = '0';
+      }
+      const victoryOverlay = document.getElementById('burnDressingFinalVictoryOverlay');
+      if (victoryOverlay) {
+        victoryOverlay.classList.remove('visible');
+        victoryOverlay.style.display = 'none';
+      }
+      if (washSudsCanvas) {
+        const ctx = washSudsCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, washSudsCanvas.width, washSudsCanvas.height);
+      }
+      if (washArmImg) washArmImg.style.filter = '';
+      if (washcloth) {
+        washcloth.style.display = 'none';
+        washcloth.style.left = '9%';
+        washcloth.style.top = '10%';
+        washcloth.style.transition = '';
+        washcloth.classList.remove('dragging', 'is-scrubbing');
+      }
+      if (washProgressBar) washProgressBar.style.strokeDashoffset = '113.1';
+      if (washPctText) washPctText.textContent = '0%';
+      if (bandageCutScene) {
+        bandageCutScene.style.display = 'none';
+        bandageCutScene.style.opacity = '0';
+      }
+      if (bandageBitsImg) bandageBitsImg.style.opacity = '0';
+      if (bandageWrapImg) bandageWrapImg.style.opacity = '1';
+      if (bandageCutImg) bandageCutImg.style.opacity = '0';
+      if (bandageDottedSVG) bandageDottedSVG.style.display = 'block';
+      if (bandageScissorsImg) {
+        bandageScissorsImg.style.opacity = '1';
+        bandageScissorsImg.style.transform = 'none';
+      }
+      if (waterDroplet) {
+        waterDroplet.style.display = 'none';
+        waterDroplet.style.left = '16%';
+        waterDroplet.style.top = '38%';
+        waterDroplet.style.transition = '';
+        waterDroplet.classList.remove('dragging', 'is-soaking');
+      }
+      if (soakProgressBar) soakProgressBar.style.strokeDashoffset = '113.1';
+      if (soakPctText) soakPctText.textContent = '0%';
+      if (tubWithPtImg) {
+        tubWithPtImg.src = 'assets/BurnDressing/TubRoomWithPt.png';
+        tubWithPtImg.style.opacity = '1';
+      }
       if (tubInTubImg) tubInTubImg.style.opacity = '0';
       if (tubPlusBox) tubPlusBox.innerHTML = '';
       if (tubBubbleBox) tubBubbleBox.innerHTML = '';
@@ -26817,7 +27499,6 @@
         promptBar.classList.add('highlight-advance');
       }
       if (typeof playYouDidItChimeSound === 'function') {
-        playYouDidItChimeSound();
       }
     }
 
@@ -26932,7 +27613,6 @@
           itemEl.style.top = '36.5%';
         }
         if (typeof playSpraySound === 'function') {
-          playSpraySound();
         }
         if (mistEl) {
           mistEl.style.display = 'block';
@@ -26960,7 +27640,6 @@
             mistEl.style.display = 'none';
           }
           if (typeof playYouDidItChimeSound === 'function') {
-            playYouDidItChimeSound();
           }
           burnChangingRoomTimer = setTimeout(enterBurnChangingRoom, 1600);
         }, 950);
@@ -26968,7 +27647,6 @@
         // Snap into curve of arm and swap to soft catheter immediately
         burnDressingCurrentStep = 'iv_delivered';
         isBurnIVInserted = true;
-        if (typeof playShotSound === 'function') playShotSound();
 
         const needleImg = document.getElementById('burnDressingIVNeedleImg');
         const catheterImg = document.getElementById('burnDressingIVCatheterImg');
@@ -26993,7 +27671,6 @@
         }
         setTimeout(() => {
           if (needleImg) needleImg.style.display = 'none';
-          if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
           burnChangingRoomTimer = setTimeout(enterBurnChangingRoom, 1600);
         }, 260);
 
@@ -27020,6 +27697,7 @@
 
     function enterBurnChangingRoom() {
       burnDressingCurrentStep = 'choose_team';
+      syncBurnScrubBar(1);
       const changingScene = document.getElementById('burnChangingRoomScene');
       const teamOverlay = document.getElementById('burnTeamSelectOverlay');
       const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
@@ -27076,7 +27754,23 @@
         'assets/BurnDressing/InTub.png',
         'assets/BurnDressing/MedSign1.png',
         'assets/BurnDressing/MedSign2.png',
-        'assets/BurnDressing/MedSign3.png'
+        'assets/BurnDressing/MedSign3.png',
+        'assets/BurnDressing/BandageBackground.png',
+        'assets/BurnDressing/ArmWithBurn.png',
+        'assets/BurnDressing/Bandage.png',
+        'assets/BurnDressing/ArmBandageCut.png',
+        'assets/BurnDressing/ArmWithBandageBits.png',
+        'assets/BurnDressing/TubRoomWithPtBurnExposed.png',
+        'assets/BurnDressing/ArmWithBurnSplayed.png',
+        'assets/BurnDressing/Washcloth.png',
+        'assets/BurnDressing/InTubExamined.png',
+        'assets/BurnDressing/InTubOTROM1.png',
+        'assets/BurnDressing/InTubOTROMMid.png',
+        'assets/BurnDressing/InTubOTROM2.png',
+        'assets/BurnDressing/OintmentTube.png',
+        'assets/BurnDressing/GauzeRoll.png',
+        'assets/BurnDressing/WaterDroplet.png',
+        'assets/BurnDressing/Scissors.png'
       );
       urls.forEach(u => {
         if (!window._burnImageCache[u]) {
@@ -27125,7 +27819,58 @@
         void promptBar.offsetWidth;
         promptBar.classList.add('highlight-advance');
       }
-      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+    }
+
+    function startBurnDressingConfetti() {
+      stopBurnDressingConfetti();
+      if (typeof launchStandardConfettiBurst === 'function') {
+        launchStandardConfettiBurst('burnDressingConfettiCanvas', (id) => { burnDressingConfettiAnimId = id; });
+      }
+    }
+
+    function stopBurnDressingConfetti() {
+      if (burnDressingConfettiAnimId) {
+        cancelAnimationFrame(burnDressingConfettiAnimId);
+        burnDressingConfettiAnimId = null;
+      }
+      const canvas = document.getElementById('burnDressingConfettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function showBurnDressingFinalVictory() {
+      if (burnDressingCurrentStep !== 'burn_redress') return;
+      burnDressingCurrentStep = 'procedure_complete';
+      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        requestAnimationFrame(() => {
+          overlay.classList.add('visible');
+        });
+      }
+      startBurnDressingConfetti();
+    }
+
+    function finishBurnDressingToProcedures() {
+      stopBurnDressingConfetti();
+      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+      }
+      goToPreparations();
+    }
+
+    function restartBurnDressingFromVictory() {
+      stopBurnDressingConfetti();
+      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+      }
+      initBurnDressing();
     }
 
     const BURN_PPE_DEFAULTS = {
@@ -27258,7 +28003,6 @@
         if (charMask) charMask.style.display = burnWornPPE.mask ? 'block' : 'none';
       }
 
-      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
 
       if (burnWornPPE.hat && burnWornPPE.mask && burnWornPPE.gown && burnWornPPE.gloves) {
@@ -27344,7 +28088,6 @@
         if (wrap.classList.contains('popped')) return;
         wrap.classList.add('popped');
         wrap.style.pointerEvents = 'none';
-        if (typeof playMaskPopSound === 'function') playMaskPopSound();
         if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
         setTimeout(() => {
           if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
@@ -27366,13 +28109,67 @@
         clearInterval(burnTubBubbleInterval);
         burnTubBubbleInterval = null;
       }
+      if (burnBandageIntroTimer) {
+        clearTimeout(burnBandageIntroTimer);
+        burnBandageIntroTimer = null;
+      }
+      if (burnBandageDoneTimer) {
+        clearTimeout(burnBandageDoneTimer);
+        burnBandageDoneTimer = null;
+      }
+      if (burnSoakHoldInterval) {
+        clearInterval(burnSoakHoldInterval);
+        burnSoakHoldInterval = null;
+      }
+      if (burnSoakDoneTimer) {
+        clearTimeout(burnSoakDoneTimer);
+        burnSoakDoneTimer = null;
+      }
+      if (burnWashIntroTimer) {
+        clearTimeout(burnWashIntroTimer);
+        burnWashIntroTimer = null;
+      }
+      if (burnWashDoneTimer) {
+        clearTimeout(burnWashDoneTimer);
+        burnWashDoneTimer = null;
+      }
+      if (burnOTROMTimer) {
+        clearTimeout(burnOTROMTimer);
+        burnOTROMTimer = null;
+      }
+      if (burnOTROMInterval) {
+        clearInterval(burnOTROMInterval);
+        burnOTROMInterval = null;
+      }
+      if (burnRedressTimer) {
+        clearTimeout(burnRedressTimer);
+        burnRedressTimer = null;
+      }
+      if (burnDressingVictoryTimer) {
+        clearTimeout(burnDressingVictoryTimer);
+        burnDressingVictoryTimer = null;
+      }
+      if (typeof stopBurnDressingConfetti === 'function') {
+        stopBurnDressingConfetti();
+      }
+      isDraggingBurnOintment = false;
+      isDraggingBurnGauze = false;
+      if (burnWashRAF) {
+        cancelAnimationFrame(burnWashRAF);
+        burnWashRAF = null;
+      }
+      burnWashParticles = [];
       for (let i = 0; i < 4; i++) {
         setTimeout(spawnOneBurnTubBubble, i * 420);
       }
       burnTubBubbleInterval = setInterval(spawnOneBurnTubBubble, 1100);
     }
 
-    function handleBurnTubPatientClick() {
+    function handleBurnTubPatientClick(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
       if (burnDressingCurrentStep !== 'tub_room_click_pt') return;
       burnDressingCurrentStep = 'tub_room_changed';
       const hitArea = document.getElementById('burnTubPatientHitArea');
@@ -27384,7 +28181,6 @@
       if (hitArea) hitArea.style.display = 'none';
       if (inTubImg) inTubImg.style.opacity = '1';
       if (backdropImg) backdropImg.src = 'assets/BurnDressing/InTub.png';
-      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
       startBurnTubBubbles();
       if (promptText) {
@@ -27397,11 +28193,874 @@
         void promptBar.offsetWidth;
         promptBar.classList.add('highlight-advance');
       }
+      if (burnWashIntroTimer) clearTimeout(burnWashIntroTimer);
+      burnWashIntroTimer = setTimeout(enterBurnWashStep, 2400);
+    }
+
+    function enterBurnWashStep() {
+      burnDressingCurrentStep = 'burn_wash';
+      syncBurnScrubBar(5);
+      burnWashCompleted = false;
+      burnWashProgress = 0;
+      burnWashMidPromptShown = false;
+      isDraggingBurnWashcloth = false;
+      burnWashParticles = [];
+      burnWashClothVel = { x: 0, y: 0, cx: -1, cy: -1 };
+
+      const washScene = document.getElementById('burnWashScene');
+      const washSudsCanvas = document.getElementById('burnWashSudsCanvas');
+      const washArmImg = document.getElementById('burnWashArmImg');
+      const washcloth = document.getElementById('burnWashcloth');
+      const washProgressBar = document.getElementById('burnWashProgressBar');
+      const washPctText = document.getElementById('burnWashPctText');
+      const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (washSudsCanvas) {
+        const ctx = washSudsCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, washSudsCanvas.width, washSudsCanvas.height);
+      }
+      if (washArmImg) washArmImg.style.filter = '';
+      if (washcloth) {
+        washcloth.style.display = 'block';
+        washcloth.style.left = '9%';
+        washcloth.style.top = '10%';
+        washcloth.style.transition = '';
+        washcloth.classList.remove('dragging', 'is-scrubbing');
+      }
+      if (washProgressBar) washProgressBar.style.strokeDashoffset = '113.1';
+      if (washPctText) washPctText.textContent = '0%';
+      if (backdropImg) backdropImg.src = 'assets/BurnDressing/BandageBackground.png';
+      if (washScene) {
+        washScene.style.display = 'block';
+        washScene.style.opacity = '0';
+        requestAnimationFrame(() => {
+          washScene.style.opacity = '1';
+        });
+      }
+      if (promptText) {
+        promptText.textContent = "Let's take care of the burn by carefully washing and scrubbing with the washcloth!";
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+      startBurnWashFluidLoop();
+    }
+
+    function startBurnWashFluidLoop() {
+      if (burnWashRAF) cancelAnimationFrame(burnWashRAF);
+      burnWashLastFrameTime = performance.now();
+      const step = (now) => {
+        if (burnDressingCurrentStep !== 'burn_wash' && burnDressingCurrentStep !== 'burn_wash_done') {
+          burnWashRAF = null;
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.008, (now - burnWashLastFrameTime) / 1000));
+        burnWashLastFrameTime = now;
+        updateAndRenderBurnWashFluid(dt, now / 1000);
+        if (burnWashParticles.length > 0 || burnDressingCurrentStep === 'burn_wash') {
+          burnWashRAF = requestAnimationFrame(step);
+        } else {
+          burnWashRAF = null;
+        }
+      };
+      burnWashRAF = requestAnimationFrame(step);
+    }
+
+    function updateAndRenderBurnWashFluid(dt, tSec) {
+      const canvas = document.getElementById('burnWashSudsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      burnWashClothVel.x *= 0.88;
+      burnWashClothVel.y *= 0.88;
+
+      const clothX = burnWashClothVel.cx;
+      const clothY = burnWashClothVel.cy;
+
+      for (let i = burnWashParticles.length - 1; i >= 0; i--) {
+        const p = burnWashParticles[i];
+        p.age += dt;
+        if (p.age >= p.life) {
+          burnWashParticles.splice(i, 1);
+          continue;
+        }
+
+        if (clothX >= 0 && isDraggingBurnWashcloth) {
+          const dx = p.x - clothX;
+          const dy = p.y - clothY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < 135) {
+            const push = (1 - dist / 135) * 240 * dt;
+            p.vx += (dx / dist) * push + burnWashClothVel.x * 0.08 * dt;
+            p.vy += (dy / dist) * push + burnWashClothVel.y * 0.08 * dt;
+          }
+        }
+
+        const swirl = Math.sin(p.y * 0.018 + tSec * 3.1 + p.seed) * 18;
+        if (p.kind === 'foam') {
+          p.vx = p.vx * 0.91 + swirl * dt * 0.6;
+          p.vy = p.vy * 0.91 + 12 * dt;
+          p.r += dt * 4.5;
+        } else if (p.kind === 'bubble') {
+          p.vx = p.vx * 0.93 + swirl * dt * 1.4;
+          p.vy = p.vy * 0.93 - 10 * dt + Math.cos(p.x * 0.02 + tSec * 2.4) * 10 * dt;
+        } else if (p.kind === 'drip') {
+          p.vx = p.vx * 0.95 - 38 * dt + swirl * dt * 0.35;
+          p.vy = p.vy * 0.96 + 155 * dt;
+          p.trail.push({ x: p.x, y: p.y, r: p.r * 0.42 });
+          if (p.trail.length > 10) p.trail.shift();
+        }
+
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        const lifeRatio = p.age / p.life;
+        const fadeIn = Math.min(1, p.age / 0.14);
+        const fadeOut = lifeRatio > 0.62 ? Math.max(0, 1 - (lifeRatio - 0.62) / 0.38) : 1;
+        const alpha = fadeIn * fadeOut * p.alpha;
+
+        if (p.kind === 'foam') {
+          const grad = ctx.createRadialGradient(p.x - p.r * 0.25, p.y - p.r * 0.25, p.r * 0.1, p.x, p.y, p.r);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.92})`);
+          grad.addColorStop(0.55, `rgba(232, 248, 255, ${alpha * 0.62})`);
+          grad.addColorStop(1, `rgba(186, 230, 253, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === 'bubble') {
+          const grad = ctx.createRadialGradient(p.x - p.r * 0.32, p.y - p.r * 0.32, p.r * 0.12, p.x, p.y, p.r);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.95})`);
+          grad.addColorStop(0.55, `rgba(219, 244, 255, ${alpha * 0.34})`);
+          grad.addColorStop(0.88, `rgba(165, 224, 255, ${alpha * 0.58})`);
+          grad.addColorStop(1, `rgba(255, 255, 255, ${alpha * 0.85})`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.78})`;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.92})`;
+          ctx.beginPath();
+          ctx.ellipse(p.x - p.r * 0.35, p.y - p.r * 0.35, p.r * 0.28, p.r * 0.14, -Math.PI / 4, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === 'drip') {
+          for (let ti = 0; ti < p.trail.length; ti++) {
+            const tr = p.trail[ti];
+            const tAlpha = alpha * ((ti + 1) / p.trail.length) * 0.45;
+            ctx.fillStyle = `rgba(235, 249, 255, ${tAlpha})`;
+            ctx.beginPath();
+            ctx.arc(tr.x, tr.y, tr.r * ((ti + 1) / p.trail.length), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          const angle = Math.atan2(p.vy, p.vx) - Math.PI / 2;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(angle);
+          const grad = ctx.createRadialGradient(-p.r * 0.25, -p.r * 0.2, p.r * 0.1, 0, 0, p.r * 1.4);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.95})`);
+          grad.addColorStop(0.6, `rgba(214, 243, 255, ${alpha * 0.78})`);
+          grad.addColorStop(1, `rgba(147, 210, 253, ${alpha * 0.35})`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r * 0.88, p.r * 1.38, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    function handleBurnWashCanvasTap(e) {
+      if (burnDressingCurrentStep !== 'burn_wash' && burnDressingCurrentStep !== 'burn_wash_done') return;
+      const canvas = document.getElementById('burnWashSudsCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      let popped = false;
+      for (let i = burnWashParticles.length - 1; i >= 0; i--) {
+        const p = burnWashParticles[i];
+        if (p.kind === 'bubble' && Math.hypot(p.x - x, p.y - y) <= p.r + 18) {
+          burnWashParticles.splice(i, 1);
+          popped = true;
+          for (let k = 0; k < 4; k++) {
+            const ang = (Math.PI * 2 * k) / 4 + Math.random() * 0.5;
+            burnWashParticles.push({
+              kind: 'foam', x: p.x, y: p.y,
+              vx: Math.cos(ang) * 70, vy: Math.sin(ang) * 70,
+              r: 4 + Math.random() * 4, life: 0.45, age: 0, alpha: 0.75, seed: Math.random() * 10
+            });
+          }
+          break;
+        }
+      }
+    }
+
+    let lastBurnWashSudTime = 0;
+    function spawnBurnWashSud(cxPct, cyPct, vxPct, vyPct) {
+      const now = Date.now();
+      if (now - lastBurnWashSudTime < 45) return;
+      lastBurnWashSudTime = now;
+
+      const x = (cxPct / 100) * 1366;
+      const y = (cyPct / 100) * 1024;
+      const vx = (vxPct / 100) * 1366;
+      const vy = (vyPct / 100) * 1024;
+
+      burnWashClothVel.cx = x;
+      burnWashClothVel.cy = y;
+      burnWashClothVel.x = vx;
+      burnWashClothVel.y = vy;
+
+      for (let i = 0; i < 3; i++) {
+        burnWashParticles.push({
+          kind: 'foam',
+          x: x + (Math.random() - 0.5) * 95,
+          y: y + (Math.random() - 0.5) * 80,
+          vx: vx * 0.22 + (Math.random() - 0.5) * 65,
+          vy: vy * 0.22 + (Math.random() - 0.5) * 55,
+          r: 16 + Math.random() * 22,
+          life: 1.5 + Math.random() * 0.9,
+          age: 0,
+          alpha: 0.72,
+          seed: Math.random() * 12
+        });
+      }
+
+      for (let i = 0; i < 2; i++) {
+        burnWashParticles.push({
+          kind: 'bubble',
+          x: x + (Math.random() - 0.5) * 110,
+          y: y + (Math.random() - 0.5) * 90,
+          vx: vx * 0.28 + (Math.random() - 0.5) * 95,
+          vy: vy * 0.28 - 20 - Math.random() * 45,
+          r: 7 + Math.random() * 14,
+          life: 1.7 + Math.random() * 1.1,
+          age: 0,
+          alpha: 0.92,
+          seed: Math.random() * 12
+        });
+      }
+
+      if (Math.random() < 0.65) {
+        burnWashParticles.push({
+          kind: 'drip',
+          x: x + (Math.random() - 0.5) * 70,
+          y: y + 12 + Math.random() * 35,
+          vx: vx * 0.12 - 12,
+          vy: 25 + Math.random() * 25,
+          r: 5 + Math.random() * 4.5,
+          life: 1.65 + Math.random() * 0.85,
+          age: 0,
+          alpha: 0.9,
+          seed: Math.random() * 12,
+          trail: []
+        });
+      }
+
+      if (burnWashParticles.length > 260) {
+        burnWashParticles.splice(0, burnWashParticles.length - 260);
+      }
+      if (!burnWashRAF) startBurnWashFluidLoop();
+    }
+
+    function startDragBurnWashcloth(e) {
+      if (burnDressingCurrentStep !== 'burn_wash' || burnWashCompleted) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isDraggingBurnWashcloth = true;
+
+      const stage = document.getElementById('burnDressingStage');
+      const clothEl = document.getElementById('burnWashcloth');
+      const armImg = document.getElementById('burnWashArmImg');
+      const washProgressBar = document.getElementById('burnWashProgressBar');
+      const washPctText = document.getElementById('burnWashPctText');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+      if (!stage || !clothEl) return;
+
+      clothEl.classList.add('dragging');
+      clothEl.style.transition = 'none';
+
+      const rect = stage.getBoundingClientRect();
+      let prevCx = null;
+      let prevCy = null;
+      let prevMoveTime = performance.now();
+
+      const updateWheel = (pct) => {
+        if (washProgressBar) washProgressBar.style.strokeDashoffset = String(113.1 * (1 - pct));
+        if (washPctText) washPctText.textContent = Math.round(pct * 100) + '%';
+        if (armImg) {
+          armImg.style.filter = `brightness(${(1 + pct * 0.06).toFixed(3)}) saturate(${(1 - pct * 0.14).toFixed(3)})`;
+        }
+      };
+
+      const updateClothPos = (clientX, clientY) => {
+        const leftPct = Math.max(0, Math.min(72, ((clientX - rect.left) / rect.width) * 100 - 14.5));
+        const topPct = Math.max(4, Math.min(76, ((clientY - rect.top) / rect.height) * 100 - 14));
+        clothEl.style.left = leftPct + '%';
+        clothEl.style.top = topPct + '%';
+
+        const cxPct = leftPct + 14.5;
+        const cyPct = topPct + 14;
+        const isOverBurn = (cxPct >= 28 && cxPct <= 68 && cyPct >= 44 && cyPct <= 92);
+        const now = performance.now();
+        const dtSec = Math.max(0.012, (now - prevMoveTime) / 1000);
+        prevMoveTime = now;
+
+        if (isOverBurn) {
+          clothEl.classList.add('is-scrubbing');
+          if (prevCx !== null && prevCy !== null) {
+            const dxPct = cxPct - prevCx;
+            const dyPct = cyPct - prevCy;
+            const distPct = Math.hypot(dxPct, dyPct);
+            if (distPct > 0.2) {
+              spawnBurnWashSud(cxPct, cyPct, dxPct / dtSec, dyPct / dtSec);
+              burnWashProgress = Math.min(1, burnWashProgress + (distPct / 480));
+              updateWheel(burnWashProgress);
+              if (burnWashProgress >= 0.30 && !burnWashMidPromptShown) {
+                burnWashMidPromptShown = true;
+                if (promptText) {
+                  promptText.textContent = 'Keep scrubbing gently until the burn looks healthy and clean!';
+                }
+                if (promptBar) {
+                  promptBar.classList.remove('highlight-advance');
+                  void promptBar.offsetWidth;
+                  promptBar.classList.add('highlight-advance');
+                }
+              }
+              if (burnWashProgress >= 1) {
+                completeBurnWashStep();
+              }
+            }
+          }
+          prevCx = cxPct;
+          prevCy = cyPct;
+        } else {
+          clothEl.classList.remove('is-scrubbing');
+          prevCx = cxPct;
+          prevCy = cyPct;
+        }
+      };
+
+      const onMove = (ev) => {
+        if (!isDraggingBurnWashcloth) return;
+        updateClothPos(ev.clientX, ev.clientY);
+      };
+
+      const onUp = () => {
+        isDraggingBurnWashcloth = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        clothEl.classList.remove('is-scrubbing');
+        if (!burnWashCompleted) {
+          clothEl.classList.remove('dragging');
+          clothEl.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+          clothEl.style.left = '9%';
+          clothEl.style.top = '10%';
+        }
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function completeBurnWashStep() {
+      if (burnWashCompleted) return;
+      burnWashCompleted = true;
+      isDraggingBurnWashcloth = false;
+      burnDressingCurrentStep = 'burn_wash_done';
+
+      const clothEl = document.getElementById('burnWashcloth');
+      const washProgressBar = document.getElementById('burnWashProgressBar');
+      const washPctText = document.getElementById('burnWashPctText');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (clothEl) {
+        clothEl.classList.remove('is-scrubbing');
+        clothEl.style.display = 'none';
+      }
+      if (washProgressBar) washProgressBar.style.strokeDashoffset = '0';
+      if (washPctText) washPctText.textContent = '100%';
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
+
+      if (promptText) {
+        promptText.textContent = "Great job! The burn is clean and the patient's skin is healthy and cared for.";
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+      burnWashDoneTimer = setTimeout(() => {
+        enterBurnExaminedStep();
+      }, 2200);
+    }
+
+    function enterBurnExaminedStep() {
+      burnDressingCurrentStep = 'burn_examined';
+      syncBurnScrubBar(6);
+      const washScene = document.getElementById('burnWashScene');
+      const examinedScene = document.getElementById('burnExaminedScene');
+      const otRomScene = document.getElementById('burnOTROMScene');
+      const redressScene = document.getElementById('burnRedressScene');
+      const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (washScene) {
+        washScene.style.opacity = '0';
+        setTimeout(() => {
+          if (burnDressingCurrentStep !== 'burn_wash' && burnDressingCurrentStep !== 'burn_wash_done') {
+            washScene.style.display = 'none';
+          }
+        }, 560);
+      }
+      if (backdropImg) backdropImg.src = 'assets/BurnDressing/InTubExamined.png';
+      if (examinedScene) {
+        examinedScene.style.display = 'block';
+        examinedScene.style.opacity = '0';
+        requestAnimationFrame(() => {
+          examinedScene.style.opacity = '1';
+        });
+      }
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
+      if (promptText) {
+        promptText.textContent = "Next, the doctor and nurse check the patient's burn. Looks good!";
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+      if (burnOTROMTimer) clearTimeout(burnOTROMTimer);
+      burnOTROMTimer = setTimeout(enterBurnOTROMStep, 3000);
+    }
+
+    function enterBurnOTROMStep() {
+      burnDressingCurrentStep = 'burn_ot_rom';
+      syncBurnScrubBar(7);
+      const examinedScene = document.getElementById('burnExaminedScene');
+      const otRomScene = document.getElementById('burnOTROMScene');
+      const redressScene = document.getElementById('burnRedressScene');
+      const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+      const frames = [
+        document.getElementById('burnOTROMFrame0'),
+        document.getElementById('burnOTROMFrame1'),
+        document.getElementById('burnOTROMFrame2')
+      ];
+
+      if (examinedScene) {
+        examinedScene.style.opacity = '0';
+        setTimeout(() => {
+          if (burnDressingCurrentStep !== 'burn_examined') {
+            examinedScene.style.display = 'none';
+          }
+        }, 620);
+      }
+      if (backdropImg) backdropImg.src = 'assets/BurnDressing/InTubOTROM1.png';
+      frames.forEach((f, idx) => {
+        if (f) f.style.opacity = idx === 0 ? '1' : '0';
+      });
+      if (otRomScene) {
+        otRomScene.style.display = 'block';
+        otRomScene.style.opacity = '0';
+        requestAnimationFrame(() => {
+          otRomScene.style.opacity = '1';
+        });
+      }
+      if (burnOTROMInterval) clearInterval(burnOTROMInterval);
+      const seq = [0, 0, 1, 2, 2, 1];
+      let stepIdx = 0;
+      burnOTROMInterval = setInterval(() => {
+        if (burnDressingCurrentStep !== 'burn_ot_rom') {
+          clearInterval(burnOTROMInterval);
+          burnOTROMInterval = null;
+          return;
+        }
+        stepIdx = (stepIdx + 1) % seq.length;
+        const active = seq[stepIdx];
+        frames.forEach((f, idx) => {
+          if (f) f.style.opacity = idx === active ? '1' : '0';
+        });
+      }, 155);
+
+      if (promptText) {
+        promptText.textContent = 'Next, an occupational therapist helps with gentle range of motion exercises to keep the arm flexible and healing well!';
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+      if (burnRedressTimer) clearTimeout(burnRedressTimer);
+      burnRedressTimer = setTimeout(enterBurnRedressStep, 4800);
+    }
+
+    function enterBurnRedressStep() {
+      burnDressingCurrentStep = 'burn_redress';
+      syncBurnScrubBar(8);
+      burnRedressPhase = 'ointment';
+      burnOintmentProgress = 0;
+      burnGauzeProgress = 0;
+      isDraggingBurnOintment = false;
+      isDraggingBurnGauze = false;
+
+      if (burnOTROMInterval) {
+        clearInterval(burnOTROMInterval);
+        burnOTROMInterval = null;
+      }
+
+      const otRomScene = document.getElementById('burnOTROMScene');
+      const redressScene = document.getElementById('burnRedressScene');
+      const canvas = document.getElementById('burnRedressCanvas');
+      const finalBandage = document.getElementById('burnRedressBandageFinalImg');
+      const sparkleLayer = document.getElementById('burnRedressSparkleLayer');
+      const ointmentTube = document.getElementById('burnOintmentTube');
+      const gauzeRoll = document.getElementById('burnGauzeRoll');
+      const ointmentBar = document.getElementById('burnOintmentProgressBar');
+      const ointmentPct = document.getElementById('burnOintmentPctText');
+      const gauzeBar = document.getElementById('burnGauzeProgressBar');
+      const gauzePct = document.getElementById('burnGauzePctText');
+      const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (!burnRedressBandageImg) {
+        burnRedressBandageImg = new Image();
+        burnRedressBandageImg.src = 'assets/BurnDressing/Bandage.png';
+      }
+
+      if (otRomScene) {
+        otRomScene.style.opacity = '0';
+        setTimeout(() => {
+          if (burnDressingCurrentStep !== 'burn_ot_rom') {
+            otRomScene.style.display = 'none';
+          }
+        }, 620);
+      }
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      if (finalBandage) finalBandage.style.opacity = '0';
+      if (sparkleLayer) sparkleLayer.style.display = 'none';
+      if (ointmentBar) ointmentBar.style.strokeDashoffset = '113.1';
+      if (ointmentPct) ointmentPct.textContent = '0%';
+      if (gauzeBar) gauzeBar.style.strokeDashoffset = '113.1';
+      if (gauzePct) gauzePct.textContent = '0%';
+      if (ointmentTube) {
+        ointmentTube.style.display = 'block';
+        ointmentTube.style.left = '10%';
+        ointmentTube.style.top = '12%';
+        ointmentTube.style.transition = '';
+        ointmentTube.classList.remove('dragging');
+      }
+      if (gauzeRoll) {
+        gauzeRoll.style.display = 'none';
+        gauzeRoll.style.left = '10%';
+        gauzeRoll.style.top = '12%';
+        gauzeRoll.style.transition = '';
+        gauzeRoll.classList.remove('dragging');
+      }
+      if (backdropImg) backdropImg.src = 'assets/BurnDressing/BandageBackground.png';
+      if (redressScene) {
+        redressScene.style.display = 'block';
+        redressScene.style.opacity = '0';
+        requestAnimationFrame(() => {
+          redressScene.style.opacity = '1';
+        });
+      }
+      if (promptText) {
+        promptText.textContent = 'Last step! Drag the ointment tube over the clean burn to apply soothing medicine.';
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+    }
+
+    function startDragBurnOintment(e) {
+      if (burnDressingCurrentStep !== 'burn_redress' || burnRedressPhase !== 'ointment') return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const tube = document.getElementById('burnOintmentTube');
+      const stage = document.getElementById('burnDressingStage');
+      const canvas = document.getElementById('burnRedressCanvas');
+      const bar = document.getElementById('burnOintmentProgressBar');
+      const pctText = document.getElementById('burnOintmentPctText');
+      if (!tube || !stage || !canvas) return;
+
+      isDraggingBurnOintment = true;
+      tube.classList.add('dragging');
+      tube.style.transition = 'none';
+
+      const ctx = canvas.getContext('2d');
+      const rect = stage.getBoundingClientRect();
+      let prevCx = null;
+      let prevCy = null;
+
+      const paintOintment = (cxPct, cyPct) => {
+        if (!ctx) return;
+        const px = (cxPct / 100) * canvas.width;
+        const py = (cyPct / 100) * canvas.height;
+        const grad = ctx.createRadialGradient(px, py, 6, px, py, 44);
+        grad.addColorStop(0, 'rgba(224, 247, 250, 0.42)');
+        grad.addColorStop(0.55, 'rgba(207, 250, 254, 0.24)');
+        grad.addColorStop(1, 'rgba(207, 250, 254, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(px, py, 44, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      const updatePos = (clientX, clientY) => {
+        const leftPct = Math.max(0, Math.min(78, ((clientX - rect.left) / rect.width) * 100 - 11));
+        const topPct = Math.max(4, Math.min(78, ((clientY - rect.top) / rect.height) * 100 - 11));
+        tube.style.left = leftPct + '%';
+        tube.style.top = topPct + '%';
+
+        const tipX = leftPct + 6;
+        const tipY = topPct + 6;
+        const isOverBurn = (tipX >= 28 && tipX <= 68 && tipY >= 44 && tipY <= 92);
+
+        if (isOverBurn) {
+          if (prevCx !== null && prevCy !== null) {
+            const dist = Math.hypot(tipX - prevCx, tipY - prevCy);
+            if (dist > 0.3) {
+              paintOintment(tipX, tipY);
+              burnOintmentProgress = Math.min(1, burnOintmentProgress + dist / 180);
+              if (bar) bar.style.strokeDashoffset = String(113.1 * (1 - burnOintmentProgress));
+              if (pctText) pctText.textContent = Math.round(burnOintmentProgress * 100) + '%';
+              if (burnOintmentProgress >= 1) {
+                completeBurnOintmentPhase();
+              }
+            }
+          }
+        }
+        prevCx = tipX;
+        prevCy = tipY;
+      };
+
+      const onMove = (ev) => {
+        if (!isDraggingBurnOintment) return;
+        updatePos(ev.clientX, ev.clientY);
+      };
+      const onUp = () => {
+        isDraggingBurnOintment = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (burnRedressPhase === 'ointment') {
+          tube.classList.remove('dragging');
+          tube.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+          tube.style.left = '10%';
+          tube.style.top = '12%';
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function completeBurnOintmentPhase() {
+      if (burnRedressPhase !== 'ointment') return;
+      burnRedressPhase = 'bandage';
+      isDraggingBurnOintment = false;
+
+      const tube = document.getElementById('burnOintmentTube');
+      const gauzeRoll = document.getElementById('burnGauzeRoll');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (tube) tube.style.display = 'none';
+      if (gauzeRoll) {
+        gauzeRoll.style.display = 'block';
+        gauzeRoll.style.left = '10%';
+        gauzeRoll.style.top = '12%';
+      }
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
+      if (promptText) {
+        promptText.textContent = 'Great! Now drag the gauze roll across the forearm to wrap a fresh bandage.';
+      }
+      if (promptBar) {
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+    }
+
+    function startDragBurnGauze(e) {
+      if (burnDressingCurrentStep !== 'burn_redress' || burnRedressPhase !== 'bandage') return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const gauzeRoll = document.getElementById('burnGauzeRoll');
+      const stage = document.getElementById('burnDressingStage');
+      const canvas = document.getElementById('burnRedressCanvas');
+      const bar = document.getElementById('burnGauzeProgressBar');
+      const pctText = document.getElementById('burnGauzePctText');
+      if (!gauzeRoll || !stage || !canvas) return;
+
+      isDraggingBurnGauze = true;
+      gauzeRoll.classList.add('dragging');
+      gauzeRoll.style.transition = 'none';
+
+      const ctx = canvas.getContext('2d');
+      const rect = stage.getBoundingClientRect();
+      let prevCx = null;
+      let prevCy = null;
+
+      const renderPartialBandage = (pct) => {
+        if (!ctx || !burnRedressBandageImg || !burnRedressBandageImg.complete) return;
+        const cx = 660;
+        const cy = 730;
+        const len = 560;
+        const revealLen = len * pct;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.92);
+        ctx.beginPath();
+        ctx.rect(-len / 2, -260, revealLen, 520);
+        ctx.clip();
+        ctx.rotate(0.92);
+        ctx.translate(-cx, -cy);
+        ctx.drawImage(burnRedressBandageImg, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      };
+
+      const updatePos = (clientX, clientY) => {
+        const leftPct = Math.max(0, Math.min(77, ((clientX - rect.left) / rect.width) * 100 - 11.5));
+        const topPct = Math.max(4, Math.min(77, ((clientY - rect.top) / rect.height) * 100 - 11.5));
+        gauzeRoll.style.left = leftPct + '%';
+        gauzeRoll.style.top = topPct + '%';
+
+        const cxPct = leftPct + 11.5;
+        const cyPct = topPct + 11.5;
+        const isOverArm = (cxPct >= 26 && cxPct <= 70 && cyPct >= 42 && cyPct <= 95);
+
+        if (isOverArm) {
+          if (prevCx !== null && prevCy !== null) {
+            const dist = Math.hypot(cxPct - prevCx, cyPct - prevCy);
+            if (dist > 0.3) {
+              burnGauzeProgress = Math.min(1, burnGauzeProgress + dist / 210);
+              renderPartialBandage(burnGauzeProgress);
+              if (bar) bar.style.strokeDashoffset = String(113.1 * (1 - burnGauzeProgress));
+              if (pctText) pctText.textContent = Math.round(burnGauzeProgress * 100) + '%';
+              if (burnGauzeProgress >= 1) {
+                completeBurnRedressStep();
+              }
+            }
+          }
+        }
+        prevCx = cxPct;
+        prevCy = cyPct;
+      };
+
+      const onMove = (ev) => {
+        if (!isDraggingBurnGauze) return;
+        updatePos(ev.clientX, ev.clientY);
+      };
+      const onUp = () => {
+        isDraggingBurnGauze = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (burnRedressPhase === 'bandage') {
+          gauzeRoll.classList.remove('dragging');
+          gauzeRoll.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+          gauzeRoll.style.left = '10%';
+          gauzeRoll.style.top = '12%';
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function completeBurnRedressStep() {
+      if (burnRedressPhase === 'done') return;
+      burnRedressPhase = 'done';
+      isDraggingBurnGauze = false;
+
+      const gauzeRoll = document.getElementById('burnGauzeRoll');
+      const finalBandage = document.getElementById('burnRedressBandageFinalImg');
+      const sparkleLayer = document.getElementById('burnRedressSparkleLayer');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (gauzeRoll) gauzeRoll.style.display = 'none';
+      if (finalBandage) finalBandage.style.opacity = '1';
+      if (sparkleLayer) sparkleLayer.style.display = 'block';
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
+
+      if (promptText) {
+        promptText.textContent = "All done! Our patient's burn is soothed, wrapped, and protected!";
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+      if (burnDressingVictoryTimer) clearTimeout(burnDressingVictoryTimer);
+      burnDressingVictoryTimer = setTimeout(showBurnDressingFinalVictory, 2400);
     }
 
     function enterBurnTubRoom() {
       burnDressingCurrentStep = 'tub_room_pt';
+      syncBurnScrubBar(2);
       const tubScene = document.getElementById('burnTubRoomScene');
+      const bandageCutScene = document.getElementById('burnBandageCutScene');
+      const washScene = document.getElementById('burnWashScene');
+      const examinedScene = document.getElementById('burnExaminedScene');
+      const otRomScene = document.getElementById('burnOTROMScene');
+      const redressScene = document.getElementById('burnRedressScene');
+      const washSudsCanvas = document.getElementById('burnWashSudsCanvas');
+      const washArmImg = document.getElementById('burnWashArmImg');
+      const washcloth = document.getElementById('burnWashcloth');
+      const washProgressBar = document.getElementById('burnWashProgressBar');
+      const washPctText = document.getElementById('burnWashPctText');
+      const bandageBitsImg = document.getElementById('burnBandageBitsArmImg');
+      const bandageWrapImg = document.getElementById('burnBandageWrapImg');
+      const bandageCutImg = document.getElementById('burnBandageCutImg');
+      const bandageDottedSVG = document.getElementById('burnBandageDottedSVG');
+      const bandageScissorsImg = document.getElementById('burnBandageScissorsImg');
+      const waterDroplet = document.getElementById('burnWaterDroplet');
+      const soakProgressBar = document.getElementById('burnSoakProgressBar');
+      const soakPctText = document.getElementById('burnSoakPctText');
       const tubWithPtImg = document.getElementById('burnTubRoomWithPtBG');
       const tubInTubImg = document.getElementById('burnTubRoomInTubBG');
       const tubPlusBox = document.getElementById('burnTubMedPlusContainer');
@@ -27411,7 +29070,10 @@
       const promptText = document.getElementById('burnDressingPromptText');
       const promptBar = document.getElementById('burnDressingPromptBar');
 
-      if (tubWithPtImg) tubWithPtImg.style.opacity = '1';
+      if (tubWithPtImg) {
+        tubWithPtImg.src = 'assets/BurnDressing/TubRoomWithPt.png';
+        tubWithPtImg.style.opacity = '1';
+      }
       if (tubInTubImg) tubInTubImg.style.opacity = '0';
       if (tubPlusBox) tubPlusBox.innerHTML = '';
       if (tubBubbleBox) tubBubbleBox.innerHTML = '';
@@ -27439,13 +29101,11 @@
       burnTubRoomPtTimer = setTimeout(() => {
         if (burnDressingCurrentStep !== 'tub_room_pt') return;
         spawnBurnTubMedPluses();
-        if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
 
         burnTubChangePromptTimer = setTimeout(() => {
-          burnDressingCurrentStep = 'tub_room_click_pt';
-          if (tubHitArea) tubHitArea.style.display = 'block';
+          burnDressingCurrentStep = 'bandage_intro';
           if (promptText) {
-            promptText.textContent = 'Click on the patient to help them change out of their clothing and bandages!';
+            promptText.textContent = "Before changing clothes, let's remove our patient's bandages!";
           }
           if (promptBar) {
             promptBar.style.opacity = '1';
@@ -27454,9 +29114,350 @@
             void promptBar.offsetWidth;
             promptBar.classList.add('highlight-advance');
           }
+          burnBandageIntroTimer = setTimeout(enterBurnBandageCutScene, 1600);
         }, 2800);
       }, 650);
     }
+
+    function enterBurnBandageCutScene() {
+      burnDressingCurrentStep = 'bandage_cut';
+      syncBurnScrubBar(3);
+      isDraggingBurnBandageCut = false;
+      burnBandageCutCompleted = false;
+      burnBandageMinProj = 1.0;
+      burnBandageMaxProj = 0.0;
+
+      const cutScene = document.getElementById('burnBandageCutScene');
+      const wrapImg = document.getElementById('burnBandageWrapImg');
+      const cutImg = document.getElementById('burnBandageCutImg');
+      const dottedSVG = document.getElementById('burnBandageDottedSVG');
+      const progressLine = document.getElementById('burnBandageCutProgressLine');
+      const scissorsImg = document.getElementById('burnBandageScissorsImg');
+      const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (wrapImg) wrapImg.style.opacity = '1';
+      if (cutImg) cutImg.style.opacity = '0';
+      if (dottedSVG) dottedSVG.style.display = 'block';
+      if (progressLine) {
+        progressLine.setAttribute('x1', '797');
+        progressLine.setAttribute('y1', '564');
+        progressLine.setAttribute('x2', '797');
+        progressLine.setAttribute('y2', '564');
+      }
+      if (scissorsImg) {
+        scissorsImg.style.opacity = '1';
+        scissorsImg.style.transform = 'none';
+      }
+      if (cutScene) {
+        cutScene.style.display = 'block';
+        cutScene.style.opacity = '0';
+        requestAnimationFrame(() => {
+          cutScene.style.opacity = '1';
+        });
+      }
+      if (backdropImg) backdropImg.src = 'assets/BurnDressing/BandageBackground.png';
+      if (promptText) {
+        promptText.textContent = 'Drag your finger along the dotted line to cut off the bandages!';
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+    }
+
+    function updateBurnBandageCutDrag(clientX, clientY) {
+      if (burnDressingCurrentStep !== 'bandage_cut' || burnBandageCutCompleted) return;
+      const cutScene = document.getElementById('burnBandageCutScene');
+      if (!cutScene) return;
+      const rect = cutScene.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const sx = ((clientX - rect.left) / rect.width) * 1366;
+      const sy = ((clientY - rect.top) / rect.height) * 1024;
+
+      const ax = 797, ay = 564;
+      const bx = 550, by = 889;
+      const dx = bx - ax, dy = by - ay;
+      const lenSq = dx * dx + dy * dy;
+      let t = ((sx - ax) * dx + (sy - ay) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      const px = ax + t * dx;
+      const py = ay + t * dy;
+      const perpDist = Math.hypot(sx - px, sy - py);
+
+      if (perpDist <= 125) {
+        burnBandageMinProj = Math.min(burnBandageMinProj, t);
+        burnBandageMaxProj = Math.max(burnBandageMaxProj, t);
+
+        const scissorsImg = document.getElementById('burnBandageScissorsImg');
+        if (scissorsImg) {
+          const txPct = ((px - 489) / 1366) * 100;
+          const tyPct = ((py - 248) / 1024) * 100;
+          scissorsImg.style.transform = `translate(${txPct.toFixed(2)}%, ${tyPct.toFixed(2)}%)`;
+        }
+
+        const progressLine = document.getElementById('burnBandageCutProgressLine');
+        if (progressLine && burnBandageMaxProj >= burnBandageMinProj) {
+          progressLine.setAttribute('x1', (ax + burnBandageMinProj * dx).toFixed(1));
+          progressLine.setAttribute('y1', (ay + burnBandageMinProj * dy).toFixed(1));
+          progressLine.setAttribute('x2', (ax + burnBandageMaxProj * dx).toFixed(1));
+          progressLine.setAttribute('y2', (ay + burnBandageMaxProj * dy).toFixed(1));
+        }
+
+        if (burnBandageMaxProj - burnBandageMinProj >= 0.55) {
+          completeBurnBandageCut();
+        }
+      }
+    }
+
+    function completeBurnBandageCut() {
+      if (burnBandageCutCompleted) return;
+      burnBandageCutCompleted = true;
+      isDraggingBurnBandageCut = false;
+      burnDressingCurrentStep = 'bandage_cut_done';
+
+      const wrapImg = document.getElementById('burnBandageWrapImg');
+      const cutImg = document.getElementById('burnBandageCutImg');
+      const dottedSVG = document.getElementById('burnBandageDottedSVG');
+      const scissorsImg = document.getElementById('burnBandageScissorsImg');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (wrapImg) wrapImg.style.opacity = '0';
+      if (cutImg) cutImg.style.opacity = '1';
+      if (dottedSVG) dottedSVG.style.display = 'none';
+      if (scissorsImg) scissorsImg.style.opacity = '0';
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
+
+      if (promptText) {
+        promptText.textContent = 'Great job! The bandage is cut open.';
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+      burnBandageDoneTimer = setTimeout(enterBurnBandageSoakStep, 1800);
+    }
+
+    function enterBurnBandageSoakStep() {
+      burnDressingCurrentStep = 'bandage_soak';
+      burnBandageSoakCompleted = false;
+      isDraggingBurnWater = false;
+
+      const cutImg = document.getElementById('burnBandageCutImg');
+      const bitsImg = document.getElementById('burnBandageBitsArmImg');
+      const waterDroplet = document.getElementById('burnWaterDroplet');
+      const soakProgressBar = document.getElementById('burnSoakProgressBar');
+      const soakPctText = document.getElementById('burnSoakPctText');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (cutImg) cutImg.style.opacity = '0';
+      if (bitsImg) bitsImg.style.opacity = '1';
+      if (waterDroplet) {
+        waterDroplet.style.display = 'block';
+        waterDroplet.style.left = '16%';
+        waterDroplet.style.top = '38%';
+        waterDroplet.style.transition = '';
+        waterDroplet.classList.remove('dragging', 'is-soaking');
+      }
+      if (soakProgressBar) soakProgressBar.style.strokeDashoffset = '113.1';
+      if (soakPctText) soakPctText.textContent = '0%';
+      if (promptText) {
+        promptText.textContent = 'Sometimes parts of the bandage may get stuck. Hold the water droplet over the pieces of bandage to soak them off!';
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+    }
+
+    function startDragBurnWater(e) {
+      if (burnDressingCurrentStep !== 'bandage_soak' || burnBandageSoakCompleted) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isDraggingBurnWater = true;
+
+      const stage = document.getElementById('burnDressingStage');
+      const waterEl = document.getElementById('burnWaterDroplet');
+      const bitsImg = document.getElementById('burnBandageBitsArmImg');
+      const soakProgressBar = document.getElementById('burnSoakProgressBar');
+      const soakPctText = document.getElementById('burnSoakPctText');
+      if (!stage || !waterEl) return;
+
+      waterEl.classList.add('dragging');
+      waterEl.style.transition = 'none';
+
+      const rect = stage.getBoundingClientRect();
+      let soakProgress = 0; // 0..1
+
+      const updateWheel = (pct) => {
+        if (soakProgressBar) soakProgressBar.style.strokeDashoffset = String(113.1 * (1 - pct));
+        if (soakPctText) soakPctText.textContent = Math.round(pct * 100) + '%';
+      };
+
+      const updateWaterPos = (clientX, clientY) => {
+        const leftPct = Math.max(4, Math.min(92, ((clientX - rect.left) / rect.width) * 100 - 4.75));
+        const topPct = Math.max(10, Math.min(86, ((clientY - rect.top) / rect.height) * 100 - 7.5));
+        waterEl.style.left = leftPct + '%';
+        waterEl.style.top = topPct + '%';
+
+        // Check if droplet is over the burn/stuck-bandage zone (approx x=36%..62%, y=52%..88%)
+        const cxPct = leftPct + 4.75;
+        const cyPct = topPct + 7.5;
+        const isOverBurn = (cxPct >= 36 && cxPct <= 62 && cyPct >= 52 && cyPct <= 88);
+
+        if (isOverBurn && !burnSoakHoldInterval) {
+          waterEl.classList.add('is-soaking');
+          burnSoakHoldInterval = setInterval(() => {
+            soakProgress = Math.min(1, soakProgress + (50 / 1800));
+            updateWheel(soakProgress);
+            if (bitsImg) {
+              bitsImg.style.opacity = String(Math.max(0, 1 - soakProgress));
+            }
+            if (soakProgress >= 1) {
+              clearInterval(burnSoakHoldInterval);
+              burnSoakHoldInterval = null;
+              completeBurnBandageSoak();
+            }
+          }, 50);
+        } else if (!isOverBurn && burnSoakHoldInterval) {
+          clearInterval(burnSoakHoldInterval);
+          burnSoakHoldInterval = null;
+          waterEl.classList.remove('is-soaking');
+        }
+      };
+
+      const onMove = (ev) => {
+        if (!isDraggingBurnWater) return;
+        updateWaterPos(ev.clientX, ev.clientY);
+      };
+
+      const onUp = () => {
+        isDraggingBurnWater = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (burnSoakHoldInterval) {
+          clearInterval(burnSoakHoldInterval);
+          burnSoakHoldInterval = null;
+        }
+        waterEl.classList.remove('is-soaking');
+        if (!burnBandageSoakCompleted) {
+          waterEl.classList.remove('dragging');
+          waterEl.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+          waterEl.style.left = '16%';
+          waterEl.style.top = '38%';
+          if (bitsImg) bitsImg.style.opacity = '1';
+          updateWheel(0);
+        }
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function completeBurnBandageSoak() {
+      if (burnBandageSoakCompleted) return;
+      burnBandageSoakCompleted = true;
+      isDraggingBurnWater = false;
+      burnDressingCurrentStep = 'bandage_soak_done';
+
+      const waterEl = document.getElementById('burnWaterDroplet');
+      const bitsImg = document.getElementById('burnBandageBitsArmImg');
+      const soakProgressBar = document.getElementById('burnSoakProgressBar');
+      const soakPctText = document.getElementById('burnSoakPctText');
+      const promptText = document.getElementById('burnDressingPromptText');
+      const promptBar = document.getElementById('burnDressingPromptBar');
+
+      if (waterEl) {
+        waterEl.classList.remove('is-soaking');
+        waterEl.style.display = 'none';
+      }
+      if (soakProgressBar) soakProgressBar.style.strokeDashoffset = '0';
+      if (soakPctText) soakPctText.textContent = '100%';
+      if (bitsImg) bitsImg.style.opacity = '0';
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
+
+      if (promptText) {
+        promptText.textContent = 'Great job! The stuck bandage pieces soaked right off.';
+      }
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+
+      burnSoakDoneTimer = setTimeout(() => {
+        const cutScene = document.getElementById('burnBandageCutScene');
+        const tubHitArea = document.getElementById('burnTubPatientHitArea');
+        const tubWithPtImg = document.getElementById('burnTubRoomWithPtBG');
+        const backdropImg = document.querySelector('#burnDressingBackdrop .burn-backdrop-img');
+
+        burnDressingCurrentStep = 'tub_room_click_pt';
+        syncBurnScrubBar(4);
+        if (tubWithPtImg) tubWithPtImg.src = 'assets/BurnDressing/TubRoomWithPtBurnExposed.png';
+        if (cutScene) {
+          cutScene.style.opacity = '0';
+          setTimeout(() => {
+            if (burnDressingCurrentStep !== 'bandage_cut' && burnDressingCurrentStep !== 'bandage_cut_done' && burnDressingCurrentStep !== 'bandage_soak' && burnDressingCurrentStep !== 'bandage_soak_done') {
+              cutScene.style.display = 'none';
+            }
+          }, 560);
+        }
+        if (backdropImg) backdropImg.src = 'assets/BurnDressing/TubRoomWithPtBurnExposed.png';
+        if (tubHitArea) tubHitArea.style.display = 'block';
+        if (promptText) {
+          promptText.textContent = 'Click on the patient to help them change out of their clothing!';
+        }
+        if (promptBar) {
+          promptBar.style.opacity = '1';
+          promptBar.style.pointerEvents = 'auto';
+          promptBar.classList.remove('highlight-advance');
+          void promptBar.offsetWidth;
+          promptBar.classList.add('highlight-advance');
+        }
+      }, 1800);
+    }
+
+    (function setupBurnBandageCutListeners() {
+      const cutScene = document.getElementById('burnBandageCutScene');
+      if (!cutScene) return;
+      cutScene.addEventListener('pointerdown', (e) => {
+        if (burnDressingCurrentStep !== 'bandage_cut' || burnBandageCutCompleted) return;
+        e.preventDefault();
+        e.stopPropagation();
+        isDraggingBurnBandageCut = true;
+        updateBurnBandageCutDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDraggingBurnBandageCut) return;
+        updateBurnBandageCutDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => {
+        isDraggingBurnBandageCut = false;
+      });
+      window.addEventListener('pointercancel', () => {
+        isDraggingBurnBandageCut = false;
+      });
+    })();
 
     function onBurnStagePokePointerDown(e) {
       if (!canPokeBurnIV || isBurnIVInserted) return;
@@ -27472,7 +29473,6 @@
       burnDressingCurrentStep = 'iv_delivered';
       document.removeEventListener('pointerdown', onBurnStagePokePointerDown, { capture: true });
 
-      if (typeof playShotSound === 'function') playShotSound();
 
       const itemEl = document.getElementById('burnDressingIVMeds');
       const needleImg = document.getElementById('burnDressingIVNeedleImg');
@@ -27497,7 +29497,6 @@
       }
       setTimeout(() => {
         if (needleImg) needleImg.style.display = 'none';
-        if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       }, 260);
 
       if (promptText) {
@@ -27522,7 +29521,6 @@
     let ngTubeSyringeCurrentLeftPct = 15;
     let ngTubeSyringeCurrentTopPct = 55;
     let spraySound = null;
-
     function playSpraySound() {
       if (isSoundMuted) return;
       try {
