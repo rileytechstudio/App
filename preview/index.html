@@ -10480,10 +10480,47 @@
     /* ========================================================= */
     /* SCREEN 5: ABOUT RILEY & SUPPORTING PARTNERS               */
     /* ========================================================= */
-    #screenAbout {
+    #screenAbout,
+    #screenLegal {
       background-color: #ffffff !important;
       color: #1e293b;
       overflow: hidden;
+    }
+
+    .legal-top-container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .legal-bottom-card {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      box-sizing: border-box;
+    }
+
+    .legal-section-heading {
+      font-family: 'Roboto', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #325b72;
+      margin: 0 0 12px 0;
+      line-height: 1.25;
+    }
+
+    .legal-copyright-note {
+      margin: 18px 0 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
     }
 
     .about-screen-container {
@@ -11407,6 +11444,545 @@
     @media (prefers-reduced-motion: reduce) {
       .games-bg-pattern-layer {
         animation-duration: 168s;
+      }
+    }
+
+    /* ========================================================= */
+    /* SCREEN 11: INTERACTIVE HOSPITAL ART GALLERY (FULLSCREEN)  */
+    /* ========================================================= */
+    #screenGallery {
+      background: #1d1828 !important;
+      color: #2b3340 !important;
+      overflow: hidden !important;
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    #screenGallery .screen-content {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+      z-index: 25 !important;
+      overflow: hidden !important;
+    }
+
+    .gallery-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(max(18px, env(safe-area-inset-top, 0px)) + 10px) 18px 6px;
+      z-index: 55;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .gallery-top-bar button {
+      pointer-events: auto;
+    }
+
+    .gallery-room-nav-strip {
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      gap: 6px;
+      padding: 4px 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      pointer-events: auto;
+      max-width: 100%;
+    }
+    .gallery-room-nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #2f3848;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(24, 18, 42, 0.14);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-room-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .gallery-room-pill.active {
+      background: linear-gradient(135deg, #4b239c 0%, #6d3ec9 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 16px rgba(75, 35, 156, 0.36);
+    }
+    .gallery-room-pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(75, 35, 156, 0.12);
+      color: #4b239c;
+    }
+    .gallery-room-pill.active .gallery-room-pill-num {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .gallery-stage-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #221d2d;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .gallery-scene-canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 1200px;
+      height: 896px;
+    }
+
+    .gallery-room-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .gallery-room-scene.entering-next {
+      animation: gallerySlideInNext 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-room-scene.entering-prev {
+      animation: gallerySlideInPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes gallerySlideInNext {
+      from { opacity: 0.4; transform: translateX(36px) scale(0.99); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes gallerySlideInPrev {
+      from { opacity: 0.4; transform: translateX(-36px) scale(0.99); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .gallery-room-bg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+    }
+
+    .gallery-frame-hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+    }
+
+    .gallery-frame-hotspot {
+      position: absolute;
+      padding: 0;
+      border: none;
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      transition: box-shadow 0.55s ease-in-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gallery-frame-hotspot:hover,
+    .gallery-frame-hotspot:focus-visible {
+      box-shadow:
+        0 0 12px 2px rgba(56, 189, 248, 0.9),
+        0 0 26px 4px rgba(56, 189, 248, 0.6),
+        0 0 42px 8px rgba(14, 165, 233, 0.35);
+      z-index: 8;
+      outline: none;
+    }
+
+    /* Foyer Arched Doorway Hotspots & Engraved Door Plaques */
+    .gallery-foyer-door {
+      position: absolute;
+      padding: 0;
+      border: 2.5px solid rgba(255, 255, 255, 0);
+      border-radius: 999px 999px 10px 10px;
+      background: rgba(255, 255, 255, 0);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gallery-foyer-door:hover,
+    .gallery-foyer-door:focus-visible {
+      transform: scale(1.03);
+      border-color: #ffd166;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 0 3px rgba(75, 35, 156, 0.28), 0 10px 24px rgba(0, 0, 0, 0.2);
+      z-index: 8;
+      outline: none;
+    }
+
+    .gallery-foyer-plaque {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px 6px;
+      border: 2px solid #a8825d;
+      border-radius: 5px;
+      background: #fdf6e6;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 3px 8px rgba(75, 52, 35, 0.22);
+      cursor: pointer;
+      color: #462f1f;
+      font-family: inherit;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      pointer-events: auto;
+      z-index: 7;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gallery-foyer-plaque:hover,
+    .gallery-foyer-plaque:focus-visible {
+      color: #4b239c;
+      background: #ffffff;
+      border-color: #4b239c;
+      box-shadow: 0 0 0 3px rgba(255, 215, 102, 0.55), 0 6px 16px rgba(75, 35, 156, 0.25);
+      outline: none;
+      z-index: 9;
+    }
+
+    .gallery-frame-hotspot.spotlight-glow {
+      box-shadow:
+        0 0 12px 2px rgba(56, 189, 248, 0.88),
+        0 0 24px 4px rgba(56, 189, 248, 0.58),
+        0 0 38px 7px rgba(14, 165, 233, 0.32);
+      z-index: 6;
+    }
+
+    /* Floating Back to Foyer Button (Shown Only Inside Rooms) */
+    .gallery-back-foyer-btn {
+      position: absolute;
+      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, rgba(75, 35, 156, 0.92) 0%, rgba(109, 62, 201, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(24, 16, 44, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .gallery-back-foyer-btn.visible {
+      display: inline-flex;
+    }
+    .gallery-back-foyer-btn:hover {
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 12px 28px rgba(75, 35, 156, 0.42);
+    }
+    .gallery-back-foyer-btn:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    /* Frame Wall Lightbox Modal */
+    .gallery-frame-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(18, 22, 34, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .gallery-frame-modal.open {
+      display: flex;
+      animation: galleryModalFade 0.22s ease;
+    }
+    @keyframes galleryModalFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .gallery-frame-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      background: #fdfbf7;
+      border-radius: 24px;
+      border: 3px solid #e7decb;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #242b38;
+    }
+
+    .gallery-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #ffffff;
+      border-bottom: 1.5px solid #efe8dc;
+    }
+    .gallery-modal-room-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(75, 35, 156, 0.1);
+      color: #4b239c;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .gallery-modal-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: #667085;
+      margin-left: 8px;
+    }
+    .gallery-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f2eef8;
+      color: #4b239c;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .gallery-modal-close:hover {
+      background: #e4dcf4;
+      transform: scale(1.06);
+    }
+
+    .gallery-modal-stage {
+      position: relative;
+      padding: 18px 54px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #ffffff 0%, #f4efe6 100%);
+    }
+
+    .gallery-matboard {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      border: 8px solid #d4a853;
+      box-shadow: inset 0 0 0 2px #f2ece0, 0 12px 28px rgba(32, 26, 18, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .gallery-matboard img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .gallery-exhibit-svg-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-modal-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(75, 35, 156, 0.18);
+      background: rgba(255, 255, 255, 0.94);
+      color: #4b239c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .gallery-modal-nav-arrow:hover {
+      background: #4b239c;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.06);
+    }
+    .gallery-modal-nav-arrow.prev { left: 10px; }
+    .gallery-modal-nav-arrow.next { right: 10px; }
+
+    .gallery-modal-plaque {
+      padding: 12px 22px 10px;
+      background: #fdfbf7;
+      text-align: center;
+    }
+    .gallery-modal-title {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #242b38;
+    }
+    .gallery-modal-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #4f596b;
+    }
+
+    .gallery-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px 16px;
+      background: #ffffff;
+      border-top: 1.5px solid #efe8dc;
+      flex-wrap: wrap;
+    }
+    .gallery-modal-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1;
+    }
+    .gallery-modal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #d5cde3;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, width 0.15s ease;
+    }
+    .gallery-modal-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: #4b239c;
+    }
+
+    .gallery-modal-room-next {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(75, 35, 156, 0.22);
+      background: #f4effb;
+      color: #4b239c;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .gallery-modal-room-next:hover {
+      background: #e6dcf8;
+    }
+
+    @media (max-width: 680px) {
+      .gallery-top-bar {
+        padding: calc(max(12px, env(safe-area-inset-top, 0px)) + 8px) 12px 4px;
+      }
+      .gallery-door-btn {
+        width: 34px;
+        height: 64px;
+        border-radius: 18px 18px 10px 10px;
+      }
+      .gallery-door-btn.prev { left: 8px; }
+      .gallery-door-btn.next { right: 8px; }
+      .gallery-door-label {
+        display: none;
+      }
+      .gallery-foyer-door-tag {
+        font-size: 9px;
+        padding: 3px 7px;
+        top: -24px;
+      }
+      .gallery-plaque-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 9px 12px;
+        gap: 8px;
+        width: calc(100% - 20px);
+        bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+      }
+      .gallery-plaque-title {
+        font-size: 15px;
+      }
+      .gallery-plaque-desc {
+        font-size: 12px;
+      }
+      .gallery-browse-btn {
+        justify-content: center;
+      }
+      .gallery-modal-stage {
+        padding: 12px 44px 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-room-scene.entering-next,
+      .gallery-room-scene.entering-prev,
+      .gallery-hint-pill {
+        animation: none !important;
       }
     }
 
@@ -14681,6 +15257,147 @@
       font-size: 12px;
       color: #94a3b8;
     }
+  
+    .catheter-breath-bubble {
+      position: absolute;
+      width: 12%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.92), rgba(186, 230, 253, 0.72) 55%, rgba(125, 211, 252, 0.55));
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(11px, 1.3vw, 16px);
+      font-weight: 800;
+      color: #0c4a6e;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease, opacity 0.3s ease;
+      animation: catheterFloatBubble 3s ease-in-out infinite;
+    }
+
+    @keyframes catheterFloatBubble {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    .catheter-knee-handle {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 0 #0369a1, 0 8px 20px rgba(2, 132, 199, 0.38);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      font-size: clamp(12px, 1.35vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      z-index: 35;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      animation: catheterKneePulse 1.35s ease-in-out infinite;
+    }
+
+    .catheter-knee-handle:active {
+      transform: translateY(2px) scale(0.96);
+      box-shadow: 0 2px 0 #0369a1, 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    @keyframes catheterKneePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    #catheterFrogJumpWrap {
+      position: absolute;
+      left: 72%;
+      top: 58%;
+      width: 15%;
+      aspect-ratio: 1 / 1;
+      z-index: 36;
+      pointer-events: none;
+      display: none;
+    }
+
+    #catheterFrogJumpWrap.jumping {
+      display: block;
+      animation: catheterFrogCelebrateJump 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+    }
+
+    @keyframes catheterFrogCelebrateJump {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      20% { transform: translateY(6px) scale(1.08, 0.9); }
+      55% { transform: translateY(-48px) scale(0.94, 1.08); }
+      85% { transform: translateY(3px) scale(1.05, 0.95); }
+    }
+
+    .catheter-bubble-burst {
+      position: absolute;
+      width: 12%;
+      aspect-ratio: 1 / 1;
+      pointer-events: none;
+      z-index: 33;
+    }
+
+    .catheter-bubble-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 14px rgba(125, 211, 252, 0.75);
+      animation: catheterBubbleRingBurst 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .catheter-bubble-drop {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #7dd3fc);
+      box-shadow: 0 0 6px rgba(186, 230, 253, 0.9);
+      animation: catheterBubbleDropBurst 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes catheterBubbleRingBurst {
+      0% { transform: scale(0.85); opacity: 0.95; border-width: 3px; }
+      100% { transform: scale(1.75); opacity: 0; border-width: 1px; }
+    }
+
+    @keyframes catheterBubbleDropBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.25); opacity: 0; }
+    }
+
+    #catheterInsertionSVG.inserting .catheter-insert-stroke {
+      animation: catheterTubeSlideIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #catheterInsertionSVG.inserting .catheter-bladder-arrival {
+      animation: catheterBladderArrival 0.6s ease-out 1.05s forwards;
+    }
+
+    @keyframes catheterTubeSlideIn {
+      0% { stroke-dashoffset: 280; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes catheterBladderArrival {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+
   </style>
 </head>
 <body>
@@ -14704,6 +15421,7 @@
         <option value="about">Screen: About Riley & Partners</option>
         <option value="settings">Screen: Settings (Preferences & Audio)</option>
         <option value="anatomy-explorer">Screen: Anatomy Explorer</option>
+        <option value="gallery">Screen: Hospital Gallery</option>
         <option value="games">Screen: Games &amp; Activities</option>
         <option value="clz-puzzle">Screen: CLZ Jigsaw Puzzle</option>
         <option value="matching-game">Screen: Matching Memory Game</option>
@@ -14770,7 +15488,7 @@
                       </svg>
                       <span class="card-btn-label">Anatomy Explorer</span>
                     </button>
-                    <button class="card-btn" onclick="openSheet('Gallery')" style="width: 396px;">
+                    <button class="card-btn" onclick="goToGallery()" style="width: 396px;">
                       <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="10" y="14" width="44" height="36" rx="6"/>
                         <circle cx="24" cy="27" r="4"/>
@@ -14813,7 +15531,7 @@
                       </svg>
                       <span class="card-btn-label">Anatomy Explorer</span>
                     </button>
-                    <button class="card-btn" onclick="openSheet('Gallery')" style="width: 156px;">
+                    <button class="card-btn" onclick="goToGallery()" style="width: 156px;">
                       <svg class="card-btn-watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="10" y="14" width="44" height="36" rx="6"/>
                         <circle cx="24" cy="27" r="4"/>
@@ -14847,7 +15565,7 @@
 
             <footer class="home-bottom-toolbar" aria-label="Footer navigation">
               <button type="button" class="home-toolbar-link" onclick="goToAbout()" aria-label="About">About</button>
-              <button type="button" class="home-toolbar-link" onclick="openSheet('Legal')" aria-label="Legal">Legal</button>
+              <button type="button" class="home-toolbar-link" onclick="goToLegal()" aria-label="Legal">Legal</button>
               <span class="home-toolbar-copyright">&copy;2026 Indiana University Health, Inc. All Rights Reserved</span>
             </footer>
           </div>
@@ -14918,6 +15636,11 @@
                   <img src="assets/ButtonPortAccess.png" alt="Port Access" decoding="async" />
                 </button>
 
+                <!-- Card 6: Urinary Catheter -->
+                <button class="procedure-card" id="card-catheter" onclick="openProcedure('Urinary Catheter')">
+                  <img src="assets/ButtonCatheter.png" alt="Urinary Catheter" decoding="async" />
+                </button>
+
               </div>
 
               <!-- Top Purple Fade overlay (Between buttons and search bar, appears when buttons scroll under search bar) -->
@@ -14964,7 +15687,7 @@
               <button class="bottom-tab-btn" onclick="goToAnatomyExplorer()" title="Anatomy Explorer">
                 <img src="assets/Isolated_Anat_Explorer_Not_Selected.png?v=5fa08f" alt="Anatomy Explorer" decoding="async" />
               </button>
-              <button class="bottom-tab-btn" onclick="openSheet('Gallery')" title="Gallery">
+              <button class="bottom-tab-btn" onclick="goToGallery()" title="Gallery">
                 <img src="assets/Isolated_Gallery_Not_Selected.png?v=5fa08f" alt="Gallery" decoding="async" />
               </button>
               <button class="bottom-tab-btn" onclick="goToGames()" title="Games">
@@ -15679,8 +16402,6 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- SCREEN 2D: PORT ACCESS PROCEDURE                          -->
-        <!-- ========================================================= -->
         <!-- SCREEN 2E: BURN DRESSING CHANGE PROCEDURE                 -->
         <!-- ========================================================= -->
         <div id="screenBurnDressing" class="app-screen">
@@ -15965,6 +16686,190 @@
           </div>
         </div>
 
+        <!-- ========================================================= -->
+        <!-- SCREEN 2E: URINARY CATHETER PREPARATION                    -->
+        <!-- ========================================================= -->
+        <div id="screenCatheter" class="app-screen">
+          <div class="burn-dressing-content">
+            <div class="mri-top-bar game-top-bar burn-dressing-top-bar">
+              <button class="game-top-btn" onclick="goToPreparations()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Procedures</span>
+              </button>
+              <div class="game-top-actions">
+                <button class="game-top-btn-icon sound-toggle-btn" onclick="toggleSound()" title="Mute/Unmute Sound" aria-label="Toggle Sound">
+                  <svg class="sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <svg class="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                </button>
+                <button class="game-top-btn-icon game-restart-btn" onclick="initCatheter()" title="Restart Preparation" aria-label="Restart Preparation">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </button>
+                <button class="game-top-btn-icon" onclick="goToHome()" title="Home" aria-label="Home">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="burn-dressing-top-prompt-bar visible" id="catheterPromptBar" role="status" aria-live="polite">
+              <div class="step-instruction-card">
+                <div class="step-instruction-dot"></div>
+                <div class="step-instruction-text" id="catheterPromptText">Welcome! Choose who we're helping get ready for a urinary catheter today.</div>
+              </div>
+            </div>
+
+            <div class="burn-dressing-stage-wrapper" id="catheterStageWrapper">
+              <div id="catheterBackdrop" class="burn-dressing-backdrop" aria-hidden="true">
+                <img class="burn-backdrop-img" src="assets/Catheter/CatheterGirlRoom.png" alt="" decoding="async" />
+              </div>
+              <div class="burn-dressing-stage" id="catheterStage">
+                <!-- Patient Room Layer (Boy or Girl) -->
+                <img id="catheterRoomImg" class="burn-dressing-layer" src="assets/Catheter/CatheterGirlRoom.png" alt="Patient in Hospital Room" decoding="sync" draggable="false" style="z-index: 10;" />
+
+                <!-- Step 0: Boy or Girl Choice Overlay -->
+                <div id="catheterGenderOverlay" class="ng-tube-decision-overlay burn-decision-overlay active" style="z-index: 25;" onclick="event.stopPropagation()">
+                  <div class="ng-tube-decision-buttons">
+                    <button class="ng-tube-choice-btn burn-med-choice-btn" onclick="handleCatheterGenderChoice('boy')">
+                      <span>Boy</span>
+                    </button>
+                    <button class="ng-tube-choice-btn burn-med-choice-btn" onclick="handleCatheterGenderChoice('girl')">
+                      <span>Girl</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step 1: Calming Deep-Breath Bubbles -->
+                <div id="catheterBreathLayer" style="display: none; position: absolute; inset: 0; z-index: 32;">
+                  <button type="button" class="catheter-breath-bubble" style="left: 18%; top: 34%;" onpointerdown="popCatheterBreathBubble(this)" onclick="popCatheterBreathBubble(this)"><span>Breathe</span></button>
+                  <button type="button" class="catheter-breath-bubble" style="left: 44%; top: 26%; animation-delay: 0.5s;" onpointerdown="popCatheterBreathBubble(this)" onclick="popCatheterBreathBubble(this)"><span>Relax</span></button>
+                  <button type="button" class="catheter-breath-bubble" style="left: 70%; top: 35%; animation-delay: 1.0s;" onpointerdown="popCatheterBreathBubble(this)" onclick="popCatheterBreathBubble(this)"><span>Calm</span></button>
+                </div>
+
+                <!-- Step 2: Interactive Froggy Legs Pose Mini-Game -->
+                <div id="catheterFroggyLayer" style="display: none; position: absolute; inset: 0; z-index: 32;">
+                  <img id="catheterFroggyStraightImg" class="burn-dressing-layer" src="assets/Catheter/CatheterGirlLegsStraight.png" alt="Legs Straight" decoding="sync" draggable="false" style="z-index: 32;" />
+                  <img id="catheterFroggyOneImg" class="burn-dressing-layer" src="assets/Catheter/CatheterGirlOneFroggy.png" alt="Left Knee Froggy" decoding="sync" draggable="false" style="z-index: 33; opacity: 0; transition: opacity 0.4s ease-in-out;" />
+                  <img id="catheterFroggyRightOneImg" class="burn-dressing-layer" src="assets/Catheter/CatheterGirlRightFroggy.png" alt="Right Knee Froggy" decoding="sync" draggable="false" style="z-index: 33; opacity: 0; transition: opacity 0.4s ease-in-out;" />
+                  <img id="catheterFroggyOpenImg" class="burn-dressing-layer" src="assets/Catheter/CatheterGirlFroggy.png" alt="Froggy Legs Pose" decoding="sync" draggable="false" style="z-index: 34; opacity: 0; transition: opacity 0.4s ease-in-out;" />
+
+                  <button type="button" class="catheter-knee-handle" id="catheterKneeLeftBtn" style="left: 28%; top: 72%;" onpointerdown="openCatheterFroggyKnee('left')" onclick="openCatheterFroggyKnee('left')">
+                    <span>&larr; Bend Knee</span>
+                  </button>
+                  <button type="button" class="catheter-knee-handle" id="catheterKneeRightBtn" style="left: 56%; top: 72%;" onpointerdown="openCatheterFroggyKnee('right')" onclick="openCatheterFroggyKnee('right')">
+                    <span>Bend Knee &rarr;</span>
+                  </button>
+
+                  <!-- Celebratory Jumping Frog Graphic -->
+                  <div id="catheterFrogJumpWrap" style="width: 19%; left: 71%; top: 54%;">
+                    <img src="assets/Catheter/Frog.png" alt="Jumping Frog" decoding="sync" draggable="false" style="width: 100%; height: 100%; object-fit: contain;" />
+                  </div>
+                </div>
+
+                <!-- Steps 2-4: Kid-Friendly Urinary System Cutaway Prep Scene -->
+                <div id="catheterPrepScene" style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 24; opacity: 0; transition: opacity 0.5s ease; touch-action: none;">
+                  <img id="catheterPrepCutawayImg" class="burn-dressing-layer" src="assets/Catheter/CatheterGirlCutaway.png" alt="Urinary System Cutaway" decoding="sync" draggable="false" />
+                  <canvas id="catheterCanvas" width="1366" height="1024" class="burn-dressing-layer" style="z-index: 25; pointer-events: none;"></canvas>
+
+                  <!-- Target ring for Step 4 (urethral opening) -->
+                  <svg id="catheterGuideSVG" viewBox="0 0 1366 1024" class="burn-dressing-layer" style="display: none; z-index: 26; pointer-events: none;">
+                    <circle cx="683" cy="788" r="24" fill="rgba(56, 189, 248, 0.25)" stroke="#0284c7" stroke-width="5" />
+                  </svg>
+
+                  <!-- Animated Catheter Insertion Visual (glides through urethra into bladder) -->
+                  <svg id="catheterInsertionSVG" viewBox="0 0 1366 1024" class="burn-dressing-layer" style="display: none; z-index: 27; pointer-events: none;">
+                    <path class="catheter-insert-stroke" d="M 540 940 Q 655 885 683 805 L 683 726" fill="none" stroke="#334155" stroke-width="16" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
+                    <path class="catheter-insert-stroke" d="M 540 940 Q 655 885 683 805 L 683 726" fill="none" stroke="#93c5fd" stroke-width="11" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
+                    <path class="catheter-insert-stroke" d="M 540 940 Q 655 885 683 805 L 683 726" fill="none" stroke="rgba(255, 255, 255, 0.78)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
+                    <g transform="translate(540, 940) rotate(-28)">
+                      <rect x="-24" y="-9" width="28" height="18" rx="6" fill="#93c5fd" stroke="#334155" stroke-width="3.5" />
+                      <rect x="-32" y="-16" width="12" height="10" rx="3" fill="#fde047" stroke="#334155" stroke-width="3" />
+                    </g>
+                    <circle class="catheter-bladder-arrival" cx="683" cy="726" r="22" fill="rgba(147, 197, 253, 0.35)" stroke="#0284c7" stroke-width="4" style="opacity: 0; transform-origin: 683px 726px;" />
+                  </svg>
+
+                  <!-- Placed Catheter Visual (kept for compatibility, hidden in favor of catheterInsertionSVG) -->
+                  <img id="catheterPlacedImg" src="assets/Catheter/CatheterTube.png" alt="Placed Catheter" decoding="sync" draggable="false" style="display: none;" />
+
+                  <!-- Draggable Cold Brown Iodine Swab (Step 3) -->
+                  <div id="catheterWipeItem" class="burn-med-item" style="display: none; left: 10%; top: 14%; width: 22%; aspect-ratio: 1 / 1; z-index: 30; cursor: grab;" onpointerdown="startDragCatheterWipe(event)">
+                    <img src="assets/Catheter/SoapSwab.png" alt="Cold Brown Iodine Swab" decoding="sync" draggable="false" />
+                    <div class="ointment-progress-wrap">
+                      <svg class="ointment-progress-svg" viewBox="0 0 44 44">
+                        <circle class="prog-bg" cx="22" cy="22" r="18"></circle>
+                        <circle class="prog-bar" id="catheterWipeProgressBar" cx="22" cy="22" r="18"></circle>
+                      </svg>
+                      <span class="squeeze-pct" id="catheterWipePctText">0%</span>
+                    </div>
+                  </div>
+
+                  <!-- Draggable Slippery Jelly Tube (Step 3) -->
+                  <div id="catheterJellyItem" class="burn-med-item" style="display: none; left: 10%; top: 14%; width: 22%; aspect-ratio: 1 / 1; z-index: 30; cursor: grab;" onpointerdown="startDragCatheterJelly(event)">
+                    <img src="assets/Catheter/JellyTube.png" alt="Slippery Jelly Tube" decoding="sync" draggable="false" />
+                    <div class="ointment-progress-wrap">
+                      <svg class="ointment-progress-svg" viewBox="0 0 44 44">
+                        <circle class="prog-bg" cx="22" cy="22" r="18"></circle>
+                        <circle class="prog-bar" id="catheterJellyProgressBar" cx="22" cy="22" r="18"></circle>
+                      </svg>
+                      <span class="squeeze-pct" id="catheterJellyPctText">0%</span>
+                    </div>
+                  </div>
+
+                  <!-- Draggable Catheter Tube (Step 4) -->
+                  <div id="catheterTubeItem" class="burn-med-item" style="display: none; left: 10%; top: 14%; width: 25%; aspect-ratio: 1 / 1; z-index: 30; cursor: grab;" onpointerdown="startDragCatheterTube(event)">
+                    <img src="assets/Catheter/CatheterTube.png" alt="Soft Bendy Catheter" decoding="sync" draggable="false" />
+                  </div>
+                </div>
+
+                <!-- Step 5: Sparkles on Patient Room Completion -->
+                <div id="catheterDoneSparkleLayer" style="display: none; position: absolute; inset: 0; pointer-events: none; z-index: 28;">
+                  <svg class="burn-exam-sparkle" style="left: 42%; top: 44%; width: 3.2%; --dur: 1.4s; --delay: 0s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                  <svg class="burn-exam-sparkle" style="left: 58%; top: 38%; width: 2.6%; --dur: 1.7s; --delay: 0.3s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fef08a" /></svg>
+                  <svg class="burn-exam-sparkle" style="left: 50%; top: 58%; width: 3.0%; --dur: 1.5s; --delay: 0.6s;" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#ffffff" /></svg>
+                </div>
+
+                <!-- Final Victory Celebration Overlay (You Did It + Confetti) -->
+                <div id="catheterFinalVictoryOverlay" class="game-success-overlay" style="display: none; z-index: 45;">
+                  <canvas id="catheterConfettiCanvas" class="game-confetti-canvas"></canvas>
+                  <div class="success-content">
+                    <img class="game-you-did-it-img" src="assets/GameYouDidIt.png" alt="You Did It!" draggable="false" loading="lazy" decoding="async" />
+                    <div style="display: flex; gap: 14px; justify-content: center; margin-top: 18px;">
+                      <button class="ng-tube-choice-btn ng-tube-btn-yes" onclick="finishCatheterToProcedures()" style="padding: 10px 24px; font-size: 16px; border-radius: 24px;">Finished</button>
+                      <button class="game-btn-replay" onclick="restartCatheterFromVictory()" style="margin: 0; padding: 10px 24px; font-size: 16px; border-radius: 24px;">Play Again</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Section Scrub Bar -->
+                <div id="catheterScrubBar" class="burn-scrub-bar" onpointerdown="startDragCatheterScrubBar(event)" onclick="event.stopPropagation()">
+                  <div class="burn-scrub-track" id="catheterScrubTrack">
+                    <div class="burn-scrub-fill" id="catheterScrubFill"></div>
+                    <div class="burn-scrub-thumb" id="catheterScrubThumb"></div>
+                    <div class="burn-scrub-dots">
+                      <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToCatheterSection(0)" aria-label="Patient"><span>Patient</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToCatheterSection(1)" aria-label="Breathe"><span>Breathe</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToCatheterSection(2)" aria-label="Froggy"><span>Froggy</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToCatheterSection(3)" aria-label="Clean"><span>Clean</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToCatheterSection(4)" aria-label="Jelly"><span>Jelly</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToCatheterSection(5)" aria-label="Place"><span>Place</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="6" onclick="jumpToCatheterSection(6)" aria-label="Done"><span>Done</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 2D: PORT ACCESS PROCEDURE                          -->
         <!-- ========================================================= -->
         <div id="screenPortAccess" class="app-screen">
           <div class="port-access-content">
@@ -16697,6 +17602,69 @@
         </div>
 
         <!-- ========================================================= -->
+        <!-- SCREEN 5B: LEGAL & MEDICAL DISCLAIMER                     -->
+        <!-- ========================================================= -->
+        <div id="screenLegal" class="app-screen">
+          <div class="about-screen-container">
+            <div class="about-top-fade" id="legalTopFade" aria-hidden="true"></div>
+
+            <!-- Top Navigation Bar (Matches About Screen) -->
+            <header class="home-custom-header about-header" id="legalHeader">
+              <div class="home-header-left header-left">
+                <button class="header-glass-btn header-back-btn" onclick="goToHome()" title="Back to Home" aria-label="Back to Home">
+                  <svg class="header-back-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="home-header-center header-center">
+                <img src="assets/Header2_Banner.png" alt="Riley Children's Health" class="home-logo-banner consistent-header-banner" loading="lazy" decoding="async" />
+              </div>
+
+              <div class="home-header-right header-right">
+                <button class="header-glass-btn header-home-btn" onclick="goToHome()" title="Home" aria-label="Home">
+                  <svg class="header-home-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </button>
+                <button class="header-glass-btn home-setting-btn" onclick="goToSettings()" title="Settings" aria-label="Settings">
+                  <svg class="setting-gear-icon" viewBox="0 0 24 24">
+                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <!-- Scrollable Content Body -->
+            <div class="about-content-body" id="legalContentBody" onscroll="updateLegalScrollFade()">
+              <!-- Upper Zone: White Background -->
+              <section class="about-top-section">
+                <div class="legal-top-container">
+                  <h1 class="about-main-heading">Legal &amp; Medical Disclaimer</h1>
+                  <p class="about-description" style="margin-bottom: 0;">
+                    By downloading, installing, or using this application, you acknowledge and agree that all information provided is strictly for general educational purposes. It is not intended or implied to constitute medical advice, diagnosis, or treatment, or to substitute for professional medical care. Always consult a qualified healthcare provider regarding any medical condition, procedure, or question.
+                  </p>
+                </div>
+              </section>
+
+              <!-- Lower Zone: Gradient Background -->
+              <section class="about-bottom-section">
+                <div class="legal-bottom-card">
+                  <h2 class="legal-section-heading">Limitation of Liability &amp; External Links</h2>
+                  <p class="about-description" style="margin-bottom: 0;">
+                    To the fullest extent permitted by applicable law, Riley Children’s Health and Indiana University Health shall not be liable for any direct, indirect, incidental, consequential, or other damages or injury arising out of or related to your access to, inability to access, or use of this application, including without limitation any content, errors, or links to third-party websites.
+                  </p>
+                  <p class="legal-copyright-note">&copy; 2026 Indiana University Health, Inc. All Rights Reserved.</p>
+                </div>
+              </section>
+            </div>
+
+            <div class="about-bottom-fade" id="legalBottomFade" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
         <!-- SCREEN 6: SETTINGS SCREEN                                 -->
         <!-- ========================================================= -->
         <div id="screenSettings" class="app-screen">
@@ -17220,7 +18188,7 @@
               <button class="bottom-tab-btn" onclick="goToAnatomyExplorer()" title="Anatomy Explorer">
                 <img src="assets/Isolated_Anat_Explorer_Not_Selected.png?v=5fa08f" alt="Anatomy Explorer" decoding="async" />
               </button>
-              <button class="bottom-tab-btn" onclick="openSheet('Gallery')" title="Gallery">
+              <button class="bottom-tab-btn" onclick="goToGallery()" title="Gallery">
                 <img src="assets/Isolated_Gallery_Not_Selected.png?v=5fa08f" alt="Gallery" decoding="async" />
               </button>
               <button class="bottom-tab-btn active" onclick="goToGames()" title="Games">
@@ -17417,6 +18385,80 @@
           </div>
         </div>
 
+        <!-- ========================================================= -->
+        <!-- SCREEN 11: INTERACTIVE HOSPITAL ART GALLERY (FULLSCREEN)  -->
+        <!-- ========================================================= -->
+        <div id="screenGallery" class="app-screen">
+          <div class="screen-content">
+            <!-- Full-Bleed Art Gallery Stage -->
+            <div class="gallery-stage-wrapper" id="galleryRoomViewport">
+              <div class="gallery-scene-canvas" id="gallerySceneCanvas">
+                <div class="gallery-room-scene" id="galleryRoomScene">
+                  <img id="galleryRoomBg" class="gallery-room-bg" src="assets/GalleryFoyer.png" alt="Hospital Art Gallery" />
+                  <div class="gallery-frame-hotspots" id="galleryFrameHotspots"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Top Bar (Matches MRI / Games Fullscreen Style) -->
+            <div class="gallery-top-bar">
+              <button class="game-top-btn" id="galleryTopBackBtn" onclick="handleGalleryBack()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Back</span>
+              </button>
+
+              <div class="game-top-actions">
+                <button class="game-top-btn-icon" onclick="goToHome()" title="Home" aria-label="Home">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Back to Foyer Button (Shown Inside Rooms) -->
+            <button type="button" class="gallery-back-foyer-btn" id="galleryBackToFoyerBtn" onclick="goToGalleryRoom(0, 'prev')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>Back to Foyer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Frame Wall Lightbox Modal -->
+        <div id="galleryFrameModal" class="gallery-frame-modal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" onclick="if(event.target===this) closeGalleryFrame()">
+          <div class="gallery-frame-dialog">
+            <div class="gallery-modal-header">
+              <div>
+                <span class="gallery-modal-room-tag" id="galleryModalRoomTag">Child Life Zone</span>
+                <span class="gallery-modal-counter" id="galleryModalCounter">Frame 1 of 10</span>
+              </div>
+              <button type="button" class="gallery-modal-close" onclick="closeGalleryFrame()" aria-label="Close frame view">&times;</button>
+            </div>
+
+            <div class="gallery-modal-stage">
+              <button type="button" class="gallery-modal-nav-arrow prev" onclick="stepGalleryFrame(-1)" aria-label="Previous Frame">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+
+              <div class="gallery-matboard" id="galleryMatboard"></div>
+
+              <button type="button" class="gallery-modal-nav-arrow next" onclick="stepGalleryFrame(1)" aria-label="Next Frame">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div class="gallery-modal-plaque">
+              <h3 class="gallery-modal-title" id="galleryModalTitle">Frame Title</h3>
+              <p class="gallery-modal-desc" id="galleryModalDesc">Description</p>
+            </div>
+
+            <div class="gallery-modal-footer">
+              <div class="gallery-modal-dots" id="galleryModalDots"></div>
+              <button type="button" class="gallery-modal-room-next" id="galleryModalRoomNextBtn" onclick="advanceRoomFromModal()">Next Room &rarr;</button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -17432,7 +18474,7 @@
   </footer>
 
   <script>
-    // Sound Toggle State & Controller
+// Sound Toggle State & Controller
     let isSoundMuted = false;
 
     function toggleSound() {
@@ -18000,15 +19042,18 @@
       const screenGame = document.getElementById('screenIVGame');
       const screenMask = document.getElementById('screenMaskGame');
       const screenAbout = document.getElementById('screenAbout');
+      const screenLegal = document.getElementById('screenLegal');
       const screenSettings = document.getElementById('screenSettings');
       const screenAnatomy = document.getElementById('screenAnatomyExplorer');
       const screenMRI = document.getElementById('screenMRI');
       const screenNGTube = document.getElementById('screenNGTube');
       const screenPortAccess = document.getElementById('screenPortAccess');
       const screenBurnDressing = document.getElementById('screenBurnDressing');
+      const screenCatheter = document.getElementById('screenCatheter');
       const screenGames = document.getElementById('screenGames');
       const screenCLZPuzzle = document.getElementById('screenCLZPuzzle');
       const screenMatchingGame = document.getElementById('screenMatchingGame');
+      const screenGallery = document.getElementById('screenGallery');
       const select = document.getElementById('screenSelect');
       const statusSpan = document.querySelector('.sim-status div:last-child span');
 
@@ -18023,14 +19068,17 @@
         else if (screenGame && screenGame.classList.contains('active')) previousScreen = 'iv-start';
         else if (screenMask && screenMask.classList.contains('active')) previousScreen = 'mask-game';
         else if (screenAbout && screenAbout.classList.contains('active')) previousScreen = 'about';
+        else if (screenLegal && screenLegal.classList.contains('active')) previousScreen = 'legal';
         else if (screenAnatomy && screenAnatomy.classList.contains('active')) previousScreen = 'anatomy-explorer';
         else if (screenMRI && screenMRI.classList.contains('active')) previousScreen = 'mri';
         else if (screenNGTube && screenNGTube.classList.contains('active')) previousScreen = 'ng-tube';
         else if (screenPortAccess && screenPortAccess.classList.contains('active')) previousScreen = 'port-access';
         else if (screenBurnDressing && screenBurnDressing.classList.contains('active')) previousScreen = 'burn-dressing';
+        else if (screenCatheter && screenCatheter.classList.contains('active')) previousScreen = 'catheter';
         else if (screenGames && screenGames.classList.contains('active')) previousScreen = 'games';
         else if (screenCLZPuzzle && screenCLZPuzzle.classList.contains('active')) previousScreen = 'clz-puzzle';
         else if (screenMatchingGame && screenMatchingGame.classList.contains('active')) previousScreen = 'matching-game';
+        else if (screenGallery && screenGallery.classList.contains('active')) previousScreen = 'gallery';
         else previousScreen = 'home';
       }
 
@@ -18041,15 +19089,18 @@
         'iv-start': screenGame,
         'mask-game': screenMask,
         'about': screenAbout,
+        'legal': screenLegal,
         'settings': screenSettings,
         'anatomy-explorer': screenAnatomy,
         'mri': screenMRI,
         'ng-tube': screenNGTube,
         'port-access': screenPortAccess,
         'burn-dressing': screenBurnDressing,
+        'catheter': screenCatheter,
         'games': screenGames,
         'clz-puzzle': screenCLZPuzzle,
-        'matching-game': screenMatchingGame
+        'matching-game': screenMatchingGame,
+        'gallery': screenGallery
       };
       const targetScreen = screenMap[screenName] || screenHome;
       if (targetScreen && targetScreen.classList.contains('active')) {
@@ -18077,9 +19128,9 @@
 
       // Deactivate other screens immediately
       const allScreens = [
-        screenHome, screenPrep, screenGame, screenMask, screenAbout, screenSettings,
-        screenAnatomy, screenMRI, screenNGTube, screenPortAccess, screenBurnDressing, screenGames,
-        screenCLZPuzzle, screenMatchingGame
+        screenHome, screenPrep, screenGame, screenMask, screenAbout, screenLegal, screenSettings,
+        screenAnatomy, screenMRI, screenNGTube, screenPortAccess, screenBurnDressing, screenCatheter, screenGames,
+        screenCLZPuzzle, screenMatchingGame, screenGallery
       ];
       allScreens.forEach(s => {
         if (s && s !== currentActive && s !== targetScreen) {
@@ -18094,7 +19145,23 @@
       if (typeof stopMatchingCelebration === 'function') stopMatchingCelebration();
       if (typeof stopPortConfetti === 'function') stopPortConfetti();
 
-      if (screenName === 'games') {
+      if (screenName === 'gallery') {
+        clearAnatomyTimers();
+        clearIVIntroTimers();
+        stopIVBackgroundMusic();
+        stopMaskBackgroundMusic();
+        stopPortBackgroundMusic();
+        resetMaskScene();
+        stopClothWipeSound(true);
+        stopClothWetWipeSound(true);
+        stopYouDidItSound(true);
+        if (typeof stopYouDidItChimeSound === 'function') stopYouDidItChimeSound(true);
+        if (typeof stopMaskConfetti === 'function') stopMaskConfetti();
+        if (screenGallery) screenGallery.classList.add('active');
+        if (select) select.value = 'gallery';
+        if (statusSpan) statusSpan.textContent = 'Hospital Gallery Active • Click through rooms and frame walls';
+        if (typeof initGalleryExperience === 'function') initGalleryExperience();
+      } else if (screenName === 'games') {
         clearAnatomyTimers();
         clearIVIntroTimers();
         stopIVBackgroundMusic();
@@ -18197,6 +19264,24 @@
         const aboutBody = document.querySelector('.about-content-body');
         if (aboutBody) aboutBody.scrollTop = 0;
         setTimeout(updateAboutScrollFade, 60);
+      } else if (screenName === 'legal') {
+        clearAnatomyTimers();
+        clearIVIntroTimers();
+        stopIVBackgroundMusic();
+        stopMaskBackgroundMusic();
+        stopPortBackgroundMusic();
+        resetMaskScene();
+        stopClothWipeSound(true);
+        stopClothWetWipeSound(true);
+        stopYouDidItSound(true);
+        if (typeof stopYouDidItChimeSound === 'function') stopYouDidItChimeSound(true);
+        if (typeof stopMaskConfetti === 'function') stopMaskConfetti();
+        if (screenLegal) screenLegal.classList.add('active');
+        if (select) select.value = 'legal';
+        if (statusSpan) statusSpan.textContent = 'Legal & Medical Disclaimer Active';
+        const legalBody = document.getElementById('legalContentBody');
+        if (legalBody) legalBody.scrollTop = 0;
+        setTimeout(updateLegalScrollFade, 60);
       } else if (screenName === 'settings') {
         // Navigating to Settings Screen
         clearAnatomyTimers();
@@ -18315,6 +19400,30 @@
         if (select) select.value = 'burn-dressing';
         if (statusSpan) statusSpan.textContent = 'Burn Dressing Active • Helping patient prepare for bandage change';
         initBurnDressing();
+      } else if (screenName === 'catheter') {
+        try {
+          clearAnatomyTimers();
+          clearIVIntroTimers();
+          clearMRITimers();
+          clearNGTubeTimers();
+          clearPortAccessTimers();
+          clearBurnDressingTimers();
+          stopIVBackgroundMusic();
+          stopMaskBackgroundMusic();
+          stopPortBackgroundMusic();
+          resetMaskScene();
+          stopClothWipeSound(true);
+          stopClothWetWipeSound(true);
+          stopYouDidItSound(true);
+          if (typeof stopYouDidItChimeSound === 'function') stopYouDidItChimeSound(true);
+          if (typeof stopMaskConfetti === 'function') stopMaskConfetti();
+        } catch (err) {
+          console.warn('Cleanup warning:', err);
+        }
+        if (screenCatheter) screenCatheter.classList.add('active');
+        if (select) select.value = 'catheter';
+        if (statusSpan) statusSpan.textContent = 'Urinary Catheter Active • Helping patient prepare';
+        initCatheter();
       } else {
         // Navigating away from games stops background music and audio
         clearAnatomyTimers();
@@ -18405,12 +19514,35 @@
       setTimeout(updateAboutScrollFade, 60);
     }
 
+    function goToLegal() {
+      switchScreen('legal');
+      setTimeout(updateLegalScrollFade, 60);
+    }
+
     function goToSettings() {
       switchScreen('settings');
     }
 
     function goToAnatomyExplorer() {
       switchScreen('anatomy-explorer');
+    }
+
+    function goToGallery() {
+      triggerHapticFeedback(false);
+      switchScreen('gallery');
+    }
+
+    function handleGalleryBack() {
+      triggerHapticFeedback(false);
+      if (galleryRoomIndex > 0) {
+        goToGalleryRoom(0, 'prev');
+        return;
+      }
+      if (previousScreen && previousScreen !== 'gallery' && previousScreen !== 'settings') {
+        switchScreen(previousScreen);
+      } else {
+        goToHome();
+      }
     }
 
     function goBackFromSettings() {
@@ -21780,6 +22912,32 @@
       }
 
       // Top Fade: appears once scrolled down from the top (scrollTop > 8), hidden at rest at top
+      if (topFade) {
+        if (scrollTop > 8) {
+          topFade.classList.add('visible');
+        } else {
+          topFade.classList.remove('visible');
+        }
+      }
+    }
+
+    function updateLegalScrollFade() {
+      const viewport = document.getElementById('legalContentBody');
+      const bottomFade = document.getElementById('legalBottomFade');
+      const topFade = document.getElementById('legalTopFade');
+      if (!viewport) return;
+
+      const scrollTop = viewport.scrollTop;
+      const maxScroll = viewport.scrollHeight - viewport.clientHeight;
+
+      if (bottomFade) {
+        if (maxScroll <= 15 || scrollTop >= maxScroll - 20) {
+          bottomFade.classList.add('hidden');
+        } else {
+          bottomFade.classList.remove('hidden');
+        }
+      }
+
       if (topFade) {
         if (scrollTop > 8) {
           topFade.classList.add('visible');
@@ -26808,7 +27966,7 @@
         }
       }
 
-      // Responsive Burn Dressing Stage Sizing
+      // Responsive Burn Dressing & Catheter Stage Sizing
       const burnWrapper = document.getElementById('burnDressingStageWrapper');
       const burnStage = document.getElementById('burnDressingStage');
       if (burnWrapper && burnStage) {
@@ -26831,6 +27989,28 @@
         }
       }
 
+      const cathWrapper = document.getElementById('catheterStageWrapper');
+      const cathStage = document.getElementById('catheterStage');
+      if (cathWrapper && cathStage) {
+        const wrapW = cathWrapper.clientWidth;
+        const wrapH = cathWrapper.clientHeight;
+        if (wrapW > 0 && wrapH > 0) {
+          const targetAspect = 1366 / 1024;
+          const currentAspect = wrapW / wrapH;
+          let stageW, stageH;
+          if (currentAspect > targetAspect) {
+            const fillFactor = Math.min(1.05, currentAspect / targetAspect);
+            stageH = Math.round(wrapH * fillFactor);
+            stageW = Math.round(stageH * targetAspect);
+          } else {
+            stageW = wrapW;
+            stageH = Math.round(stageW / targetAspect);
+          }
+          cathStage.style.width = stageW + 'px';
+          cathStage.style.height = stageH + 'px';
+        }
+      }
+
       updateArrowStates();
     }
 
@@ -26846,6 +28026,13 @@
         title: 'Burn Dressing Change',
         content: `
           <p>Carefully cleaning and changing protective bandages helps delicate skin heal quickly, stay clean, and feel comfortable.</p>
+        `
+      },
+      'Urinary Catheter': {
+        title: 'Urinary Catheter',
+        content: `
+          <p>A urinary catheter is a tiny, soft, bendy tube placed gently into the urethra (where pee comes out) to help empty pee while you rest.</p>
+          <p style="margin-top: 12px;">Making "butterfly" or "froggy legs," taking slow deep belly breaths, and keeping your tummy soft helps the opening open up bigger so the little tube goes in easier!</p>
         `
       },
       'IV Start': {
@@ -26942,6 +28129,8 @@
         goToPortAccess();
       } else if (name === 'Burn Dressing Change') {
         goToBurnDressing();
+      } else if (name === 'Urinary Catheter') {
+        goToCatheter();
       } else {
         openSheet(name);
       }
@@ -27499,6 +28688,7 @@
         promptBar.classList.add('highlight-advance');
       }
       if (typeof playYouDidItChimeSound === 'function') {
+        playYouDidItChimeSound();
       }
     }
 
@@ -27565,7 +28755,6 @@
           if (dist < hitRadius) {
             deliverBurnMed(route);
           } else {
-            // Spring back to bedside table
             burnMedCurrentLeftPct = route === 'iv' ? 14.5 : 14.0;
             burnMedCurrentTopPct = route === 'iv' ? 48.0 : 46.0;
             itemEl.style.transition = 'left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
@@ -27613,6 +28802,7 @@
           itemEl.style.top = '36.5%';
         }
         if (typeof playSpraySound === 'function') {
+          playSpraySound();
         }
         if (mistEl) {
           mistEl.style.display = 'block';
@@ -27640,6 +28830,7 @@
             mistEl.style.display = 'none';
           }
           if (typeof playYouDidItChimeSound === 'function') {
+            playYouDidItChimeSound();
           }
           burnChangingRoomTimer = setTimeout(enterBurnChangingRoom, 1600);
         }, 950);
@@ -27647,6 +28838,7 @@
         // Snap into curve of arm and swap to soft catheter immediately
         burnDressingCurrentStep = 'iv_delivered';
         isBurnIVInserted = true;
+        if (typeof playShotSound === 'function') playShotSound();
 
         const needleImg = document.getElementById('burnDressingIVNeedleImg');
         const catheterImg = document.getElementById('burnDressingIVCatheterImg');
@@ -27671,6 +28863,7 @@
         }
         setTimeout(() => {
           if (needleImg) needleImg.style.display = 'none';
+          if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
           burnChangingRoomTimer = setTimeout(enterBurnChangingRoom, 1600);
         }, 260);
 
@@ -27819,58 +29012,7 @@
         void promptBar.offsetWidth;
         promptBar.classList.add('highlight-advance');
       }
-    }
-
-    function startBurnDressingConfetti() {
-      stopBurnDressingConfetti();
-      if (typeof launchStandardConfettiBurst === 'function') {
-        launchStandardConfettiBurst('burnDressingConfettiCanvas', (id) => { burnDressingConfettiAnimId = id; });
-      }
-    }
-
-    function stopBurnDressingConfetti() {
-      if (burnDressingConfettiAnimId) {
-        cancelAnimationFrame(burnDressingConfettiAnimId);
-        burnDressingConfettiAnimId = null;
-      }
-      const canvas = document.getElementById('burnDressingConfettiCanvas');
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-    }
-
-    function showBurnDressingFinalVictory() {
-      if (burnDressingCurrentStep !== 'burn_redress') return;
-      burnDressingCurrentStep = 'procedure_complete';
-      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
-      if (overlay) {
-        overlay.style.display = 'flex';
-        requestAnimationFrame(() => {
-          overlay.classList.add('visible');
-        });
-      }
-      startBurnDressingConfetti();
-    }
-
-    function finishBurnDressingToProcedures() {
-      stopBurnDressingConfetti();
-      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
-      if (overlay) {
-        overlay.classList.remove('visible');
-        overlay.style.display = 'none';
-      }
-      goToPreparations();
-    }
-
-    function restartBurnDressingFromVictory() {
-      stopBurnDressingConfetti();
-      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
-      if (overlay) {
-        overlay.classList.remove('visible');
-        overlay.style.display = 'none';
-      }
-      initBurnDressing();
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
     }
 
     const BURN_PPE_DEFAULTS = {
@@ -28003,6 +29145,7 @@
         if (charMask) charMask.style.display = burnWornPPE.mask ? 'block' : 'none';
       }
 
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
 
       if (burnWornPPE.hat && burnWornPPE.mask && burnWornPPE.gown && burnWornPPE.gloves) {
@@ -28088,6 +29231,7 @@
         if (wrap.classList.contains('popped')) return;
         wrap.classList.add('popped');
         wrap.style.pointerEvents = 'none';
+        if (typeof playMaskPopSound === 'function') playMaskPopSound();
         if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
         setTimeout(() => {
           if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
@@ -28181,6 +29325,7 @@
       if (hitArea) hitArea.style.display = 'none';
       if (inTubImg) inTubImg.style.opacity = '1';
       if (backdropImg) backdropImg.src = 'assets/BurnDressing/InTub.png';
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
       startBurnTubBubbles();
       if (promptText) {
@@ -28405,6 +29550,7 @@
           break;
         }
       }
+      if (popped && typeof playTubBubblePopSound === 'function') playTubBubblePopSound();
     }
 
     let lastBurnWashSudTime = 0;
@@ -28596,6 +29742,7 @@
       }
       if (washProgressBar) washProgressBar.style.strokeDashoffset = '0';
       if (washPctText) washPctText.textContent = '100%';
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
 
       if (promptText) {
@@ -28641,6 +29788,7 @@
           examinedScene.style.opacity = '1';
         });
       }
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
       if (promptText) {
         promptText.textContent = "Next, the doctor and nurse check the patient's burn. Looks good!";
@@ -28804,7 +29952,885 @@
         void promptBar.offsetWidth;
         promptBar.classList.add('highlight-advance');
       }
+    }
 
+    function startBurnDressingConfetti() {
+      stopBurnDressingConfetti();
+      if (typeof launchStandardConfettiBurst === 'function') {
+        launchStandardConfettiBurst('burnDressingConfettiCanvas', (id) => { burnDressingConfettiAnimId = id; });
+      }
+    }
+
+    function stopBurnDressingConfetti() {
+      if (burnDressingConfettiAnimId) {
+        cancelAnimationFrame(burnDressingConfettiAnimId);
+        burnDressingConfettiAnimId = null;
+      }
+      const canvas = document.getElementById('burnDressingConfettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function showBurnDressingFinalVictory() {
+      if (burnDressingCurrentStep !== 'burn_redress') return;
+      burnDressingCurrentStep = 'procedure_complete';
+      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        requestAnimationFrame(() => {
+          overlay.classList.add('visible');
+        });
+      }
+      startBurnDressingConfetti();
+    }
+
+    function finishBurnDressingToProcedures() {
+      stopBurnDressingConfetti();
+      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+      }
+      goToPreparations();
+    }
+
+    function restartBurnDressingFromVictory() {
+      stopBurnDressingConfetti();
+      const overlay = document.getElementById('burnDressingFinalVictoryOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+      }
+      initBurnDressing();
+    }
+
+    // =========================================================
+    // URINARY CATHETER PREPARATION CONTROLLER
+    // =========================================================
+    let catheterCurrentStep = 'choose_patient';
+    let catheterGender = 'girl';
+    let catheterBreathCount = 0;
+    let catheterFroggyState = { left: false, right: false };
+    let catheterWipeProgress = 0;
+    let catheterJellyProgress = 0;
+    let isDraggingCatheterWipe = false;
+    let isDraggingCatheterJelly = false;
+    let isDraggingCatheterTube = false;
+    let catheterStepTimer = null;
+    let catheterFrogDelayTimer = null;
+    let catheterVictoryTimer = null;
+    let catheterConfettiAnimId = null;
+
+    function goToCatheter() {
+      switchScreen('catheter');
+      setTimeout(updateResponsiveLayout, 20);
+    }
+
+    function clearCatheterTimers() {
+      if (catheterStepTimer) {
+        clearTimeout(catheterStepTimer);
+        catheterStepTimer = null;
+      }
+      if (catheterFrogDelayTimer) {
+        clearTimeout(catheterFrogDelayTimer);
+        catheterFrogDelayTimer = null;
+      }
+      if (catheterVictoryTimer) {
+        clearTimeout(catheterVictoryTimer);
+        catheterVictoryTimer = null;
+      }
+      stopCatheterConfetti();
+      isDraggingCatheterWipe = false;
+      isDraggingCatheterJelly = false;
+      isDraggingCatheterTube = false;
+    }
+
+    function catheterPronoun(cap) {
+      if (catheterGender === 'boy') return cap ? 'He' : 'he';
+      return cap ? 'She' : 'she';
+    }
+
+    function catheterObjPronoun() {
+      return catheterGender === 'boy' ? 'him' : 'her';
+    }
+
+    function catheterPossPronoun() {
+      return catheterGender === 'boy' ? 'his' : 'her';
+    }
+
+    function syncCatheterScrubBar(stepIdx, customPct) {
+      const clamped = Math.max(0, Math.min(6, stepIdx));
+      const pct = typeof customPct === 'number' ? Math.max(0, Math.min(100, customPct)) : (clamped / 6) * 100;
+      const fill = document.getElementById('catheterScrubFill');
+      const thumb = document.getElementById('catheterScrubThumb');
+      if (fill) fill.style.width = pct + '%';
+      if (thumb) thumb.style.left = pct + '%';
+      document.querySelectorAll('#catheterScrubBar .burn-scrub-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === clamped);
+      });
+    }
+
+    function setCatheterPrompt(text) {
+      const promptText = document.getElementById('catheterPromptText');
+      const promptBar = document.getElementById('catheterPromptBar');
+      if (promptText) promptText.textContent = text;
+      if (promptBar) {
+        promptBar.style.opacity = '1';
+        promptBar.style.pointerEvents = 'auto';
+        promptBar.classList.remove('highlight-advance');
+        void promptBar.offsetWidth;
+        promptBar.classList.add('highlight-advance');
+      }
+    }
+
+    function initCatheter() {
+      clearCatheterTimers();
+      catheterCurrentStep = 'choose_patient';
+      catheterBreathCount = 0;
+      catheterWipeProgress = 0;
+      catheterJellyProgress = 0;
+      syncCatheterScrubBar(0);
+
+      const roomImg = document.getElementById('catheterRoomImg');
+      const backdropImg = document.querySelector('#catheterBackdrop .burn-backdrop-img');
+      const cutawayImg = document.getElementById('catheterPrepCutawayImg');
+      const cutawaySrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyCutaway.png' : 'assets/Catheter/CatheterGirlCutaway.png';
+      if (cutawayImg) cutawayImg.src = cutawaySrc;
+      const genderOverlay = document.getElementById('catheterGenderOverlay');
+      const breathLayer = document.getElementById('catheterBreathLayer');
+      const froggyLayer = document.getElementById('catheterFroggyLayer');
+      const prepScene = document.getElementById('catheterPrepScene');
+      const canvas = document.getElementById('catheterCanvas');
+      const guideSVG = document.getElementById('catheterGuideSVG');
+      const placedImg = document.getElementById('catheterPlacedImg');
+      const wipeItem = document.getElementById('catheterWipeItem');
+      const jellyItem = document.getElementById('catheterJellyItem');
+      const tubeItem = document.getElementById('catheterTubeItem');
+      const doneSparkles = document.getElementById('catheterDoneSparkleLayer');
+      const victoryOverlay = document.getElementById('catheterFinalVictoryOverlay');
+
+      const src = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyRoom.png' : 'assets/Catheter/CatheterGirlRoom.png';
+      if (roomImg) roomImg.src = src;
+      if (backdropImg) backdropImg.src = src;
+      if (genderOverlay) genderOverlay.classList.add('active');
+      if (breathLayer) breathLayer.style.display = 'none';
+      if (froggyLayer) froggyLayer.style.display = 'none';
+      if (prepScene) {
+        prepScene.style.display = 'none';
+        prepScene.style.opacity = '0';
+      }
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      if (guideSVG) guideSVG.style.display = 'none';
+      const insertionSVG = document.getElementById('catheterInsertionSVG');
+      if (insertionSVG) { insertionSVG.style.display = 'none'; insertionSVG.classList.remove('inserting'); }
+      if (placedImg) placedImg.style.display = 'none';
+      if (wipeItem) wipeItem.style.display = 'none';
+      if (jellyItem) jellyItem.style.display = 'none';
+      if (tubeItem) tubeItem.style.display = 'none';
+      if (doneSparkles) doneSparkles.style.display = 'none';
+      if (victoryOverlay) {
+        victoryOverlay.classList.remove('visible');
+        victoryOverlay.style.display = 'none';
+      }
+
+      setCatheterPrompt("Welcome! Today we're getting ready for a urinary catheter—a tiny, soft, bendy straw that helps empty pee while resting. Choose who we're helping!");
+    }
+
+    function handleCatheterGenderChoice(gender) {
+      catheterGender = gender === 'boy' ? 'boy' : 'girl';
+      const roomImg = document.getElementById('catheterRoomImg');
+      const backdropImg = document.querySelector('#catheterBackdrop .burn-backdrop-img');
+      const cutawayImg = document.getElementById('catheterPrepCutawayImg');
+      const cutawaySrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyCutaway.png' : 'assets/Catheter/CatheterGirlCutaway.png';
+      if (cutawayImg) cutawayImg.src = cutawaySrc;
+      const genderOverlay = document.getElementById('catheterGenderOverlay');
+      const src = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyRoom.png' : 'assets/Catheter/CatheterGirlRoom.png';
+      if (roomImg) roomImg.src = src;
+      if (backdropImg) backdropImg.src = src;
+      if (genderOverlay) genderOverlay.classList.remove('active');
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
+      enterCatheterBreathStep();
+    }
+
+    function enterCatheterBreathStep() {
+      catheterCurrentStep = 'breathe';
+      syncCatheterScrubBar(1);
+      catheterBreathCount = 0;
+
+      const breathLayer = document.getElementById('catheterBreathLayer');
+      const froggyLayer = document.getElementById('catheterFroggyLayer');
+      const prepScene = document.getElementById('catheterPrepScene');
+      if (froggyLayer) froggyLayer.style.display = 'none';
+      if (prepScene) {
+        prepScene.style.display = 'none';
+        prepScene.style.opacity = '0';
+      }
+      if (breathLayer) {
+        breathLayer.style.display = 'block';
+        breathLayer.querySelectorAll('.catheter-breath-bubble').forEach((b) => {
+          b.style.opacity = '1';
+          b.style.transform = '';
+          b.style.pointerEvents = 'auto';
+        });
+      }
+      setCatheterPrompt(`First, let's make "butterfly" or "froggy legs" and help ${catheterObjPronoun()} relax! Tap the 3 calming bubbles to take slow, deep belly breaths and keep ${catheterPossPronoun()} tummy soft.`);
+    }
+
+    function spawnCatheterBubbleBurst(btn) {
+      const layer = document.getElementById('catheterBreathLayer');
+      if (!layer || !btn) return;
+      const burst = document.createElement('div');
+      burst.className = 'catheter-bubble-burst';
+      burst.style.left = btn.style.left;
+      burst.style.top = btn.style.top;
+
+      const ring = document.createElement('div');
+      ring.className = 'catheter-bubble-ring';
+      burst.appendChild(ring);
+
+      for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2 + (Math.random() * 0.25 - 0.125);
+        const dist = 36 + Math.random() * 20;
+        const drop = document.createElement('div');
+        drop.className = 'catheter-bubble-drop';
+        drop.style.setProperty('--tx', Math.round(Math.cos(angle) * dist) + 'px');
+        drop.style.setProperty('--ty', Math.round(Math.sin(angle) * dist) + 'px');
+        burst.appendChild(drop);
+      }
+
+      layer.appendChild(burst);
+      setTimeout(() => { if (burst.parentNode) burst.parentNode.removeChild(burst); }, 500);
+    }
+
+    function popCatheterBreathBubble(btn) {
+      if (catheterCurrentStep !== 'breathe' || !btn || btn.style.pointerEvents === 'none') return;
+      btn.style.pointerEvents = 'none';
+      btn.style.transform = 'scale(1.32)';
+      btn.style.opacity = '0';
+      spawnCatheterBubbleBurst(btn);
+      if (typeof playMaskPopSound === 'function') playMaskPopSound();
+      catheterBreathCount++;
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
+      if (catheterBreathCount >= 3) {
+        if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+        catheterStepTimer = setTimeout(enterCatheterFroggyStep, 700);
+      }
+    }
+
+    function enterCatheterFroggyStep() {
+      catheterCurrentStep = 'froggy';
+      syncCatheterScrubBar(2);
+      catheterFroggyState = { left: false, right: false };
+
+      const breathLayer = document.getElementById('catheterBreathLayer');
+      const froggyLayer = document.getElementById('catheterFroggyLayer');
+      const prepScene = document.getElementById('catheterPrepScene');
+      const straightImg = document.getElementById('catheterFroggyStraightImg');
+      const oneImg = document.getElementById('catheterFroggyOneImg');
+      const rightOneImg = document.getElementById('catheterFroggyRightOneImg');
+      const openImg = document.getElementById('catheterFroggyOpenImg');
+      const frogJump = document.getElementById('catheterFrogJumpWrap');
+      const leftBtn = document.getElementById('catheterKneeLeftBtn');
+      const rightBtn = document.getElementById('catheterKneeRightBtn');
+      const backdropImg = document.querySelector('#catheterBackdrop .burn-backdrop-img');
+
+      const straightSrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyLegsStraight.png' : 'assets/Catheter/CatheterGirlLegsStraight.png';
+      const oneSrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyOneFroggy.png' : 'assets/Catheter/CatheterGirlOneFroggy.png';
+      const rightOneSrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyRightFroggy.png' : 'assets/Catheter/CatheterGirlRightFroggy.png';
+      const froggySrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyFroggy.png' : 'assets/Catheter/CatheterGirlFroggy.png';
+
+      if (straightImg) straightImg.src = straightSrc;
+      if (oneImg) { oneImg.src = oneSrc; oneImg.style.opacity = '0'; }
+      if (rightOneImg) { rightOneImg.src = rightOneSrc; rightOneImg.style.opacity = '0'; }
+      if (openImg) { openImg.src = froggySrc; openImg.style.opacity = '0'; }
+      if (frogJump) frogJump.classList.remove('jumping');
+      if (backdropImg) backdropImg.src = straightSrc;
+
+      if (leftBtn) {
+        leftBtn.style.display = 'flex';
+        leftBtn.style.opacity = '1';
+        leftBtn.style.pointerEvents = 'auto';
+        leftBtn.style.left = '28%';
+        leftBtn.innerHTML = '<span>&larr; Bend Knee</span>';
+      }
+      if (rightBtn) {
+        rightBtn.style.display = 'flex';
+        rightBtn.style.opacity = '1';
+        rightBtn.style.pointerEvents = 'auto';
+        rightBtn.style.left = '56%';
+        rightBtn.innerHTML = '<span>Bend Knee &rarr;</span>';
+      }
+      if (breathLayer) breathLayer.style.display = 'none';
+      if (prepScene) {
+        prepScene.style.display = 'none';
+        prepScene.style.opacity = '0';
+      }
+      if (froggyLayer) froggyLayer.style.display = 'block';
+
+      setCatheterPrompt(`Now let's make "froggy legs"! Tap either knee button to gently bend ${catheterPossPronoun()} knees out wide.`);
+    }
+
+    function openCatheterFroggyKnee(side) {
+      if (catheterCurrentStep !== 'froggy' || catheterFroggyState[side]) return;
+      catheterFroggyState[side] = true;
+
+      const tappedBtn = document.getElementById(side === 'left' ? 'catheterKneeLeftBtn' : 'catheterKneeRightBtn');
+      if (tappedBtn) {
+        tappedBtn.style.pointerEvents = 'none';
+        tappedBtn.style.display = 'none';
+      }
+
+      if (catheterFroggyState.left && catheterFroggyState.right) {
+        const openImg = document.getElementById('catheterFroggyOpenImg');
+        const leftBtn = document.getElementById('catheterKneeLeftBtn');
+        const rightBtn = document.getElementById('catheterKneeRightBtn');
+        const frogJump = document.getElementById('catheterFrogJumpWrap');
+        if (openImg) openImg.style.opacity = '1';
+        if (leftBtn) leftBtn.style.display = 'none';
+        if (rightBtn) rightBtn.style.display = 'none';
+        if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+        setCatheterPrompt(`Ribbit! Awesome froggy legs—both knees are relaxed wide and ready!`);
+        if (catheterFrogDelayTimer) clearTimeout(catheterFrogDelayTimer);
+        catheterFrogDelayTimer = setTimeout(() => {
+          if (catheterCurrentStep !== 'froggy') return;
+          if (frogJump) {
+            frogJump.classList.remove('jumping');
+            void frogJump.offsetWidth;
+            frogJump.classList.add('jumping');
+          }
+        }, 650);
+        catheterStepTimer = setTimeout(enterCatheterCleanStep, 2350);
+      } else if (catheterFroggyState.left) {
+        const oneImg = document.getElementById('catheterFroggyOneImg');
+        if (oneImg) oneImg.style.opacity = '1';
+        setCatheterPrompt(`Nice! Now tap the other knee button to finish making "froggy legs"!`);
+      } else if (catheterFroggyState.right) {
+        const rightOneImg = document.getElementById('catheterFroggyRightOneImg');
+        if (rightOneImg) rightOneImg.style.opacity = '1';
+        setCatheterPrompt(`Nice! Now tap the other knee button to finish making "froggy legs"!`);
+      }
+      if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
+    }
+
+    function enterCatheterCleanStep() {
+      catheterCurrentStep = 'clean';
+      syncCatheterScrubBar(3);
+      catheterWipeProgress = 0;
+
+      const breathLayer = document.getElementById('catheterBreathLayer');
+      const froggyLayer = document.getElementById('catheterFroggyLayer');
+      const prepScene = document.getElementById('catheterPrepScene');
+      const canvas = document.getElementById('catheterCanvas');
+      const wipeItem = document.getElementById('catheterWipeItem');
+      const jellyItem = document.getElementById('catheterJellyItem');
+      const tubeItem = document.getElementById('catheterTubeItem');
+      const guideSVG = document.getElementById('catheterGuideSVG');
+      const placedImg = document.getElementById('catheterPlacedImg');
+      const bar = document.getElementById('catheterWipeProgressBar');
+      const pctText = document.getElementById('catheterWipePctText');
+      const backdropImg = document.querySelector('#catheterBackdrop .burn-backdrop-img');
+      const cutawayImg = document.getElementById('catheterPrepCutawayImg');
+      const cutawaySrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyCutaway.png' : 'assets/Catheter/CatheterGirlCutaway.png';
+      if (cutawayImg) cutawayImg.src = cutawaySrc;
+
+      if (breathLayer) breathLayer.style.display = 'none';
+      if (froggyLayer) froggyLayer.style.display = 'none';
+      if (jellyItem) jellyItem.style.display = 'none';
+      if (tubeItem) tubeItem.style.display = 'none';
+      if (guideSVG) guideSVG.style.display = 'none';
+      const insertionSVG = document.getElementById('catheterInsertionSVG');
+      if (insertionSVG) { insertionSVG.style.display = 'none'; insertionSVG.classList.remove('inserting'); }
+      if (placedImg) placedImg.style.display = 'none';
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      if (bar) bar.style.strokeDashoffset = '113.1';
+      if (pctText) pctText.textContent = '0%';
+      if (wipeItem) {
+        wipeItem.style.display = 'block';
+        wipeItem.style.left = '10%';
+        wipeItem.style.top = '14%';
+        wipeItem.style.transition = '';
+        wipeItem.classList.remove('dragging');
+      }
+      if (backdropImg) backdropImg.src = cutawaySrc;
+      if (prepScene) {
+        prepScene.style.display = 'block';
+        prepScene.style.opacity = '0';
+        requestAnimationFrame(() => { prepScene.style.opacity = '1'; });
+      }
+      setCatheterPrompt("Next, we clean where pee comes out with a cold, brown swab to make sure it is clean! Drag the swab gently over the opening.");
+    }
+
+    function startDragCatheterWipe(e) {
+      if (catheterCurrentStep !== 'clean') return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const item = document.getElementById('catheterWipeItem');
+      const stage = document.getElementById('catheterStage');
+      const canvas = document.getElementById('catheterCanvas');
+      const bar = document.getElementById('catheterWipeProgressBar');
+      const pctText = document.getElementById('catheterWipePctText');
+      if (!item || !stage || !canvas) return;
+
+      isDraggingCatheterWipe = true;
+      item.classList.add('dragging');
+      item.style.transition = 'none';
+      const ctx = canvas.getContext('2d');
+      const rect = stage.getBoundingClientRect();
+      let prevCx = null, prevCy = null;
+      let cleanHalfAnnounced = false;
+
+      const updatePos = (clientX, clientY) => {
+        const leftPct = Math.max(0, Math.min(78, ((clientX - rect.left) / rect.width) * 100 - 11));
+        const topPct = Math.max(4, Math.min(78, ((clientY - rect.top) / rect.height) * 100 - 11));
+        item.style.left = leftPct + '%';
+        item.style.top = topPct + '%';
+        // Brown swab tip is at the top-right of the 22% box
+        const cxPct = leftPct + 17;
+        const cyPct = topPct + 5;
+        const isOverPad = (cxPct >= 38 && cxPct <= 62 && cyPct >= 66 && cyPct <= 88);
+        if (isOverPad && prevCx !== null && prevCy !== null) {
+          const dist = Math.hypot(cxPct - prevCx, cyPct - prevCy);
+          if (dist > 0.3) {
+            if (ctx) {
+              const px = (cxPct / 100) * canvas.width;
+              const py = (cyPct / 100) * canvas.height;
+              const prevPx = (prevCx / 100) * canvas.width;
+              const prevPy = (prevCy / 100) * canvas.height;
+              // Semi-translucent golden-brown iodine swab trail
+              ctx.save();
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.strokeStyle = 'rgba(161, 82, 24, 0.18)';
+              ctx.lineWidth = 42;
+              ctx.beginPath();
+              ctx.moveTo(prevPx, prevPy);
+              ctx.lineTo(px, py);
+              ctx.stroke();
+              ctx.strokeStyle = 'rgba(146, 64, 14, 0.24)';
+              ctx.lineWidth = 24;
+              ctx.beginPath();
+              ctx.moveTo(prevPx, prevPy);
+              ctx.lineTo(px, py);
+              ctx.stroke();
+              ctx.restore();
+            }
+            catheterWipeProgress = Math.min(1, catheterWipeProgress + dist / 180);
+            if (bar) bar.style.strokeDashoffset = String(113.1 * (1 - catheterWipeProgress));
+            if (pctText) pctText.textContent = Math.round(catheterWipeProgress * 100) + '%';
+            if (catheterWipeProgress >= 0.5 && !cleanHalfAnnounced) {
+              cleanHalfAnnounced = true;
+              setCatheterPrompt("Great job! Keep wiping until the area is nice and clean.");
+            }
+            if (catheterWipeProgress >= 1) {
+              isDraggingCatheterWipe = false;
+              if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+              if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
+              enterCatheterJellyStep();
+            }
+          }
+        }
+        prevCx = cxPct;
+        prevCy = cyPct;
+      };
+
+      const onMove = (ev) => { if (isDraggingCatheterWipe) updatePos(ev.clientX, ev.clientY); };
+      const onUp = () => {
+        isDraggingCatheterWipe = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (catheterCurrentStep === 'clean') {
+          item.classList.remove('dragging');
+          item.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+          item.style.left = '10%';
+          item.style.top = '14%';
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function enterCatheterJellyStep() {
+      catheterCurrentStep = 'jelly';
+      syncCatheterScrubBar(4);
+      catheterJellyProgress = 0;
+
+      const wipeItem = document.getElementById('catheterWipeItem');
+      const jellyItem = document.getElementById('catheterJellyItem');
+      const tubeItem = document.getElementById('catheterTubeItem');
+      const guideSVG = document.getElementById('catheterGuideSVG');
+      const placedImg = document.getElementById('catheterPlacedImg');
+      const bar = document.getElementById('catheterJellyProgressBar');
+      const pctText = document.getElementById('catheterJellyPctText');
+      const canvas = document.getElementById('catheterCanvas');
+
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      if (wipeItem) wipeItem.style.display = 'none';
+      if (tubeItem) tubeItem.style.display = 'none';
+      if (guideSVG) guideSVG.style.display = 'none';
+      const insertionSVG = document.getElementById('catheterInsertionSVG');
+      if (insertionSVG) { insertionSVG.style.display = 'none'; insertionSVG.classList.remove('inserting'); }
+      if (placedImg) placedImg.style.display = 'none';
+      if (bar) bar.style.strokeDashoffset = '113.1';
+      if (pctText) pctText.textContent = '0%';
+      if (jellyItem) {
+        jellyItem.style.display = 'block';
+        jellyItem.style.left = '10%';
+        jellyItem.style.top = '14%';
+        jellyItem.style.transition = '';
+        jellyItem.classList.remove('dragging');
+      }
+      setCatheterPrompt("Great! Now drag the special slippery jelly over the opening where pee comes out (the urethra) so the little tube slides in smoothly.");
+    }
+
+    function startDragCatheterJelly(e) {
+      if (catheterCurrentStep !== 'jelly') return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const item = document.getElementById('catheterJellyItem');
+      const stage = document.getElementById('catheterStage');
+      const canvas = document.getElementById('catheterCanvas');
+      const bar = document.getElementById('catheterJellyProgressBar');
+      const pctText = document.getElementById('catheterJellyPctText');
+      if (!item || !stage || !canvas) return;
+
+      isDraggingCatheterJelly = true;
+      item.classList.add('dragging');
+      item.style.transition = 'none';
+      const ctx = canvas.getContext('2d');
+      const rect = stage.getBoundingClientRect();
+      let prevCx = null, prevCy = null;
+
+      const updatePos = (clientX, clientY) => {
+        const leftPct = Math.max(0, Math.min(78, ((clientX - rect.left) / rect.width) * 100 - 11));
+        const topPct = Math.max(4, Math.min(78, ((clientY - rect.top) / rect.height) * 100 - 11));
+        item.style.left = leftPct + '%';
+        item.style.top = topPct + '%';
+        // Very tip of the JellyTube nozzle (top-left of the 22% x 29.3% box)
+        const tipX = leftPct + 2.4;
+        const tipY = topPct + 2.3;
+        const isOverPad = (Math.hypot(tipX - 50, tipY - 76) <= 6.5);
+        if (isOverPad && prevCx !== null && prevCy !== null) {
+          const dist = Math.hypot(tipX - prevCx, tipY - prevCy);
+          if (dist > 0.25) {
+            if (ctx) {
+              const px = (tipX / 100) * canvas.width;
+              const py = (tipY / 100) * canvas.height;
+              const prevPx = (prevCx / 100) * canvas.width;
+              const prevPy = (prevCy / 100) * canvas.height;
+              // Fluid, translucent sterile lubricating gel trail with soft wet sheen
+              ctx.save();
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.shadowColor = 'rgba(125, 211, 252, 0.28)';
+              ctx.shadowBlur = 8;
+              ctx.strokeStyle = 'rgba(186, 230, 253, 0.14)';
+              ctx.lineWidth = 24;
+              ctx.beginPath();
+              ctx.moveTo(prevPx, prevPy);
+              ctx.lineTo(px, py);
+              ctx.stroke();
+
+              ctx.shadowBlur = 0;
+              ctx.strokeStyle = 'rgba(224, 242, 254, 0.18)';
+              ctx.lineWidth = 12;
+              ctx.beginPath();
+              ctx.moveTo(prevPx, prevPy);
+              ctx.lineTo(px, py);
+              ctx.stroke();
+
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+              ctx.lineWidth = 3.5;
+              ctx.beginPath();
+              ctx.moveTo(prevPx - 3.5, prevPy - 3.5);
+              ctx.lineTo(px - 3.5, py - 3.5);
+              ctx.stroke();
+
+              if (Math.random() < 0.35) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.38)';
+                ctx.beginPath();
+                ctx.arc(px + (Math.random() - 0.5) * 10, py + (Math.random() - 0.5) * 10, 2 + Math.random() * 2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            }
+            catheterJellyProgress = Math.min(1, catheterJellyProgress + dist / 105);
+            if (bar) bar.style.strokeDashoffset = String(113.1 * (1 - catheterJellyProgress));
+            if (pctText) pctText.textContent = Math.round(catheterJellyProgress * 100) + '%';
+            if (catheterJellyProgress >= 1) {
+              isDraggingCatheterJelly = false;
+              if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+              if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(false);
+              enterCatheterPlaceStep();
+            }
+          }
+        }
+        prevCx = tipX;
+        prevCy = tipY;
+      };
+
+      const onMove = (ev) => { if (isDraggingCatheterJelly) updatePos(ev.clientX, ev.clientY); };
+      const onUp = () => {
+        isDraggingCatheterJelly = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (catheterCurrentStep === 'jelly') {
+          item.classList.remove('dragging');
+          item.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+          item.style.left = '10%';
+          item.style.top = '14%';
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function enterCatheterPlaceStep() {
+      catheterCurrentStep = 'place';
+      syncCatheterScrubBar(5);
+
+      const jellyItem = document.getElementById('catheterJellyItem');
+      const tubeItem = document.getElementById('catheterTubeItem');
+      const guideSVG = document.getElementById('catheterGuideSVG');
+      const insertionSVG = document.getElementById('catheterInsertionSVG');
+      const placedImg = document.getElementById('catheterPlacedImg');
+
+      if (jellyItem) jellyItem.style.display = 'none';
+      if (placedImg) placedImg.style.display = 'none';
+      if (insertionSVG) {
+        insertionSVG.style.display = 'none';
+        insertionSVG.classList.remove('inserting');
+      }
+      if (guideSVG) guideSVG.style.display = 'block';
+      if (tubeItem) {
+        tubeItem.style.display = 'block';
+        tubeItem.style.left = '10%';
+        tubeItem.style.top = '14%';
+        tubeItem.style.transition = '';
+        tubeItem.classList.remove('dragging');
+      }
+      setCatheterPrompt("Take slow, deep belly breaths and keep your abdomen soft—this helps the opening where pee comes out open up bigger to make the little tube go into the urethra easier!");
+    }
+
+    function startDragCatheterTube(e) {
+      if (catheterCurrentStep !== 'place') return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const item = document.getElementById('catheterTubeItem');
+      const stage = document.getElementById('catheterStage');
+      if (!item || !stage) return;
+
+      isDraggingCatheterTube = true;
+      item.classList.add('dragging');
+      item.style.transition = 'none';
+      const rect = stage.getBoundingClientRect();
+
+      const updatePos = (clientX, clientY) => {
+        const leftPct = Math.max(0, Math.min(75, ((clientX - rect.left) / rect.width) * 100 - 12.5));
+        const topPct = Math.max(4, Math.min(75, ((clientY - rect.top) / rect.height) * 100 - 12.5));
+        item.style.left = leftPct + '%';
+        item.style.top = topPct + '%';
+
+        // Tip is top-left of the 25% box; target is the urethral opening (~50%, 77%)
+        const tipX = leftPct + 5;
+        const tipY = topPct + 5;
+        if (Math.hypot(tipX - 50, tipY - 77) < 11.5) {
+          isDraggingCatheterTube = false;
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          item.style.display = 'none';
+          const guideSVG = document.getElementById('catheterGuideSVG');
+          const insertionSVG = document.getElementById('catheterInsertionSVG');
+          if (guideSVG) guideSVG.style.display = 'none';
+          if (insertionSVG) {
+            insertionSVG.style.display = 'block';
+            insertionSVG.classList.remove('inserting');
+            void insertionSVG.offsetWidth;
+            insertionSVG.classList.add('inserting');
+          }
+          setCatheterPrompt("Watch gently—the soft little tube slides right up the urethra into the bladder!");
+          if (typeof playYouDidItChimeSound === 'function') {
+            setTimeout(() => { if (catheterCurrentStep === 'place') playYouDidItChimeSound(); }, 1050);
+          }
+          if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
+          catheterStepTimer = setTimeout(enterCatheterDoneStep, 2200);
+        }
+      };
+
+      const onMove = (ev) => { if (isDraggingCatheterTube) updatePos(ev.clientX, ev.clientY); };
+      const onUp = () => {
+        isDraggingCatheterTube = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (catheterCurrentStep === 'place') {
+          item.classList.remove('dragging');
+          item.style.transition = 'left 0.25s ease-out, top 0.25s ease-out';
+          item.style.left = '10%';
+          item.style.top = '14%';
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function enterCatheterDoneStep() {
+      catheterCurrentStep = 'done';
+      syncCatheterScrubBar(6);
+
+      const prepScene = document.getElementById('catheterPrepScene');
+      const doneSparkles = document.getElementById('catheterDoneSparkleLayer');
+      const backdropImg = document.querySelector('#catheterBackdrop .burn-backdrop-img');
+      const cutawayImg = document.getElementById('catheterPrepCutawayImg');
+      const cutawaySrc = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyCutaway.png' : 'assets/Catheter/CatheterGirlCutaway.png';
+      if (cutawayImg) cutawayImg.src = cutawaySrc;
+      const src = catheterGender === 'boy' ? 'assets/Catheter/CatheterBoyRoom.png' : 'assets/Catheter/CatheterGirlRoom.png';
+
+      if (backdropImg) backdropImg.src = src;
+      if (prepScene) {
+        prepScene.style.opacity = '0';
+        setTimeout(() => {
+          if (catheterCurrentStep === 'done') prepScene.style.display = 'none';
+        }, 520);
+      }
+      if (doneSparkles) doneSparkles.style.display = 'block';
+      setCatheterPrompt(`Awesome job! Keeping a soft tummy and taking deep belly breaths helped the little catheter slide gently into the urethra while ${catheterPronoun(false)} rests!`);
+
+      if (catheterVictoryTimer) clearTimeout(catheterVictoryTimer);
+      catheterVictoryTimer = setTimeout(showCatheterFinalVictory, 2400);
+    }
+
+    function jumpToCatheterSection(idx) {
+      const clamped = Math.max(0, Math.min(6, idx));
+      clearCatheterTimers();
+      const genderOverlay = document.getElementById('catheterGenderOverlay');
+      const prepScene = document.getElementById('catheterPrepScene');
+      const doneSparkles = document.getElementById('catheterDoneSparkleLayer');
+      const victoryOverlay = document.getElementById('catheterFinalVictoryOverlay');
+      if (victoryOverlay) {
+        victoryOverlay.classList.remove('visible');
+        victoryOverlay.style.display = 'none';
+      }
+      if (doneSparkles) doneSparkles.style.display = 'none';
+      if (genderOverlay) genderOverlay.classList.remove('active');
+
+      if (clamped === 0) {
+        initCatheter();
+      } else if (clamped === 1) {
+        enterCatheterBreathStep();
+      } else if (clamped === 2) {
+        enterCatheterFroggyStep();
+      } else if (clamped === 3) {
+        enterCatheterCleanStep();
+      } else if (clamped === 4) {
+        if (prepScene) { prepScene.style.display = 'block'; prepScene.style.opacity = '1'; }
+        enterCatheterJellyStep();
+      } else if (clamped === 5) {
+        if (prepScene) { prepScene.style.display = 'block'; prepScene.style.opacity = '1'; }
+        enterCatheterPlaceStep();
+      } else if (clamped === 6) {
+        enterCatheterDoneStep();
+      }
+    }
+
+    function startDragCatheterScrubBar(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const bar = document.getElementById('catheterScrubBar');
+      const track = document.getElementById('catheterScrubTrack');
+      if (!bar || !track) return;
+      bar.classList.add('dragging');
+      let targetIdx = 0;
+      const updateScrub = (clientX) => {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        targetIdx = Math.round(ratio * 6);
+        syncCatheterScrubBar(targetIdx, ratio * 100);
+      };
+      updateScrub(e.clientX);
+      const onMove = (ev) => updateScrub(ev.clientX);
+      const onUp = () => {
+        bar.classList.remove('dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        jumpToCatheterSection(targetIdx);
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function startCatheterConfetti() {
+      stopCatheterConfetti();
+      if (typeof launchStandardConfettiBurst === 'function') {
+        launchStandardConfettiBurst('catheterConfettiCanvas', (id) => { catheterConfettiAnimId = id; });
+      }
+    }
+
+    function stopCatheterConfetti() {
+      if (catheterConfettiAnimId) {
+        cancelAnimationFrame(catheterConfettiAnimId);
+        catheterConfettiAnimId = null;
+      }
+      const canvas = document.getElementById('catheterConfettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function showCatheterFinalVictory() {
+      if (catheterCurrentStep !== 'done') return;
+      catheterCurrentStep = 'procedure_complete';
+      if (typeof playYouDidItSound === 'function') playYouDidItSound();
+      const overlay = document.getElementById('catheterFinalVictoryOverlay');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        requestAnimationFrame(() => { overlay.classList.add('visible'); });
+      }
+      startCatheterConfetti();
+    }
+
+    function finishCatheterToProcedures() {
+      stopCatheterConfetti();
+      const overlay = document.getElementById('catheterFinalVictoryOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+      }
+      goToPreparations();
+    }
+
+    function restartCatheterFromVictory() {
+      stopCatheterConfetti();
+      const overlay = document.getElementById('catheterFinalVictoryOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+      }
+      initCatheter();
     }
 
     function startDragBurnOintment(e) {
@@ -28848,6 +30874,7 @@
         tube.style.left = leftPct + '%';
         tube.style.top = topPct + '%';
 
+        // Nozzle is near top-left of the 22% box
         const tipX = leftPct + 6;
         const tipY = topPct + 6;
         const isOverBurn = (tipX >= 28 && tipX <= 68 && tipY >= 44 && tipY <= 92);
@@ -28942,6 +30969,8 @@
 
       const renderPartialBandage = (pct) => {
         if (!ctx || !burnRedressBandageImg || !burnRedressBandageImg.complete) return;
+        // Forearm bandage spans roughly from bottom-left (x=460, y=950) to upper-right (x=860, y=510)
+        // Reveal progressively from bottom-left up toward the wrist along the forearm axis
         const cx = 660;
         const cy = 730;
         const len = 560;
@@ -29101,6 +31130,7 @@
       burnTubRoomPtTimer = setTimeout(() => {
         if (burnDressingCurrentStep !== 'tub_room_pt') return;
         spawnBurnTubMedPluses();
+        if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
 
         burnTubChangePromptTimer = setTimeout(() => {
           burnDressingCurrentStep = 'bandage_intro';
@@ -29233,6 +31263,7 @@
       if (cutImg) cutImg.style.opacity = '1';
       if (dottedSVG) dottedSVG.style.display = 'none';
       if (scissorsImg) scissorsImg.style.opacity = '0';
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
 
       if (promptText) {
@@ -29303,7 +31334,7 @@
       waterEl.style.transition = 'none';
 
       const rect = stage.getBoundingClientRect();
-      let soakProgress = 0; // 0..1
+      let soakProgress = 0;
 
       const updateWheel = (pct) => {
         if (soakProgressBar) soakProgressBar.style.strokeDashoffset = String(113.1 * (1 - pct));
@@ -29316,7 +31347,6 @@
         waterEl.style.left = leftPct + '%';
         waterEl.style.top = topPct + '%';
 
-        // Check if droplet is over the burn/stuck-bandage zone (approx x=36%..62%, y=52%..88%)
         const cxPct = leftPct + 4.75;
         const cyPct = topPct + 7.5;
         const isOverBurn = (cxPct >= 36 && cxPct <= 62 && cyPct >= 52 && cyPct <= 88);
@@ -29392,6 +31422,7 @@
       if (soakProgressBar) soakProgressBar.style.strokeDashoffset = '0';
       if (soakPctText) soakPctText.textContent = '100%';
       if (bitsImg) bitsImg.style.opacity = '0';
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
 
       if (promptText) {
@@ -29473,6 +31504,7 @@
       burnDressingCurrentStep = 'iv_delivered';
       document.removeEventListener('pointerdown', onBurnStagePokePointerDown, { capture: true });
 
+      if (typeof playShotSound === 'function') playShotSound();
 
       const itemEl = document.getElementById('burnDressingIVMeds');
       const needleImg = document.getElementById('burnDressingIVNeedleImg');
@@ -29497,6 +31529,7 @@
       }
       setTimeout(() => {
         if (needleImg) needleImg.style.display = 'none';
+        if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
       }, 260);
 
       if (promptText) {
@@ -29521,6 +31554,7 @@
     let ngTubeSyringeCurrentLeftPct = 15;
     let ngTubeSyringeCurrentTopPct = 55;
     let spraySound = null;
+
     function playSpraySound() {
       if (isSoundMuted) return;
       try {
@@ -38114,8 +40148,16 @@
         goToAbout();
         return;
       }
+      if (key === 'Legal') {
+        goToLegal();
+        return;
+      }
       if (key === 'Anatomy Explorer') {
         goToAnatomyExplorer();
+        return;
+      }
+      if (key === 'Gallery' || key === 'Hospital Gallery') {
+        goToGallery();
         return;
       }
       const details = sheetDetails[key] || { title: key, content: 'Details coming soon.' };
@@ -38199,6 +40241,666 @@
             }
           }, 300);
         });
+      });
+    }
+
+    // =========================================================
+    // INTERACTIVE HOSPITAL ART GALLERY CONTROLLER
+    // =========================================================
+    let galleryRoomIndex = 0;
+    let galleryFrameIndex = 0;
+    let galleryInitialized = false;
+
+    function buildExhibitSvg(bgTop, bgBottom, accent, title, iconType) {
+      const icons = {
+        claw: `<g transform="translate(200,125)">
+          <rect x="-52" y="-58" width="104" height="120" rx="14" fill="#35a79c" stroke="#243040" stroke-width="4"/>
+          <rect x="-40" y="-44" width="80" height="68" rx="8" fill="#dff6f5" stroke="#243040" stroke-width="3"/>
+          <line x1="0" y1="-44" x2="0" y2="-18" stroke="#475569" stroke-width="4"/>
+          <path d="M-16,-4 L0,-20 L16,-4" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="-18" cy="10" r="14" fill="#fb7185" stroke="#243040" stroke-width="2.5"/>
+          <circle cx="16" cy="12" r="13" fill="#fbbf24" stroke="#243040" stroke-width="2.5"/>
+          <circle cx="0" cy="16" r="12" fill="#a78bfa" stroke="#243040" stroke-width="2.5"/>
+        </g>`,
+        art: `<g transform="translate(200,128)">
+          <ellipse cx="0" cy="8" rx="68" ry="48" fill="#fde68a" stroke="#243040" stroke-width="4"/>
+          <circle cx="-32" cy="-6" r="11" fill="#f87171"/>
+          <circle cx="-6" cy="-20" r="11" fill="#60a5fa"/>
+          <circle cx="24" cy="-14" r="11" fill="#34d399"/>
+          <circle cx="34" cy="14" r="11" fill="#c084fc"/>
+          <circle cx="-26" cy="24" r="10" fill="#fb923c"/>
+          <rect x="44" y="-48" width="12" height="72" rx="6" transform="rotate(28)" fill="#fb7185" stroke="#243040" stroke-width="3"/>
+        </g>`,
+        teddy: `<g transform="translate(200,130)">
+          <circle cx="-36" cy="-42" r="18" fill="#c68b59" stroke="#243040" stroke-width="3.5"/>
+          <circle cx="36" cy="-42" r="18" fill="#c68b59" stroke="#243040" stroke-width="3.5"/>
+          <circle cx="0" cy="-12" r="44" fill="#d99b66" stroke="#243040" stroke-width="3.5"/>
+          <path d="M-28,-46 Q0,-64 28,-46 L24,-28 Q0,-34 -24,-28 Z" fill="#5eead4" stroke="#243040" stroke-width="3"/>
+          <rect x="-26" y="-8" width="52" height="28" rx="12" fill="#e0f2fe" stroke="#243040" stroke-width="3"/>
+          <circle cx="-14" cy="-22" r="4.5" fill="#243040"/>
+          <circle cx="14" cy="-22" r="4.5" fill="#243040"/>
+          <path d="M-12,48 Q0,34 12,48" fill="none" stroke="#243040" stroke-width="3"/>
+        </g>`,
+        light: `<g transform="translate(200,120)">
+          <path d="M0,-66 L0,-38" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-18" rx="68" ry="28" fill="#e2e8f0" stroke="#243040" stroke-width="4"/>
+          <ellipse cx="0" cy="-12" rx="54" ry="18" fill="#fef08a" stroke="#243040" stroke-width="3"/>
+          <polygon points="-50,6 50,6 88,82 -88,82" fill="rgba(254, 240, 138, 0.45)"/>
+          <circle cx="-22" cy="-12" r="7" fill="#ffffff"/>
+          <circle cx="0" cy="-10" r="7" fill="#ffffff"/>
+          <circle cx="22" cy="-12" r="7" fill="#ffffff"/>
+        </g>`,
+        monitor: `<g transform="translate(200,125)">
+          <rect x="-74" y="-50" width="148" height="102" rx="14" fill="#f8fafc" stroke="#243040" stroke-width="4"/>
+          <rect x="-60" y="-36" width="120" height="74" rx="8" fill="#1e293b"/>
+          <polyline points="-52,6 -28,6 -16,-18 -4,22 10,-6 24,6 52,6" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36,-22 C36,-28 46,-28 46,-22 C46,-14 36,-8 36,-8 C36,-8 26,-14 26,-22 C26,-28 36,-28 36,-22 Z" fill="#fb7185"/>
+        </g>`,
+        blanket: `<g transform="translate(200,130)">
+          <rect x="-76" y="-44" width="152" height="92" rx="18" fill="#bfdbfe" stroke="#243040" stroke-width="4"/>
+          <path d="M-76,-8 Q0,-22 76,-8 L76,48 Q0,48 -76,48 Z" fill="#fef3c7" stroke="#243040" stroke-width="3.5"/>
+          <polygon points="-36,12 -31,22 -20,23 -28,31 -26,42 -36,36 -46,42 -44,31 -52,23 -41,22" fill="#fbbf24"/>
+          <polygon points="28,8 32,16 41,17 34,23 36,32 28,27 20,32 22,23 15,17 24,16" fill="#fbbf24"/>
+        </g>`,
+        cloud: `<g transform="translate(200,126)">
+          <circle cx="0" cy="-4" r="64" fill="rgba(253, 224, 71, 0.35)"/>
+          <path d="M-48,24 C-64,24 -72,4 -56,-8 C-56,-30 -30,-42 -12,-30 C4,-46 38,-38 42,-12 C64,-10 70,24 44,24 Z" fill="#fffbeb" stroke="#243040" stroke-width="4"/>
+          <circle cx="-18" cy="-2" r="3.5" fill="#243040"/>
+          <circle cx="18" cy="-2" r="3.5" fill="#243040"/>
+          <path d="M-8,8 Q0,16 8,8" fill="none" stroke="#243040" stroke-width="3" stroke-linecap="round"/>
+        </g>`,
+        carm: `<g transform="translate(200,128)">
+          <path d="M-24,-62 A68,68 0 1,0 -24,62" fill="none" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round"/>
+          <path d="M-24,-62 A68,68 0 1,0 -24,62" fill="none" stroke="#243040" stroke-width="3.5"/>
+          <rect x="-38" y="-76" width="38" height="26" rx="8" fill="#5eead4" stroke="#243040" stroke-width="3.5"/>
+          <rect x="-78" y="4" width="136" height="24" rx="10" fill="#bae6fd" stroke="#243040" stroke-width="3.5"/>
+          <circle cx="38" cy="-16" r="14" fill="#fbbf24" stroke="#243040" stroke-width="3"/>
+        </g>`,
+        wave: `<g transform="translate(200,128)">
+          <rect x="-74" y="-52" width="148" height="104" rx="16" fill="#e0f2fe" stroke="#243040" stroke-width="4"/>
+          <rect x="-56" y="-36" width="112" height="72" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+          <circle cx="-20" cy="0" r="16" fill="#fb7185"/>
+          <circle cx="20" cy="-6" r="14" fill="#34d399"/>
+          <path d="M18,22 Q34,8 46,22" fill="none" stroke="#243040" stroke-width="3.5" stroke-linecap="round"/>
+        </g>`
+      };
+      return `<svg viewBox="0 0 400 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="exBg_${iconType}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${bgTop}"/>
+            <stop offset="100%" stop-color="${bgBottom}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="260" fill="url(#exBg_${iconType})"/>
+        <circle cx="52" cy="46" r="24" fill="${accent}" opacity="0.25"/>
+        <circle cx="348" cy="212" r="32" fill="${accent}" opacity="0.2"/>
+        ${icons[iconType] || icons.art}
+      </svg>`;
+    }
+
+    const GALLERY_ROOMS = [
+      {
+        id: 'foyer',
+        isFoyer: true,
+        name: 'Gallery Foyer',
+        shortName: 'Foyer',
+        bg: 'assets/GalleryFoyer.png',
+        accent: '#6d3ec9',
+        description: 'Welcome to the Riley Hospital Art Gallery! Click any arched doorway to step inside an area.',
+        doors: [
+          {
+            roomIdx: 1, label: 'Child Life Zone', plaqueHtml: 'Child Life<br>Zone',
+            left: '14.3%', top: '38.0%', width: '8.8%', height: '34.5%',
+            pLeft: '19.0%', pTop: '34.8%', pWidth: '8.2%', pHeight: '4.5%', pSkew: '23deg', pFont: 11.2
+          },
+          {
+            roomIdx: 2, label: 'Operating Room', plaqueHtml: 'Operating<br>Room',
+            left: '28.0%', top: '41.2%', width: '11.2%', height: '29.8%',
+            pLeft: '33.7%', pTop: '38.6%', pWidth: '9.0%', pHeight: '4.4%', pSkew: '4.6deg', pFont: 11.5
+          },
+          {
+            roomIdx: 3, label: 'MRI', plaqueHtml: 'MRI',
+            left: '44.1%', top: '42.0%', width: '11.8%', height: '27.5%',
+            pLeft: '50.0%', pTop: '39.4%', pWidth: '8.4%', pHeight: '3.8%', pSkew: '0deg', pFont: 14.5
+          },
+          {
+            roomIdx: 4, label: 'Sedation Suite', plaqueHtml: 'Sedation<br>Suite',
+            left: '60.8%', top: '41.2%', width: '11.2%', height: '29.8%',
+            pLeft: '66.2%', pTop: '38.6%', pWidth: '9.0%', pHeight: '4.4%', pSkew: '-4.6deg', pFont: 11.5
+          },
+          {
+            roomIdx: 5, label: 'Interventional Radiology', plaqueHtml: 'Interventional<br>Radiology',
+            left: '76.8%', top: '38.0%', width: '8.8%', height: '34.5%',
+            pLeft: '81.0%', pTop: '34.8%', pWidth: '8.6%', pHeight: '4.5%', pSkew: '-23deg', pFont: 10.2
+          }
+        ],
+        frames: []
+      },
+      {
+        id: 'child-life-zone',
+        name: 'Child Life Zone',
+        shortName: 'Child Life Zone',
+        bg: 'assets/GalleryWallClawMachine.png',
+        accent: '#e07a5f',
+        description: 'A joyful playroom at Riley where kids can play games, win prizes, and make art!',
+        frames: [
+          {
+            left: '30.08%', top: '33.48%', width: '6.25%', height: '9.49%',
+            title: 'Creative Art Studio',
+            desc: 'Grab markers, paints, and stickers to create colorful masterpieces with Child Life specialists.',
+            svg: buildExhibitSvg('#fff1e6', '#fde2d0', '#f97316', 'Art Studio', 'art')
+          },
+          {
+            left: '30.08%', top: '44.08%', width: '6.08%', height: '8.37%',
+            title: 'Claw Machine & Toy Corner',
+            desc: 'Take a turn at the famous Child Life Zone claw machine filled with soft, friendly plush buddies!',
+            svg: buildExhibitSvg('#e6fffa', '#ccfbf1', '#14b8a6', 'Claw Machine', 'claw')
+          },
+          {
+            left: '36.92%', top: '27.46%', width: '9.08%', height: '14.40%',
+            title: 'The Child Life Zone',
+            desc: 'Welcome to the heart of fun at Riley Hospital—filled with games, interactive tables, and cozy spaces.',
+            img: 'assets/CLZPuzzleImage.png'
+          },
+          {
+            left: '36.92%', top: '42.75%', width: '9.08%', height: '15.40%',
+            title: 'Play & Learn Stations',
+            desc: 'Touchscreen tables, board games, and crafts help make hospital days feel brighter and calmer.',
+            img: 'assets/ButtonCLZPuzzle.png'
+          },
+          {
+            left: '46.58%', top: '26.67%', width: '10.33%', height: '18.64%',
+            title: "Child's Play Gaming Lounge",
+            desc: 'Powered by Child\'s Play Charity, kids can play video games and explore virtual worlds right in the zone.',
+            img: 'assets/AboutChildsPlay.png'
+          },
+          {
+            left: '46.58%', top: '46.09%', width: '10.33%', height: '14.73%',
+            title: 'Memory & Matching Games',
+            desc: 'Play friendly hospital matching games and learn about medical helpers like teddy bears and wagons!',
+            img: 'assets/ButtonMatchingGame.png'
+          },
+          {
+            left: '57.58%', top: '27.68%', width: '7.50%', height: '11.83%',
+            title: 'Red Wagon Rides',
+            desc: 'Our signature red wagons help kids cruise comfortably down the hallways with a smile.',
+            img: 'assets/Wagon Card.png'
+          },
+          {
+            left: '57.58%', top: '40.40%', width: '8.92%', height: '16.85%',
+            title: 'Teddy Bear Friends',
+            desc: 'Cuddly stuffed animals are always ready to keep you company during your visit.',
+            img: 'assets/Teddy Bear Card.png'
+          },
+          {
+            left: '65.83%', top: '31.14%', width: '6.50%', height: '8.82%',
+            title: 'Pet Therapy Visits',
+            desc: 'Gentle, trained therapy dogs stop by to say hello, do tricks, and share warm snuggles!',
+            img: 'assets/Pet Therapy Card.png'
+          },
+          {
+            left: '67.25%', top: '42.08%', width: '6.42%', height: '10.94%',
+            title: '3D Printer Lab',
+            desc: 'Watch cool 3D printers create custom toys, keychains, and helpful models right before your eyes.',
+            img: 'assets/3D Printer Card.png'
+          }
+        ]
+      },
+      {
+        id: 'operating-room',
+        name: 'Operating Room',
+        shortName: 'Operating Room',
+        bg: 'assets/GalleryRoomOR.png',
+        accent: '#2a9d8f',
+        description: 'A bright, caring room where doctors and nurses help fix things while you take a cozy nap.',
+        frames: [
+          {
+            left: '34.00%', top: '30.69%', width: '9.92%', height: '13.28%',
+            title: 'Friendly OR Care Team',
+            desc: 'Everyone wears matching caps and masks so they stay super clean—and you can decorate your own mask too!',
+            svg: buildExhibitSvg('#e6f7f4', '#cceee8', '#2a9d8f', 'OR Team', 'teddy')
+          },
+          {
+            left: '33.92%', top: '45.54%', width: '10.00%', height: '13.39%',
+            title: 'The Sunshine Dome Lights',
+            desc: 'Big round overhead lights shine bright like gentle suns so your doctors can see clearly.',
+            svg: buildExhibitSvg('#fef9c3', '#fef08a', '#eab308', 'OR Lights', 'light')
+          },
+          {
+            left: '45.17%', top: '30.69%', width: '9.92%', height: '13.28%',
+            title: 'Decorate Your Sleepy Mask',
+            desc: 'Before you take your special nap, you can pick fun scents and stickers for your soft breathing mask!',
+            img: 'assets/ButtonMaskGame.png'
+          },
+          {
+            left: '45.25%', top: '45.65%', width: '9.83%', height: '13.28%',
+            title: 'Heartbeat & Helper Monitor',
+            desc: 'A cheerful screen plays soft beeps and shows your steady heartbeat while you rest.',
+            svg: buildExhibitSvg('#ecfdf5', '#d1fae5', '#10b981', 'Heart Monitor', 'monitor')
+          },
+          {
+            left: '56.42%', top: '30.69%', width: '9.83%', height: '13.28%',
+            title: 'Cozy Warming Blankets',
+            desc: 'We tuck you into extra-warm, toasty blankets so your bed feels just like a cozy cloud.',
+            svg: buildExhibitSvg('#eff6ff', '#dbeafe', '#3b82f6', 'Warm Blanket', 'blanket')
+          },
+          {
+            left: '56.42%', top: '45.76%', width: '9.83%', height: '13.17%',
+            title: 'Comfy Hospital Gown',
+            desc: 'Soft gowns with fun patterns keep you comfy before and after your procedure.',
+            img: 'assets/Gown Card.png'
+          }
+        ]
+      },
+      {
+        id: 'mri',
+        name: 'MRI',
+        shortName: 'MRI',
+        bg: 'assets/GalleryRoomMRI.png',
+        accent: '#6366f1',
+        description: 'A giant donut-shaped camera that uses magnets and music to take cool pictures inside your body.',
+        frames: [
+          {
+            left: '22.75%', top: '32.70%', width: '7.17%', height: '12.50%',
+            title: 'Welcome to the MRI Room',
+            desc: 'The MRI room has soft glowing lights you can customize to your favorite color!',
+            img: 'assets/MRIRoomLightsOn.png'
+          },
+          {
+            left: '22.75%', top: '46.32%', width: '7.08%', height: '12.50%',
+            title: 'Inside the Donut Camera',
+            desc: 'Looking inside the MRI tunnel feels like peeking into a bright, friendly spaceship.',
+            img: 'assets/MRIInside.png'
+          },
+          {
+            left: '31.00%', top: '32.70%', width: '7.25%', height: '12.50%',
+            title: 'Meet Your MRI Technologist',
+            desc: 'Your friendly MRI team guides you every step of the way and talks with you through a microphone.',
+            img: 'assets/MRIGirlWelcome.png'
+          },
+          {
+            left: '31.08%', top: '46.32%', width: '7.08%', height: '12.50%',
+            title: 'Movie & Music Headphones',
+            desc: 'Put on cozy headphones to listen to your favorite songs or watch a movie while holding still.',
+            img: 'assets/MRIRemoteController.png'
+          },
+          {
+            left: '39.25%', top: '32.70%', width: '7.17%', height: '12.50%',
+            title: 'The Moving Bed',
+            desc: 'You lie down on a padded bed that gently glides you into the center of the camera.',
+            img: 'assets/MRIBedEmpty.png'
+          },
+          {
+            left: '39.33%', top: '46.32%', width: '7.08%', height: '12.50%',
+            title: 'Glowing Rainbow Lights',
+            desc: 'The scanner ring lights up in calming blues, purples, and pinks while it takes pictures.',
+            img: 'assets/MRIScannerGlow.png'
+          }
+        ]
+      },
+      {
+        id: 'sedation-suite',
+        name: 'Sedation Suite',
+        shortName: 'Sedation Suite',
+        bg: 'assets/GalleryRoomSedation.png',
+        accent: '#f59e0b',
+        description: 'A peaceful, cozy lounge where kids relax with warm blankets and gentle sleepy medicine.',
+        frames: [
+          {
+            left: '47.83%', top: '32.59%', width: '8.42%', height: '13.84%',
+            title: 'Starry Nightlights',
+            desc: 'Soft glowing cloud and star nightlights keep the Sedation Suite calm and dreamy.',
+            svg: buildExhibitSvg('#fefce8', '#fef3c7', '#f59e0b', 'Nightlight', 'cloud')
+          },
+          {
+            left: '47.83%', top: '47.54%', width: '8.42%', height: '12.61%',
+            title: 'Comfy Recliner Chairs',
+            desc: 'Sink into a super-soft reclining chair with pillows and your favorite stuffed animal.',
+            svg: buildExhibitSvg('#eff6ff', '#dbeafe', '#3b82f6', 'Starry Blanket', 'blanket')
+          },
+          {
+            left: '57.08%', top: '32.70%', width: '8.50%', height: '13.73%',
+            title: 'Quiet Family Corner',
+            desc: 'Parents or caregivers can sit right beside you and hold your hand while you get sleepy.',
+            svg: buildExhibitSvg('#fff7ed', '#ffedd5', '#f97316', 'Family Corner', 'wave')
+          },
+          {
+            left: '57.08%', top: '47.54%', width: '8.50%', height: '12.61%',
+            title: 'Gentle IV Buddy',
+            desc: 'Sometimes a tiny plastic straw gives sleepy medicine so you can rest comfortably without feeling anything.',
+            img: 'assets/IV Pole Card.png'
+          },
+          {
+            left: '66.42%', top: '32.70%', width: '8.83%', height: '13.73%',
+            title: 'Soft Vital Sign Checks',
+            desc: 'A gentle sticker on your finger checks your oxygen and heartbeat while you snooze.',
+            svg: buildExhibitSvg('#ecfdf5', '#d1fae5', '#10b981', 'Vital Monitor', 'monitor')
+          },
+          {
+            left: '66.50%', top: '47.66%', width: '8.75%', height: '12.50%',
+            title: 'Teddy Bear Comfort',
+            desc: 'Bring your favorite blanket or buddy—they are always welcome in the Sedation Suite.',
+            img: 'assets/Teddy Bear Card.png'
+          }
+        ]
+      },
+      {
+        id: 'interventional-radiology',
+        name: 'Interventional Radiology',
+        shortName: 'Interventional Rad.',
+        bg: 'assets/GalleryRoomIR.png',
+        accent: '#0ea5e9',
+        description: 'A high-tech camera room where doctors use live X-ray pictures to guide tiny helpers.',
+        frames: [
+          {
+            left: '38.00%', top: '28.46%', width: '8.08%', height: '14.40%',
+            title: 'The C-Arm Picture Arch',
+            desc: 'This curved C-shaped camera moves gently around your bed to take live pictures—and it never touches you!',
+            svg: buildExhibitSvg('#ecfeff', '#cffafe', '#06b6d4', 'C-Arm Camera', 'carm')
+          },
+          {
+            left: '37.75%', top: '43.97%', width: '8.42%', height: '15.51%',
+            title: 'Big Picture Screens',
+            desc: 'Doctors look at crisp, live TV screens that work like a map to guide tiny tubes safely.',
+            svg: buildExhibitSvg('#eff6ff', '#dbeafe', '#3b82f6', 'Live Screen', 'monitor')
+          },
+          {
+            left: '46.83%', top: '27.90%', width: '10.25%', height: '17.41%',
+            title: 'Control Window Wave',
+            desc: 'Through the big glass window, technologists wave hello and watch over you the whole time.',
+            svg: buildExhibitSvg('#f0f9ff', '#e0f2fe', '#0284c7', 'Window Wave', 'wave')
+          },
+          {
+            left: '46.75%', top: '46.32%', width: '10.33%', height: '14.62%',
+            title: 'Padded Camera Table',
+            desc: 'You lie comfortably on a soft cushioned table with warm blankets while the camera glides overhead.',
+            svg: buildExhibitSvg('#f0fdfa', '#ccfbf1', '#0d9488', 'Warm Blanket', 'blanket')
+          },
+          {
+            left: '57.83%', top: '28.46%', width: '8.92%', height: '14.40%',
+            title: 'Tiny Band-Aid Finish',
+            desc: 'Because doctors use live pictures, procedures only need a tiny spot covered by a small band-aid!',
+            img: 'assets/Bandaid Card.png'
+          },
+          {
+            left: '57.83%', top: '43.75%', width: '8.92%', height: '16.41%',
+            title: 'Child Life Support',
+            desc: 'A Child Life specialist can bring an iPad, music, or games to keep you smiling.',
+            img: 'assets/Video Games Card.png'
+          }
+        ]
+      }
+    ];
+
+    function updateGalleryStageSize() {
+      const viewport = document.getElementById('galleryRoomViewport');
+      const canvas = document.getElementById('gallerySceneCanvas');
+      if (!viewport || !canvas) return;
+      const w = viewport.clientWidth || window.innerWidth;
+      const h = viewport.clientHeight || window.innerHeight;
+      const isNarrowPortrait = (w / Math.max(h, 1)) < 0.85;
+      const scale = isNarrowPortrait
+        ? Math.max(w / 920, h / 896)
+        : Math.max(w / 1200, h / 896);
+      canvas.style.width = `${Math.round(1200 * scale)}px`;
+      canvas.style.height = `${Math.round(896 * scale)}px`;
+      canvas.style.setProperty('--gallery-scale', scale.toFixed(4));
+    }
+
+    let galleryGlowTimer = null;
+    let galleryGlowFadeTimer = null;
+    let galleryGlowIdx = 0;
+
+    function stopGalleryFrameGlow() {
+      if (galleryGlowTimer) {
+        clearTimeout(galleryGlowTimer);
+        galleryGlowTimer = null;
+      }
+      if (galleryGlowFadeTimer) {
+        clearTimeout(galleryGlowFadeTimer);
+        galleryGlowFadeTimer = null;
+      }
+      document.querySelectorAll('.gallery-frame-hotspot.spotlight-glow').forEach((el) => {
+        el.classList.remove('spotlight-glow');
+      });
+    }
+
+    function startGalleryFrameGlow() {
+      stopGalleryFrameGlow();
+      const frames = Array.from(document.querySelectorAll('#galleryFrameHotspots .gallery-frame-hotspot'));
+      if (!frames.length) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      galleryGlowIdx = Math.floor(Math.random() * frames.length);
+
+      function runGlowCycle() {
+        const modal = document.getElementById('galleryFrameModal');
+        if (modal && modal.classList.contains('open')) {
+          galleryGlowTimer = setTimeout(runGlowCycle, 800);
+          return;
+        }
+        const currentEl = frames[galleryGlowIdx];
+        if (currentEl) currentEl.classList.add('spotlight-glow');
+
+        // Hold glow (550ms fade in + 950ms hold = 1500ms), then fade completely out
+        galleryGlowTimer = setTimeout(() => {
+          if (currentEl) currentEl.classList.remove('spotlight-glow');
+
+          // Wait 700ms for full 550ms fade-out + brief pause before lighting next random frame
+          galleryGlowFadeTimer = setTimeout(() => {
+            if (frames.length > 1) {
+              let nextIdx = Math.floor(Math.random() * frames.length);
+              if (nextIdx === galleryGlowIdx) {
+                nextIdx = (galleryGlowIdx + 1 + Math.floor(Math.random() * (frames.length - 1))) % frames.length;
+              }
+              galleryGlowIdx = nextIdx;
+            } else {
+              galleryGlowIdx = 0;
+            }
+            runGlowCycle();
+          }, 700);
+        }, 1500);
+      }
+
+      runGlowCycle();
+    }
+
+    function initGalleryExperience() {
+      if (!galleryInitialized) {
+        galleryInitialized = true;
+        setupGalleryGestures();
+        window.addEventListener('resize', updateGalleryStageSize);
+      }
+      updateGalleryStageSize();
+      renderGalleryRoom('none');
+    }
+
+    function goToGalleryRoom(targetIdx, direction) {
+      const total = GALLERY_ROOMS.length;
+      const nextIdx = ((targetIdx % total) + total) % total;
+      if (nextIdx === galleryRoomIndex && direction) return;
+      const dir = direction || (nextIdx > galleryRoomIndex ? 'next' : 'prev');
+      galleryRoomIndex = nextIdx;
+      triggerHapticFeedback(false);
+      renderGalleryRoom(dir);
+    }
+
+    function stepGalleryRoom(delta) {
+      const total = GALLERY_ROOMS.length;
+      const nextIdx = (galleryRoomIndex + delta + total) % total;
+      goToGalleryRoom(nextIdx, delta >= 0 ? 'next' : 'prev');
+    }
+
+    function renderGalleryRoom(direction) {
+      const room = GALLERY_ROOMS[galleryRoomIndex];
+      if (!room) return;
+
+      updateGalleryStageSize();
+      stopGalleryFrameGlow();
+
+      const scene = document.getElementById('galleryRoomScene');
+      const bg = document.getElementById('galleryRoomBg');
+      const hotspots = document.getElementById('galleryFrameHotspots');
+      const backToFoyerBtn = document.getElementById('galleryBackToFoyerBtn');
+
+      if (scene && direction && direction !== 'none') {
+        scene.classList.remove('entering-next', 'entering-prev');
+        void scene.offsetWidth;
+        scene.classList.add(direction === 'next' ? 'entering-next' : 'entering-prev');
+      }
+
+      if (bg) {
+        bg.src = room.bg;
+        bg.alt = `${room.name} Art Gallery`;
+      }
+      if (backToFoyerBtn) {
+        backToFoyerBtn.classList.toggle('visible', !room.isFoyer);
+      }
+
+      if (room.isFoyer) {
+        if (hotspots) {
+          hotspots.innerHTML = (room.doors || []).map((door) => `
+            <button
+              type="button"
+              class="gallery-foyer-plaque"
+              style="left:${door.pLeft}; top:${door.pTop}; width:${door.pWidth}; height:${door.pHeight}; transform: translate(-50%, -50%) skewY(${door.pSkew}); font-size: calc(${door.pFont}px * var(--gallery-scale, 1));"
+              title="Enter ${door.label}"
+              aria-label="Enter ${door.label}"
+              onclick="goToGalleryRoom(${door.roomIdx}, 'next')"
+            >${door.plaqueHtml}</button>
+            <button
+              type="button"
+              class="gallery-foyer-door"
+              style="left:${door.left}; top:${door.top}; width:${door.width}; height:${door.height};"
+              title="Enter ${door.label}"
+              aria-label="Enter ${door.label}"
+              onclick="goToGalleryRoom(${door.roomIdx}, 'next')"
+            ></button>
+          `).join('');
+        }
+      } else {
+        if (hotspots) {
+          hotspots.innerHTML = room.frames.map((frame, fIdx) => `
+            <button
+              type="button"
+              class="gallery-frame-hotspot"
+              style="left:${frame.left}; top:${frame.top}; width:${frame.width}; height:${frame.height};"
+              data-frame-num="${fIdx + 1}"
+              title="${frame.title}"
+              aria-label="Open frame ${fIdx + 1}: ${frame.title}"
+              onclick="openGalleryFrame(${fIdx})"
+            ></button>
+          `).join('');
+        }
+        startGalleryFrameGlow();
+      }
+    }
+
+    function openGalleryFrame(frameIdx) {
+      const room = GALLERY_ROOMS[galleryRoomIndex];
+      if (!room || !room.frames.length) return;
+      const total = room.frames.length;
+      galleryFrameIndex = ((frameIdx % total) + total) % total;
+      triggerHapticFeedback(false);
+      const hint = document.getElementById('galleryHintPill');
+      if (hint) hint.style.display = 'none';
+      renderGalleryFrameModal();
+      const modal = document.getElementById('galleryFrameModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeGalleryFrame() {
+      const modal = document.getElementById('galleryFrameModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function stepGalleryFrame(delta) {
+      const room = GALLERY_ROOMS[galleryRoomIndex];
+      if (!room) return;
+      const total = room.frames.length;
+      galleryFrameIndex = (galleryFrameIndex + delta + total) % total;
+      triggerHapticFeedback(false);
+      renderGalleryFrameModal();
+    }
+
+    function advanceRoomFromModal() {
+      closeGalleryFrame();
+      stepGalleryRoom(1);
+    }
+
+    function renderGalleryFrameModal() {
+      const room = GALLERY_ROOMS[galleryRoomIndex];
+      const frame = room && room.frames[galleryFrameIndex];
+      if (!room || !frame) return;
+
+      const roomTag = document.getElementById('galleryModalRoomTag');
+      const counter = document.getElementById('galleryModalCounter');
+      const matboard = document.getElementById('galleryMatboard');
+      const title = document.getElementById('galleryModalTitle');
+      const desc = document.getElementById('galleryModalDesc');
+      const dots = document.getElementById('galleryModalDots');
+      const nextRoomBtn = document.getElementById('galleryModalRoomNextBtn');
+
+      if (roomTag) roomTag.textContent = room.name;
+      if (counter) counter.textContent = `Frame ${galleryFrameIndex + 1} of ${room.frames.length}`;
+      if (title) title.textContent = frame.title;
+      if (desc) desc.textContent = frame.desc;
+
+      if (matboard) {
+        if (frame.img) {
+          matboard.innerHTML = `<img src="${frame.img}" alt="${frame.title}" />`;
+        } else {
+          matboard.innerHTML = `<div class="gallery-exhibit-svg-wrap">${frame.svg || ''}</div>`;
+        }
+      }
+
+      if (dots) {
+        dots.innerHTML = room.frames.map((f, idx) => `
+          <button
+            type="button"
+            class="gallery-modal-dot ${idx === galleryFrameIndex ? 'active' : ''}"
+            onclick="openGalleryFrame(${idx})"
+            aria-label="View frame ${idx + 1}: ${f.title}"
+          ></button>
+        `).join('');
+      }
+
+      if (nextRoomBtn) {
+        const nextRoom = GALLERY_ROOMS[(galleryRoomIndex + 1) % GALLERY_ROOMS.length];
+        nextRoomBtn.innerHTML = `Next: ${nextRoom.shortName} &rarr;`;
+      }
+    }
+
+    function setupGalleryGestures() {
+      const viewport = document.getElementById('galleryRoomViewport');
+      if (viewport) {
+        let touchStartX = 0;
+        viewport.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 48) {
+            stepGalleryRoom(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const screenGallery = document.getElementById('screenGallery');
+        if (!screenGallery || !screenGallery.classList.contains('active')) return;
+        const modal = document.getElementById('galleryFrameModal');
+        const modalOpen = modal && modal.classList.contains('open');
+        if (e.key === 'Escape' && modalOpen) {
+          closeGalleryFrame();
+        } else if (e.key === 'ArrowRight') {
+          if (modalOpen) stepGalleryFrame(1);
+          else stepGalleryRoom(1);
+        } else if (e.key === 'ArrowLeft') {
+          if (modalOpen) stepGalleryFrame(-1);
+          else stepGalleryRoom(-1);
+        }
       });
     }
 

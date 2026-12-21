@@ -1,5 +1,5 @@
 // Riley PWA Service Worker
-const CACHE_NAME = 'riley-pwa-v543';
+const CACHE_NAME = 'riley-pwa-v616';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
