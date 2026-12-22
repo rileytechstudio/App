@@ -10386,40 +10386,35 @@
       overflow: hidden;
     }
 
+    #screenLegal .about-top-section {
+      flex: 1 0 auto;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 40px 40px 40px;
+    }
+
     .legal-top-container {
       width: 100%;
-      max-width: 920px;
+      max-width: 860px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      gap: 18px;
     }
 
-    .legal-bottom-card {
+    .legal-footer-bar {
+      flex-shrink: 0;
       width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      box-sizing: border-box;
-    }
-
-    .legal-section-heading {
-      font-family: 'Roboto', sans-serif;
-      font-size: 24px;
-      font-weight: 500;
-      color: #325b72;
-      margin: 0 0 12px 0;
-      line-height: 1.25;
-    }
-
-    .legal-copyright-note {
-      margin: 18px 0 0 0;
-      font-size: 14px;
+      padding: 16px 24px calc(max(16px, env(safe-area-inset-bottom, 0px)));
+      background: linear-gradient(to right, #ecebee 0%, #bdd9ea 100%);
+      border-top: 1px solid rgba(50, 91, 114, 0.10);
+      text-align: center;
+      font-size: 13px;
       font-weight: 600;
-      color: #64748b;
+      color: #475569;
+      box-sizing: border-box;
+      z-index: 30;
     }
 
     .about-screen-container {
@@ -11551,14 +11546,14 @@
       justify-content: center;
       text-align: center;
       padding: 2px 6px;
-      border: 2px solid #a8825d;
+      border: 2px solid #d2a273;
       border-radius: 5px;
       background: #fdf6e6;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 3px 8px rgba(75, 52, 35, 0.22);
       cursor: pointer;
       color: #462f1f;
-      font-family: inherit;
-      font-weight: 800;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.01em;
       pointer-events: auto;
@@ -16485,10 +16480,351 @@
       transform: scale(0.985) !important;
       filter: drop-shadow(0 2px 6px rgba(71, 139, 123, 0.25)) !important;
     }
+
+    /* ========================================================= */
+    /* APP LAUNCH INTRO OVERLAY                                  */
+    /* ========================================================= */
+    #appIntroOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1116;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #appIntroOverlay.is-hidden {
+      display: none !important;
+    }
+
+    #appIntroOverlay.phase-exit {
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .app-intro-video-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 1;
+      transform: scale(1);
+      transition:
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #appIntroOverlay.phase-white .app-intro-video-wrap,
+    #appIntroOverlay.phase-logo .app-intro-video-wrap {
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-video-wrap {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .app-intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-intro-video-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 17, 22, 0.20) 0%,
+        rgba(11, 17, 22, 0.04) 45%,
+        rgba(11, 17, 22, 0.22) 100%
+      );
+      pointer-events: none;
+    }
+
+    .app-intro-white-veil {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -35%;
+      height: 135%;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.25) 14%,
+        rgba(255, 255, 255, 0.50) 28%,
+        rgba(255, 255, 255, 0.50) 100%
+      );
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%, black 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%, black 100%);
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
+      transition:
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-backdrop-filter 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #appIntroOverlay.phase-white .app-intro-white-veil,
+    #appIntroOverlay.phase-logo .app-intro-white-veil {
+      opacity: 1;
+      transform: translateY(0);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-white-veil {
+      opacity: 0;
+      transform: translateY(0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+
+    .app-intro-logo-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 32px;
+      pointer-events: none;
+    }
+
+    @keyframes rileyCartRunIn {
+      0% {
+        opacity: 0;
+        transform: translateX(-260px) rotate(-4deg) scale(0.96);
+      }
+      55% {
+        opacity: 1;
+        transform: translateX(10px) rotate(3deg) scale(1.03, 0.96);
+      }
+      78% {
+        opacity: 1;
+        transform: translateX(-3px) rotate(-1deg) scale(0.99, 1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes rileyTextBumpReveal {
+      0% {
+        clip-path: inset(0 100% 0 0);
+        -webkit-clip-path: inset(0 100% 0 0);
+        transform: translateX(-14px);
+      }
+      42% {
+        clip-path: inset(0 100% 0 0);
+        -webkit-clip-path: inset(0 100% 0 0);
+        transform: translateX(-14px);
+      }
+      72% {
+        clip-path: inset(0 0% 0 0);
+        -webkit-clip-path: inset(0 0% 0 0);
+        transform: translateX(8px);
+      }
+      100% {
+        clip-path: inset(0 0% 0 0);
+        -webkit-clip-path: inset(0 0% 0 0);
+        transform: translateX(0);
+      }
+    }
+
+    .app-intro-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: fit-content;
+      position: relative;
+      transform-origin: center center;
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.16s ease 0.90s;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-lockup {
+      transform: translate(var(--intro-morph-x, 0px), var(--intro-morph-y, -42vh)) scale(var(--intro-morph-scale, 0.55));
+      opacity: 0;
+    }
+
+    .app-intro-wagon-img {
+      width: min(86px, 16vw);
+      height: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
+      opacity: 0;
+      transform: translateX(-260px);
+    }
+
+    #appIntroOverlay.phase-logo .app-intro-wagon-img {
+      animation: rileyCartRunIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-wagon-img {
+      opacity: 1;
+      transform: translateX(0);
+      animation: none;
+    }
+
+    .app-intro-text-img {
+      width: min(320px, 56vw);
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.05));
+      clip-path: inset(0 100% 0 0);
+      -webkit-clip-path: inset(0 100% 0 0);
+    }
+
+    #appIntroOverlay.phase-logo .app-intro-text-img {
+      animation: rileyTextBumpReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-text-img {
+      clip-path: inset(0 0% 0 0);
+      -webkit-clip-path: inset(0 0% 0 0);
+      transform: translateX(0);
+      animation: none;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .app-intro-subtitle {
+      margin: 16px 0 0;
+      font-size: clamp(16px, 2.4vw, 20px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #1e293b;
+      text-align: center;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    #appIntroOverlay.phase-logo .app-intro-subtitle {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-subtitle {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .app-intro-skip-btn {
+      position: absolute;
+      top: calc(max(18px, env(safe-area-inset-top, 0px)) + 12px);
+      right: calc(max(18px, env(safe-area-inset-right, 0px)) + 14px);
+      z-index: 5;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 23, 42, 0.42);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
+    }
+
+    .app-intro-skip-btn:hover {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    #appIntroOverlay.phase-white .app-intro-skip-btn,
+    #appIntroOverlay.phase-logo .app-intro-skip-btn {
+      background: rgba(241, 245, 249, 0.9);
+      color: #334155;
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-skip-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #appIntroOverlay,
+      .app-intro-video-wrap,
+      .app-intro-white-veil,
+      .app-intro-logo-wrap,
+      .app-intro-wagon-img,
+      .app-intro-text-img,
+      .app-intro-subtitle,
+      .app-intro-skip-btn {
+        transition-duration: 0.2s !important;
+      }
+    }
   </style>
 </head>
 <body class="home-active">
   <div class="device-screen">
+
+        <!-- ========================================================= -->
+        <!-- APP LAUNCH INTRO OVERLAY                                  -->
+        <!-- ========================================================= -->
+        <div id="appIntroOverlay" aria-label="Riley Hospital for Children introduction">
+          <div class="app-intro-video-wrap">
+            <video
+              id="appIntroVideo"
+              class="app-intro-video"
+              src="assets/intro_video.mp4?v=3"
+              autoplay
+              muted
+              playsinline
+              webkit-playsinline
+              preload="auto"
+            ></video>
+            <div class="app-intro-video-scrim"></div>
+          </div>
+          <div class="app-intro-white-veil"></div>
+          <div class="app-intro-logo-wrap">
+            <div class="app-intro-lockup">
+              <img
+                src="assets/Riley_Wagon.png"
+                alt="Riley Wagon"
+                class="app-intro-wagon-img"
+                decoding="async"
+              />
+              <img
+                src="assets/Riley_Text.png"
+                alt="Riley Hospital for Children"
+                class="app-intro-text-img"
+                decoding="async"
+              />
+            </div>
+            <p class="app-intro-subtitle">Child Life Companion</p>
+          </div>
+          <button type="button" id="appIntroSkipBtn" class="app-intro-skip-btn" aria-label="Skip intro">
+            Skip
+          </button>
+        </div>
 
         <!-- ========================================================= -->
         <!-- SCREEN 1: HOME SCREEN                                     -->
@@ -18672,29 +19008,22 @@
 
             <!-- Scrollable Content Body -->
             <div class="about-content-body" id="legalContentBody" onscroll="updateLegalScrollFade()">
-              <!-- Upper Zone: White Background -->
               <section class="about-top-section">
                 <div class="legal-top-container">
-                  <h1 class="about-main-heading">Legal &amp; Medical Disclaimer</h1>
+                  <h1 class="about-main-heading" style="margin-bottom: 0;">Legal &amp; Medical Disclaimer</h1>
                   <p class="about-description" style="margin-bottom: 0;">
-                    By downloading, installing, or using this application, you acknowledge and agree that all information provided is strictly for general educational purposes. It is not intended or implied to constitute medical advice, diagnosis, or treatment, or to substitute for professional medical care. Always consult a qualified healthcare provider regarding any medical condition, procedure, or question.
+                    By downloading, installing, or using this app, you agree that all content is for general educational purposes only. It is not medical advice, diagnosis, or treatment, and it does not replace professional medical care. Always talk with your healthcare provider about any medical questions, conditions, or procedures.
                   </p>
-                </div>
-              </section>
-
-              <!-- Lower Zone: Gradient Background -->
-              <section class="about-bottom-section">
-                <div class="legal-bottom-card">
-                  <h2 class="legal-section-heading">Limitation of Liability &amp; External Links</h2>
                   <p class="about-description" style="margin-bottom: 0;">
-                    To the fullest extent permitted by applicable law, Riley Children’s Health and Indiana University Health shall not be liable for any direct, indirect, incidental, consequential, or other damages or injury arising out of or related to your access to, inability to access, or use of this application, including without limitation any content, errors, or links to third-party websites.
+                    As allowed by law, Riley Children’s Health and Indiana University Health are not responsible for any injury, loss, or damages connected to using—or being unable to use—this app, including any content errors or links to outside websites.
                   </p>
-                  <p class="legal-copyright-note">&copy; 2026 Indiana University Health, Inc. All Rights Reserved.</p>
                 </div>
               </section>
             </div>
 
-            <div class="about-bottom-fade" id="legalBottomFade" aria-hidden="true"></div>
+            <footer class="legal-footer-bar">
+              &copy; 2026 Indiana University Health, Inc. All Rights Reserved.
+            </footer>
           </div>
         </div>
 
@@ -19428,7 +19757,7 @@
             <div class="gallery-stage-wrapper" id="galleryRoomViewport">
               <div class="gallery-scene-canvas" id="gallerySceneCanvas">
                 <div class="gallery-room-scene" id="galleryRoomScene">
-                  <img id="galleryRoomBg" class="gallery-room-bg" src="assets/GalleryFoyer.png" alt="Hospital Art Gallery" />
+                  <img id="galleryRoomBg" class="gallery-room-bg" src="assets/GalleryFoyerV4.png" alt="Hospital Art Gallery" />
                   <div class="gallery-frame-hotspots" id="galleryFrameHotspots"></div>
                 </div>
               </div>
@@ -41405,34 +41734,34 @@
         isFoyer: true,
         name: 'Gallery Foyer',
         shortName: 'Foyer',
-        bg: 'assets/GalleryFoyer.png',
+        bg: 'assets/GalleryFoyerV4.png',
         accent: '#6d3ec9',
         description: 'Welcome to the Riley Hospital Art Gallery! Click any arched doorway to step inside an area.',
         doors: [
           {
             roomIdx: 1, label: 'Child Life Zone', plaqueHtml: 'Child Life<br>Zone',
-            left: '14.3%', top: '38.0%', width: '8.8%', height: '34.5%',
-            pLeft: '19.0%', pTop: '34.8%', pWidth: '8.2%', pHeight: '4.5%', pSkew: '23deg', pFont: 11.2
+            left: '12.2%', top: '36.9%', width: '8.6%', height: '34.8%',
+            pLeft: '16.50%', pTop: '30.8%', pWidth: '9.2%', pHeight: '6.2%', pSkew: '19.2deg', pFont: 13.5
           },
           {
             roomIdx: 2, label: 'Operating Room', plaqueHtml: 'Operating<br>Room',
-            left: '28.0%', top: '41.2%', width: '11.2%', height: '29.8%',
-            pLeft: '33.7%', pTop: '38.6%', pWidth: '9.0%', pHeight: '4.4%', pSkew: '4.6deg', pFont: 11.5
+            left: '26.6%', top: '39.6%', width: '11.4%', height: '30.1%',
+            pLeft: '32.33%', pTop: '35.2%', pWidth: '11.4%', pHeight: '5.8%', pSkew: '4.5deg', pFont: 14.0
           },
           {
             roomIdx: 3, label: 'MRI', plaqueHtml: 'MRI',
-            left: '44.1%', top: '42.0%', width: '11.8%', height: '27.5%',
-            pLeft: '50.0%', pTop: '39.4%', pWidth: '8.4%', pHeight: '3.8%', pSkew: '0deg', pFont: 14.5
+            left: '43.8%', top: '40.3%', width: '12.4%', height: '29.5%',
+            pLeft: '50.00%', pTop: '35.8%', pWidth: '10.6%', pHeight: '5.2%', pSkew: '0deg', pFont: 17.5
           },
           {
             roomIdx: 4, label: 'Sedation Suite', plaqueHtml: 'Sedation<br>Suite',
-            left: '60.8%', top: '41.2%', width: '11.2%', height: '29.8%',
-            pLeft: '66.2%', pTop: '38.6%', pWidth: '9.0%', pHeight: '4.4%', pSkew: '-4.6deg', pFont: 11.5
+            left: '61.8%', top: '39.6%', width: '11.4%', height: '30.1%',
+            pLeft: '67.50%', pTop: '35.2%', pWidth: '11.4%', pHeight: '5.8%', pSkew: '-4.5deg', pFont: 14.0
           },
           {
             roomIdx: 5, label: 'Interventional Radiology', plaqueHtml: 'Interventional<br>Radiology',
-            left: '76.8%', top: '38.0%', width: '8.8%', height: '34.5%',
-            pLeft: '81.0%', pTop: '34.8%', pWidth: '8.6%', pHeight: '4.5%', pSkew: '-23deg', pFont: 10.2
+            left: '79.2%', top: '36.9%', width: '8.6%', height: '34.8%',
+            pLeft: '83.33%', pTop: '30.8%', pWidth: '9.8%', pHeight: '6.2%', pSkew: '-19.2deg', pFont: 12.2
           }
         ],
         frames: []
@@ -41965,6 +42294,154 @@
       });
     }
 
+    function initAppIntro() {
+      const overlay = document.getElementById('appIntroOverlay');
+      const video = document.getElementById('appIntroVideo');
+      const skipBtn = document.getElementById('appIntroSkipBtn');
+      const introLockup = overlay ? overlay.querySelector('.app-intro-lockup') : null;
+      const introWagon = overlay ? overlay.querySelector('.app-intro-wagon-img') : null;
+      const homeLogo = document.querySelector('#homeHeader .home-logo-banner');
+      if (!overlay) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const screenParam = urlParams.get('screen');
+      if (screenParam && screenParam !== 'home') {
+        overlay.classList.add('is-hidden');
+        return;
+      }
+
+      if (homeLogo) {
+        homeLogo.style.opacity = '0';
+      }
+
+      let state = 'video'; // 'video' -> 'white' -> 'logo' -> 'exit' -> 'done'
+      let videoFallbackTimer = null;
+      let logoRevealTimer = null;
+      let logoHoldTimer = null;
+      let exitTimer = null;
+
+      const cleanup = () => {
+        if (videoFallbackTimer) clearTimeout(videoFallbackTimer);
+        if (logoRevealTimer) clearTimeout(logoRevealTimer);
+        if (logoHoldTimer) clearTimeout(logoHoldTimer);
+        if (exitTimer) clearTimeout(exitTimer);
+        if (homeLogo) {
+          homeLogo.style.opacity = '';
+          homeLogo.style.transition = '';
+        }
+        if (video) {
+          try {
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+          } catch (_) {}
+        }
+        overlay.classList.add('is-hidden');
+      };
+
+      const startExitPhase = () => {
+        if (state === 'exit' || state === 'done') return;
+        state = 'exit';
+        if (videoFallbackTimer) clearTimeout(videoFallbackTimer);
+        if (logoRevealTimer) clearTimeout(logoRevealTimer);
+        if (logoHoldTimer) clearTimeout(logoHoldTimer);
+
+        if (introLockup && introWagon && homeLogo) {
+          const lockupRect = introLockup.getBoundingClientRect();
+          const wagonRect = introWagon.getBoundingClientRect();
+          const toRect = homeLogo.getBoundingClientRect();
+          if (lockupRect.width > 0 && wagonRect.height > 0 && toRect.width > 0 && toRect.height > 0) {
+            // Compute actual rendered image box inside #homeHeader .home-logo-banner (object-fit: contain)
+            const naturalRatio = (homeLogo.naturalWidth && homeLogo.naturalHeight)
+              ? (homeLogo.naturalWidth / homeLogo.naturalHeight)
+              : (880 / 106);
+            let renderedW = toRect.width;
+            let renderedH = toRect.height;
+            if (toRect.width / toRect.height > naturalRatio) {
+              renderedW = toRect.height * naturalRatio;
+            } else {
+              renderedH = toRect.width / naturalRatio;
+            }
+            const renderedLeft = toRect.left + (toRect.width - renderedW) / 2;
+            const renderedTop = toRect.top + (toRect.height - renderedH) / 2;
+
+            // Align the actual red wagon body in Riley_Wagon.png (cx=0.5779, cy=0.4116, h=0.8171)
+            // directly onto the red wagon body in Header2_Banner.png (cx=0.3790, cy=0.4434, h=0.4057)
+            const targetScale = (renderedH * 0.4057) / (wagonRect.height * 0.8171);
+
+            const lockupCx = lockupRect.left + lockupRect.width / 2;
+            const lockupCy = lockupRect.top + lockupRect.height / 2;
+            const srcRedX = wagonRect.left + wagonRect.width * 0.5779;
+            const srcRedY = wagonRect.top + wagonRect.height * 0.4116;
+            const dstRedX = renderedLeft + renderedW * 0.3790;
+            const dstRedY = renderedTop + renderedH * 0.4434;
+
+            const dx = dstRedX - (lockupCx + (srcRedX - lockupCx) * targetScale);
+            const dy = dstRedY - (lockupCy + (srcRedY - lockupCy) * targetScale);
+
+            overlay.style.setProperty('--intro-morph-x', `${dx.toFixed(1)}px`);
+            overlay.style.setProperty('--intro-morph-y', `${dy.toFixed(1)}px`);
+            overlay.style.setProperty('--intro-morph-scale', targetScale.toFixed(4));
+          }
+          homeLogo.style.transition = 'opacity 0.24s ease 0.75s';
+          homeLogo.style.opacity = '1';
+        }
+
+        overlay.classList.add('phase-exit');
+        exitTimer = setTimeout(() => {
+          state = 'done';
+          cleanup();
+        }, 1080);
+      };
+
+      const startLogoPhase = () => {
+        if (state !== 'white') return;
+        state = 'logo';
+        overlay.classList.add('phase-logo');
+        logoHoldTimer = setTimeout(startExitPhase, 2200);
+      };
+
+      const startWhitePhase = () => {
+        if (state !== 'video') return;
+        state = 'white';
+        if (videoFallbackTimer) clearTimeout(videoFallbackTimer);
+        overlay.classList.add('phase-white');
+        // Pull up the white overlay first, then bring up the logo
+        logoRevealTimer = setTimeout(startLogoPhase, 650);
+      };
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', startExitPhase);
+      }
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion || !video) {
+        startWhitePhase();
+        return;
+      }
+
+      // Pull up the white overlay near the end of the ~3.1s video
+      video.addEventListener('timeupdate', () => {
+        if (state === 'video' && video.currentTime >= 2.25) {
+          startWhitePhase();
+        }
+      });
+
+      video.addEventListener('ended', startWhitePhase);
+      video.addEventListener('error', startWhitePhase);
+
+      // Safety fallback if video stalls or autoplay is blocked
+      videoFallbackTimer = setTimeout(startWhitePhase, 3500);
+
+      const playPromise = video.play();
+      video.playbackRate = 1.2;
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          startWhitePhase();
+        });
+      }
+    }
+
     // Initialize layout on load
     window.addEventListener('DOMContentLoaded', () => {
       setupVideoResilience();
@@ -41978,6 +42455,7 @@
       } else {
         switchScreen('home');
       }
+      initAppIntro();
       updateResponsiveLayout();
     });
     window.addEventListener('resize', updateResponsiveLayout);

@@ -1,10 +1,14 @@
 // Riley PWA Service Worker
-const CACHE_NAME = 'riley-pwa-v616';
+const CACHE_NAME = 'riley-pwa-v645';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './manifest.json',
+  './assets/intro_video.mp4',
+  './assets/Riley_Logo.png',
+  './assets/Riley_Wagon.png',
+  './assets/Riley_Text.png',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
