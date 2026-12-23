@@ -11502,7 +11502,7 @@
       position: absolute;
       padding: 0;
       border: none;
-      border-radius: 2px;
+      border-radius: 0;
       background: transparent;
       cursor: pointer;
       transition: box-shadow 0.55s ease-in-out;
@@ -11511,6 +11511,7 @@
     .gallery-frame-hotspot:hover,
     .gallery-frame-hotspot:focus-visible {
       box-shadow:
+        0 0 0 1.5px rgba(56, 189, 248, 0.7),
         0 0 12px 2px rgba(56, 189, 248, 0.9),
         0 0 26px 4px rgba(56, 189, 248, 0.6),
         0 0 42px 8px rgba(14, 165, 233, 0.35);
@@ -11522,20 +11523,13 @@
     .gallery-foyer-door {
       position: absolute;
       padding: 0;
-      border: 2.5px solid rgba(255, 255, 255, 0);
+      border: none;
       border-radius: 999px 999px 10px 10px;
-      background: rgba(255, 255, 255, 0);
+      background: transparent;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .gallery-foyer-door:hover,
     .gallery-foyer-door:focus-visible {
-      transform: scale(1.03);
-      border-color: #ffd166;
-      background: rgba(255, 255, 255, 0.16);
-      box-shadow: 0 0 0 3px rgba(75, 35, 156, 0.28), 0 10px 24px rgba(0, 0, 0, 0.2);
-      z-index: 8;
       outline: none;
     }
 
@@ -11558,61 +11552,26 @@
       letter-spacing: -0.01em;
       pointer-events: auto;
       z-index: 7;
-      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .gallery-foyer-plaque:hover,
     .gallery-foyer-plaque:focus-visible {
-      color: #4b239c;
-      background: #ffffff;
-      border-color: #4b239c;
-      box-shadow: 0 0 0 3px rgba(255, 215, 102, 0.55), 0 6px 16px rgba(75, 35, 156, 0.25);
       outline: none;
-      z-index: 9;
     }
 
     .gallery-frame-hotspot.spotlight-glow {
       box-shadow:
+        0 0 0 1.5px rgba(56, 189, 248, 0.7),
         0 0 12px 2px rgba(56, 189, 248, 0.88),
         0 0 24px 4px rgba(56, 189, 248, 0.58),
         0 0 38px 7px rgba(14, 165, 233, 0.32);
       z-index: 6;
     }
 
-    /* Floating Back to Foyer Button (Shown Only Inside Rooms) */
-    .gallery-back-foyer-btn {
-      position: absolute;
-      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 14px));
-      left: 50%;
-      transform: translateX(-50%);
+    #screenGallery .gallery-bottom-prompt-bar {
+      top: auto !important;
+      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 16px)) !important;
       z-index: 45;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      background: linear-gradient(135deg, rgba(75, 35, 156, 0.92) 0%, rgba(109, 62, 201, 0.92) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(24, 16, 44, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-    .gallery-back-foyer-btn.visible {
-      display: inline-flex;
-    }
-    .gallery-back-foyer-btn:hover {
-      transform: translateX(-50%) translateY(-2px);
-      box-shadow: 0 12px 28px rgba(75, 35, 156, 0.42);
-    }
-    .gallery-back-foyer-btn:active {
-      transform: translateX(-50%) scale(0.96);
+      pointer-events: none;
     }
 
     /* Frame Wall Lightbox Modal */
@@ -11637,197 +11596,76 @@
       to { opacity: 1; }
     }
 
-    .gallery-frame-dialog {
-      width: 100%;
-      max-width: 760px;
-      max-height: 92vh;
-      background: #fdfbf7;
-      border-radius: 24px;
-      border: 3px solid #e7decb;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    .gallery-flyout-card {
+      position: relative;
+      width: min(820px, 92vw);
+      max-height: 86vh;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      color: #242b38;
+      align-items: center;
+      justify-content: center;
+      animation: galleryFlyoutExpand 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes galleryFlyoutExpand {
+      from { opacity: 0; transform: scale(0.74); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    .gallery-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: #ffffff;
-      border-bottom: 1.5px solid #efe8dc;
-    }
-    .gallery-modal-room-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(75, 35, 156, 0.1);
-      color: #4b239c;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .gallery-modal-counter {
-      font-size: 12px;
-      font-weight: 700;
-      color: #667085;
-      margin-left: 8px;
-    }
-    .gallery-modal-close {
-      width: 36px;
-      height: 36px;
+    .gallery-flyout-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: none;
-      background: #f2eef8;
-      color: #4b239c;
-      font-size: 20px;
-      font-weight: 800;
+      border: 2px solid #ffffff;
+      background: #242b38;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
       line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+      z-index: 5;
+      transition: transform 0.16s ease, background-color 0.16s ease;
     }
-    .gallery-modal-close:hover {
-      background: #e4dcf4;
-      transform: scale(1.06);
-    }
-
-    .gallery-modal-stage {
-      position: relative;
-      padding: 18px 54px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, #ffffff 0%, #f4efe6 100%);
+    .gallery-flyout-close:hover {
+      background: #4b239c;
+      transform: scale(1.08);
     }
 
     .gallery-matboard {
       width: 100%;
-      max-width: 560px;
-      aspect-ratio: 4 / 3;
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 12px;
-      border: 8px solid #d4a853;
-      box-shadow: inset 0 0 0 2px #f2ece0, 0 12px 28px rgba(32, 26, 18, 0.18);
+      max-height: calc(86vh - 24px);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      border-radius: 10px;
     }
     .gallery-matboard img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 6px;
+      height: auto;
+      max-height: calc(86vh - 24px);
+      object-fit: contain;
+      border-radius: 10px;
       display: block;
     }
     .gallery-exhibit-svg-wrap {
       width: 100%;
-      height: 100%;
-      border-radius: 6px;
+      aspect-ratio: 4 / 3;
+      max-height: calc(86vh - 24px);
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .gallery-modal-nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(75, 35, 156, 0.18);
-      background: rgba(255, 255, 255, 0.94);
-      color: #4b239c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-      transition: transform 0.16s ease, background-color 0.16s ease;
-    }
-    .gallery-modal-nav-arrow:hover {
-      background: #4b239c;
-      color: #ffffff;
-      transform: translateY(-50%) scale(1.06);
-    }
-    .gallery-modal-nav-arrow.prev { left: 10px; }
-    .gallery-modal-nav-arrow.next { right: 10px; }
-
-    .gallery-modal-plaque {
-      padding: 12px 22px 10px;
-      background: #fdfbf7;
-      text-align: center;
-    }
-    .gallery-modal-title {
-      margin: 0 0 4px;
-      font-size: 19px;
-      font-weight: 800;
-      color: #242b38;
-    }
-    .gallery-modal-desc {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.45;
-      color: #4f596b;
-    }
-
-    .gallery-modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 18px 16px;
-      background: #ffffff;
-      border-top: 1.5px solid #efe8dc;
-      flex-wrap: wrap;
-    }
-    .gallery-modal-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex: 1;
-    }
-    .gallery-modal-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: none;
-      padding: 0;
-      background: #d5cde3;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease, width 0.15s ease;
-    }
-    .gallery-modal-dot.active {
-      width: 24px;
-      border-radius: 999px;
-      background: #4b239c;
-    }
-
-    .gallery-modal-room-next {
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(75, 35, 156, 0.22);
-      background: #f4effb;
-      color: #4b239c;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-    .gallery-modal-room-next:hover {
-      background: #e6dcf8;
     }
 
     @media (max-width: 680px) {
@@ -15282,6 +15120,300 @@
       100% { transform: scale(1); opacity: 0.9; }
     }
 
+    /* ========================================================= */
+    /* APP LAUNCH INTRO OVERLAY                                  */
+    /* ========================================================= */
+    #appIntroOverlay {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1116;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #appIntroOverlay.is-hidden {
+      display: none !important;
+    }
+
+    #appIntroOverlay.phase-exit {
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .app-intro-video-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 1;
+      transform: scale(1);
+      transition:
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #appIntroOverlay.phase-white .app-intro-video-wrap,
+    #appIntroOverlay.phase-logo .app-intro-video-wrap {
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-video-wrap {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .app-intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-intro-video-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 17, 22, 0.20) 0%,
+        rgba(11, 17, 22, 0.04) 45%,
+        rgba(11, 17, 22, 0.22) 100%
+      );
+      pointer-events: none;
+    }
+
+    .app-intro-white-veil {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -35%;
+      height: 135%;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.25) 14%,
+        rgba(255, 255, 255, 0.50) 28%,
+        rgba(255, 255, 255, 0.50) 100%
+      );
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%, black 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%, black 100%);
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-backdrop-filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #appIntroOverlay.phase-white .app-intro-white-veil,
+    #appIntroOverlay.phase-logo .app-intro-white-veil {
+      opacity: 1;
+      transform: translateY(0);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-white-veil {
+      opacity: 0;
+      transform: translateY(0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+
+    .app-intro-logo-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 32px;
+      pointer-events: none;
+    }
+
+    @keyframes rileyCartRunIn {
+      0% {
+        opacity: 0;
+        transform: translateX(-260px) rotate(-4deg) scale(0.96);
+      }
+      55% {
+        opacity: 1;
+        transform: translateX(10px) rotate(3deg) scale(1.03, 0.96);
+      }
+      78% {
+        opacity: 1;
+        transform: translateX(-3px) rotate(-1deg) scale(0.99, 1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes rileyTextBumpReveal {
+      0% {
+        clip-path: inset(0 100% 0 0);
+        -webkit-clip-path: inset(0 100% 0 0);
+        transform: translateX(-14px);
+      }
+      42% {
+        clip-path: inset(0 100% 0 0);
+        -webkit-clip-path: inset(0 100% 0 0);
+        transform: translateX(-14px);
+      }
+      72% {
+        clip-path: inset(0 0% 0 0);
+        -webkit-clip-path: inset(0 0% 0 0);
+        transform: translateX(8px);
+      }
+      100% {
+        clip-path: inset(0 0% 0 0);
+        -webkit-clip-path: inset(0 0% 0 0);
+        transform: translateX(0);
+      }
+    }
+
+    .app-intro-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2vw, 22px);
+      width: fit-content;
+      position: relative;
+      transform-origin: center center;
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.14s ease 0.80s;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-lockup {
+      transform: translate(var(--intro-morph-x, 0px), var(--intro-morph-y, -42%)) scale(var(--intro-morph-scale, 0.65));
+      opacity: 0;
+    }
+
+    .app-intro-wagon-img {
+      width: clamp(72px, 15vw, 148px);
+      height: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
+      opacity: 0;
+      transform: translateX(-260px);
+    }
+
+    #appIntroOverlay.phase-logo .app-intro-wagon-img {
+      animation: rileyCartRunIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-wagon-img {
+      opacity: 1;
+      transform: translateX(0);
+      animation: none;
+    }
+
+    .app-intro-text-img {
+      width: clamp(260px, 56vw, 560px);
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.05));
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    #appIntroOverlay.phase-logo .app-intro-text-img {
+      opacity: 1;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-text-img {
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .app-intro-subtitle {
+      margin: 22px 0 0;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(22px, 3.4vw, 34px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #375b72;
+      text-align: center;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    #appIntroOverlay.phase-logo .app-intro-subtitle {
+      opacity: 1;
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-subtitle {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .app-intro-skip-btn {
+      position: absolute;
+      top: calc(max(18px, env(safe-area-inset-top, 0px)) + 12px);
+      right: calc(max(18px, env(safe-area-inset-right, 0px)) + 14px);
+      z-index: 5;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 23, 42, 0.42);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
+    }
+
+    .app-intro-skip-btn:hover {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    #appIntroOverlay.phase-white .app-intro-skip-btn,
+    #appIntroOverlay.phase-logo .app-intro-skip-btn {
+      background: rgba(241, 245, 249, 0.9);
+      color: #334155;
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+
+    #appIntroOverlay.phase-exit .app-intro-skip-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #appIntroOverlay,
+      .app-intro-video-wrap,
+      .app-intro-white-veil,
+      .app-intro-logo-wrap,
+      .app-intro-wagon-img,
+      .app-intro-text-img,
+      .app-intro-subtitle,
+      .app-intro-skip-btn {
+        transition-duration: 0.2s !important;
+      }
+    }
+
   
     /* App Screen Stacking & Absolute Bounds - Guarantees correct screen layering */
     .app-screen {
@@ -16479,307 +16611,6 @@
     .bottom-tab-btn:active img {
       transform: scale(0.985) !important;
       filter: drop-shadow(0 2px 6px rgba(71, 139, 123, 0.25)) !important;
-    }
-
-    /* ========================================================= */
-    /* APP LAUNCH INTRO OVERLAY                                  */
-    /* ========================================================= */
-    #appIntroOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0b1116;
-      overflow: hidden;
-      opacity: 1;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #appIntroOverlay.is-hidden {
-      display: none !important;
-    }
-
-    #appIntroOverlay.phase-exit {
-      background: transparent;
-      pointer-events: none;
-    }
-
-    .app-intro-video-wrap {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      opacity: 1;
-      transform: scale(1);
-      transition:
-        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #appIntroOverlay.phase-white .app-intro-video-wrap,
-    #appIntroOverlay.phase-logo .app-intro-video-wrap {
-      transform: scale(1.03);
-      pointer-events: none;
-    }
-
-    #appIntroOverlay.phase-exit .app-intro-video-wrap {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .app-intro-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .app-intro-video-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(11, 17, 22, 0.20) 0%,
-        rgba(11, 17, 22, 0.04) 45%,
-        rgba(11, 17, 22, 0.22) 100%
-      );
-      pointer-events: none;
-    }
-
-    .app-intro-white-veil {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -35%;
-      height: 135%;
-      z-index: 1;
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.25) 14%,
-        rgba(255, 255, 255, 0.50) 28%,
-        rgba(255, 255, 255, 0.50) 100%
-      );
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%, black 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 14%, black 28%, black 100%);
-      opacity: 0;
-      transform: translateY(100%);
-      pointer-events: none;
-      transition:
-        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        backdrop-filter 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-        -webkit-backdrop-filter 1.05s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #appIntroOverlay.phase-white .app-intro-white-veil,
-    #appIntroOverlay.phase-logo .app-intro-white-veil {
-      opacity: 1;
-      transform: translateY(0);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-    }
-
-    #appIntroOverlay.phase-exit .app-intro-white-veil {
-      opacity: 0;
-      transform: translateY(0);
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-    }
-
-    .app-intro-logo-wrap {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 32px;
-      pointer-events: none;
-    }
-
-    @keyframes rileyCartRunIn {
-      0% {
-        opacity: 0;
-        transform: translateX(-260px) rotate(-4deg) scale(0.96);
-      }
-      55% {
-        opacity: 1;
-        transform: translateX(10px) rotate(3deg) scale(1.03, 0.96);
-      }
-      78% {
-        opacity: 1;
-        transform: translateX(-3px) rotate(-1deg) scale(0.99, 1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) rotate(0deg) scale(1);
-      }
-    }
-
-    @keyframes rileyTextBumpReveal {
-      0% {
-        clip-path: inset(0 100% 0 0);
-        -webkit-clip-path: inset(0 100% 0 0);
-        transform: translateX(-14px);
-      }
-      42% {
-        clip-path: inset(0 100% 0 0);
-        -webkit-clip-path: inset(0 100% 0 0);
-        transform: translateX(-14px);
-      }
-      72% {
-        clip-path: inset(0 0% 0 0);
-        -webkit-clip-path: inset(0 0% 0 0);
-        transform: translateX(8px);
-      }
-      100% {
-        clip-path: inset(0 0% 0 0);
-        -webkit-clip-path: inset(0 0% 0 0);
-        transform: translateX(0);
-      }
-    }
-
-    .app-intro-lockup {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: fit-content;
-      position: relative;
-      transform-origin: center center;
-      transition:
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.16s ease 0.90s;
-    }
-
-    #appIntroOverlay.phase-exit .app-intro-lockup {
-      transform: translate(var(--intro-morph-x, 0px), var(--intro-morph-y, -42vh)) scale(var(--intro-morph-scale, 0.55));
-      opacity: 0;
-    }
-
-    .app-intro-wagon-img {
-      width: min(86px, 16vw);
-      height: auto;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
-      opacity: 0;
-      transform: translateX(-260px);
-    }
-
-    #appIntroOverlay.phase-logo .app-intro-wagon-img {
-      animation: rileyCartRunIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    #appIntroOverlay.phase-exit .app-intro-wagon-img {
-      opacity: 1;
-      transform: translateX(0);
-      animation: none;
-    }
-
-    .app-intro-text-img {
-      width: min(320px, 56vw);
-      height: auto;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.05));
-      clip-path: inset(0 100% 0 0);
-      -webkit-clip-path: inset(0 100% 0 0);
-    }
-
-    #appIntroOverlay.phase-logo .app-intro-text-img {
-      animation: rileyTextBumpReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    #appIntroOverlay.phase-exit .app-intro-text-img {
-      clip-path: inset(0 0% 0 0);
-      -webkit-clip-path: inset(0 0% 0 0);
-      transform: translateX(0);
-      animation: none;
-      opacity: 0;
-      transition: opacity 0.24s ease;
-    }
-
-    .app-intro-subtitle {
-      margin: 16px 0 0;
-      font-size: clamp(16px, 2.4vw, 20px);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #1e293b;
-      text-align: center;
-      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
-      opacity: 0;
-      transform: translateY(8px);
-      transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-    }
-
-    #appIntroOverlay.phase-logo .app-intro-subtitle {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #appIntroOverlay.phase-exit .app-intro-subtitle {
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .app-intro-skip-btn {
-      position: absolute;
-      top: calc(max(18px, env(safe-area-inset-top, 0px)) + 12px);
-      right: calc(max(18px, env(safe-area-inset-right, 0px)) + 14px);
-      z-index: 5;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.42);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
-    }
-
-    .app-intro-skip-btn:hover {
-      background: rgba(15, 23, 42, 0.65);
-    }
-
-    #appIntroOverlay.phase-white .app-intro-skip-btn,
-    #appIntroOverlay.phase-logo .app-intro-skip-btn {
-      background: rgba(241, 245, 249, 0.9);
-      color: #334155;
-      border-color: rgba(148, 163, 184, 0.45);
-    }
-
-    #appIntroOverlay.phase-exit .app-intro-skip-btn {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #appIntroOverlay,
-      .app-intro-video-wrap,
-      .app-intro-white-veil,
-      .app-intro-logo-wrap,
-      .app-intro-wagon-img,
-      .app-intro-text-img,
-      .app-intro-subtitle,
-      .app-intro-skip-btn {
-        transition-duration: 0.2s !important;
-      }
     }
   </style>
 </head>
@@ -19779,46 +19610,21 @@
               </div>
             </div>
 
-            <!-- Floating Back to Foyer Button (Shown Inside Rooms) -->
-            <button type="button" class="gallery-back-foyer-btn" id="galleryBackToFoyerBtn" onclick="goToGalleryRoom(0, 'prev')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>Back to Foyer</span>
-            </button>
+            <!-- Standardized Bottom Prompt Bar (Matches MRI & Anatomy Explorer) -->
+            <div class="anatomy-bottom-prompt-bar gallery-bottom-prompt-bar visible" id="galleryPromptBar" role="status" aria-live="polite">
+              <div class="step-instruction-card">
+                <span class="step-instruction-dot" aria-hidden="true"></span>
+                <span class="step-instruction-text" id="galleryPromptText">Click on a room to view images of each area.</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Frame Wall Lightbox Modal -->
-        <div id="galleryFrameModal" class="gallery-frame-modal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" onclick="if(event.target===this) closeGalleryFrame()">
-          <div class="gallery-frame-dialog">
-            <div class="gallery-modal-header">
-              <div>
-                <span class="gallery-modal-room-tag" id="galleryModalRoomTag">Child Life Zone</span>
-                <span class="gallery-modal-counter" id="galleryModalCounter">Frame 1 of 10</span>
-              </div>
-              <button type="button" class="gallery-modal-close" onclick="closeGalleryFrame()" aria-label="Close frame view">&times;</button>
-            </div>
-
-            <div class="gallery-modal-stage">
-              <button type="button" class="gallery-modal-nav-arrow prev" onclick="stepGalleryFrame(-1)" aria-label="Previous Frame">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-
-              <div class="gallery-matboard" id="galleryMatboard"></div>
-
-              <button type="button" class="gallery-modal-nav-arrow next" onclick="stepGalleryFrame(1)" aria-label="Next Frame">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-
-            <div class="gallery-modal-plaque">
-              <h3 class="gallery-modal-title" id="galleryModalTitle">Frame Title</h3>
-              <p class="gallery-modal-desc" id="galleryModalDesc">Description</p>
-            </div>
-
-            <div class="gallery-modal-footer">
-              <div class="gallery-modal-dots" id="galleryModalDots"></div>
-              <button type="button" class="gallery-modal-room-next" id="galleryModalRoomNextBtn" onclick="advanceRoomFromModal()">Next Room &rarr;</button>
-            </div>
+        <!-- Frame Wall Flyout Image Viewer -->
+        <div id="galleryFrameModal" class="gallery-frame-modal" role="dialog" aria-modal="true" aria-label="Enlarged Gallery Photo" onclick="if(event.target===this) closeGalleryFrame()">
+          <div class="gallery-flyout-card">
+            <button type="button" class="gallery-flyout-close" onclick="closeGalleryFrame()" aria-label="Close image">&times;</button>
+            <div class="gallery-matboard" id="galleryMatboard"></div>
           </div>
         </div>
 
@@ -41770,69 +41576,39 @@
         id: 'child-life-zone',
         name: 'Child Life Zone',
         shortName: 'Child Life Zone',
-        bg: 'assets/GalleryWallClawMachine.png',
+        bg: 'assets/GalleryRoomCLZ_Photos_v3.png',
         accent: '#e07a5f',
         description: 'A joyful playroom at Riley where kids can play games, win prizes, and make art!',
         frames: [
           {
-            left: '30.08%', top: '33.48%', width: '6.25%', height: '9.49%',
-            title: 'Creative Art Studio',
-            desc: 'Grab markers, paints, and stickers to create colorful masterpieces with Child Life specialists.',
-            svg: buildExhibitSvg('#fff1e6', '#fde2d0', '#f97316', 'Art Studio', 'art')
+            left: '30.75%', top: '30.25%', width: '11.58%', height: '11.72%',
+            title: 'Child Life Zone — Photo 1',
+            img: 'assets/Gallery_CLZ_1.jpg'
           },
           {
-            left: '30.08%', top: '44.08%', width: '6.08%', height: '8.37%',
-            title: 'Claw Machine & Toy Corner',
-            desc: 'Take a turn at the famous Child Life Zone claw machine filled with soft, friendly plush buddies!',
-            svg: buildExhibitSvg('#e6fffa', '#ccfbf1', '#14b8a6', 'Claw Machine', 'claw')
+            left: '43.92%', top: '27.12%', width: '16.25%', height: '15.96%',
+            title: 'Child Life Zone — Photo 2',
+            img: 'assets/Gallery_CLZ_2.jpg'
           },
           {
-            left: '36.92%', top: '27.46%', width: '9.08%', height: '14.40%',
-            title: 'The Child Life Zone',
-            desc: 'Welcome to the heart of fun at Riley Hospital—filled with games, interactive tables, and cozy spaces.',
-            img: 'assets/CLZPuzzleImage.png'
+            left: '61.75%', top: '29.80%', width: '12.42%', height: '12.39%',
+            title: 'Child Life Zone — Photo 3',
+            img: 'assets/Gallery_CLZ_3.jpg'
           },
           {
-            left: '36.92%', top: '42.75%', width: '9.08%', height: '15.40%',
-            title: 'Play & Learn Stations',
-            desc: 'Touchscreen tables, board games, and crafts help make hospital days feel brighter and calmer.',
-            img: 'assets/ButtonCLZPuzzle.png'
+            left: '32.08%', top: '44.08%', width: '10.25%', height: '10.38%',
+            title: 'Child Life Zone — Photo 4',
+            img: 'assets/Gallery_CLZ_4.jpg'
           },
           {
-            left: '46.58%', top: '26.67%', width: '10.33%', height: '18.64%',
-            title: "Child's Play Gaming Lounge",
-            desc: 'Powered by Child\'s Play Charity, kids can play video games and explore virtual worlds right in the zone.',
-            img: 'assets/AboutChildsPlay.png'
+            left: '43.92%', top: '45.20%', width: '13.42%', height: '13.28%',
+            title: 'Child Life Zone — Photo 5',
+            img: 'assets/Gallery_CLZ_5.jpg'
           },
           {
-            left: '46.58%', top: '46.09%', width: '10.33%', height: '14.73%',
-            title: 'Memory & Matching Games',
-            desc: 'Play friendly hospital matching games and learn about medical helpers like teddy bears and wagons!',
-            img: 'assets/ButtonMatchingGame.png'
-          },
-          {
-            left: '57.58%', top: '27.68%', width: '7.50%', height: '11.83%',
-            title: 'Red Wagon Rides',
-            desc: 'Our signature red wagons help kids cruise comfortably down the hallways with a smile.',
-            img: 'assets/Wagon Card.png'
-          },
-          {
-            left: '57.58%', top: '40.40%', width: '8.92%', height: '16.85%',
-            title: 'Teddy Bear Friends',
-            desc: 'Cuddly stuffed animals are always ready to keep you company during your visit.',
-            img: 'assets/Teddy Bear Card.png'
-          },
-          {
-            left: '65.83%', top: '31.14%', width: '6.50%', height: '8.82%',
-            title: 'Pet Therapy Visits',
-            desc: 'Gentle, trained therapy dogs stop by to say hello, do tricks, and share warm snuggles!',
-            img: 'assets/Pet Therapy Card.png'
-          },
-          {
-            left: '67.25%', top: '42.08%', width: '6.42%', height: '10.94%',
-            title: '3D Printer Lab',
-            desc: 'Watch cool 3D printers create custom toys, keychains, and helpful models right before your eyes.',
-            img: 'assets/3D Printer Card.png'
+            left: '58.92%', top: '44.31%', width: '14.75%', height: '14.62%',
+            title: 'Child Life Zone — Photo 6',
+            img: 'assets/Gallery_CLZ_6.jpg'
           }
         ]
       },
@@ -42131,7 +41907,6 @@
       const scene = document.getElementById('galleryRoomScene');
       const bg = document.getElementById('galleryRoomBg');
       const hotspots = document.getElementById('galleryFrameHotspots');
-      const backToFoyerBtn = document.getElementById('galleryBackToFoyerBtn');
 
       if (scene && direction && direction !== 'none') {
         scene.classList.remove('entering-next', 'entering-prev');
@@ -42143,8 +41918,12 @@
         bg.src = room.bg;
         bg.alt = `${room.name} Art Gallery`;
       }
-      if (backToFoyerBtn) {
-        backToFoyerBtn.classList.toggle('visible', !room.isFoyer);
+
+      const promptText = document.getElementById('galleryPromptText');
+      if (promptText) {
+        promptText.textContent = room.isFoyer
+          ? 'Click on a room to view images of each area.'
+          : 'Click on a frame to enlarge an image!';
       }
 
       if (room.isFoyer) {
@@ -42223,41 +42002,13 @@
       const frame = room && room.frames[galleryFrameIndex];
       if (!room || !frame) return;
 
-      const roomTag = document.getElementById('galleryModalRoomTag');
-      const counter = document.getElementById('galleryModalCounter');
       const matboard = document.getElementById('galleryMatboard');
-      const title = document.getElementById('galleryModalTitle');
-      const desc = document.getElementById('galleryModalDesc');
-      const dots = document.getElementById('galleryModalDots');
-      const nextRoomBtn = document.getElementById('galleryModalRoomNextBtn');
-
-      if (roomTag) roomTag.textContent = room.name;
-      if (counter) counter.textContent = `Frame ${galleryFrameIndex + 1} of ${room.frames.length}`;
-      if (title) title.textContent = frame.title;
-      if (desc) desc.textContent = frame.desc;
-
       if (matboard) {
         if (frame.img) {
-          matboard.innerHTML = `<img src="${frame.img}" alt="${frame.title}" />`;
+          matboard.innerHTML = `<img src="${frame.img}" alt="${frame.title || room.name}" />`;
         } else {
           matboard.innerHTML = `<div class="gallery-exhibit-svg-wrap">${frame.svg || ''}</div>`;
         }
-      }
-
-      if (dots) {
-        dots.innerHTML = room.frames.map((f, idx) => `
-          <button
-            type="button"
-            class="gallery-modal-dot ${idx === galleryFrameIndex ? 'active' : ''}"
-            onclick="openGalleryFrame(${idx})"
-            aria-label="View frame ${idx + 1}: ${f.title}"
-          ></button>
-        `).join('');
-      }
-
-      if (nextRoomBtn) {
-        const nextRoom = GALLERY_ROOMS[(galleryRoomIndex + 1) % GALLERY_ROOMS.length];
-        nextRoomBtn.innerHTML = `Next: ${nextRoom.shortName} &rarr;`;
       }
     }
 
@@ -42314,7 +42065,7 @@
         homeLogo.style.opacity = '0';
       }
 
-      let state = 'video'; // 'video' -> 'white' -> 'logo' -> 'exit' -> 'done'
+      let state = 'video';
       let videoFallbackTimer = null;
       let logoRevealTimer = null;
       let logoHoldTimer = null;
@@ -42383,7 +42134,7 @@
             overlay.style.setProperty('--intro-morph-y', `${dy.toFixed(1)}px`);
             overlay.style.setProperty('--intro-morph-scale', targetScale.toFixed(4));
           }
-          homeLogo.style.transition = 'opacity 0.24s ease 0.75s';
+          homeLogo.style.transition = 'opacity 0.22s ease 0.66s';
           homeLogo.style.opacity = '1';
         }
 
@@ -42391,14 +42142,14 @@
         exitTimer = setTimeout(() => {
           state = 'done';
           cleanup();
-        }, 1080);
+        }, 950);
       };
 
       const startLogoPhase = () => {
         if (state !== 'white') return;
         state = 'logo';
         overlay.classList.add('phase-logo');
-        logoHoldTimer = setTimeout(startExitPhase, 2200);
+        logoHoldTimer = setTimeout(startExitPhase, 1600);
       };
 
       const startWhitePhase = () => {
@@ -42406,12 +42157,17 @@
         state = 'white';
         if (videoFallbackTimer) clearTimeout(videoFallbackTimer);
         overlay.classList.add('phase-white');
-        // Pull up the white overlay first, then bring up the logo
-        logoRevealTimer = setTimeout(startLogoPhase, 650);
+        logoRevealTimer = setTimeout(startLogoPhase, 550);
+      };
+
+      const skipIntro = () => {
+        if (state === 'done') return;
+        state = 'done';
+        cleanup();
       };
 
       if (skipBtn) {
-        skipBtn.addEventListener('click', startExitPhase);
+        skipBtn.addEventListener('click', skipIntro);
       }
 
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42420,9 +42176,8 @@
         return;
       }
 
-      // Pull up the white overlay near the end of the ~3.1s video
       video.addEventListener('timeupdate', () => {
-        if (state === 'video' && video.currentTime >= 2.25) {
+        if (state === 'video' && video.currentTime >= 2.05) {
           startWhitePhase();
         }
       });
@@ -42430,11 +42185,10 @@
       video.addEventListener('ended', startWhitePhase);
       video.addEventListener('error', startWhitePhase);
 
-      // Safety fallback if video stalls or autoplay is blocked
-      videoFallbackTimer = setTimeout(startWhitePhase, 3500);
+      videoFallbackTimer = setTimeout(startWhitePhase, 1900);
 
       const playPromise = video.play();
-      video.playbackRate = 1.2;
+      video.playbackRate = 1.4;
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
           startWhitePhase();
