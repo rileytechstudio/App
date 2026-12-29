@@ -11365,18 +11365,12 @@
     }
 
     .gallery-top-bar {
-      position: absolute;
+      position: absolute !important;
       top: 0;
       left: 0;
       right: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: calc(max(18px, env(safe-area-inset-top, 0px)) + 10px) 18px 6px;
-      z-index: 55;
+      z-index: 55 !important;
       pointer-events: none;
-      box-sizing: border-box;
     }
     .gallery-top-bar button {
       pointer-events: auto;
@@ -11558,6 +11552,17 @@
       outline: none;
     }
 
+    .gallery-foyer-prop-wagon {
+      position: absolute;
+      left: 78.5%;
+      bottom: 7.4%;
+      width: 16.8%;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 4;
+    }
+
     .gallery-frame-hotspot.spotlight-glow {
       box-shadow:
         0 0 0 1.5px rgba(56, 189, 248, 0.7),
@@ -11569,9 +11574,16 @@
 
     #screenGallery .gallery-bottom-prompt-bar {
       top: auto !important;
-      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 16px)) !important;
+      bottom: 0 !important;
+      min-height: 36px !important;
+      height: auto !important;
+      padding: 6px 24px calc(env(safe-area-inset-bottom, 0px) + 6px) !important;
       z-index: 45;
       pointer-events: none;
+    }
+    #screenGallery .gallery-bottom-prompt-bar .step-instruction-card {
+      height: auto !important;
+      min-height: 24px !important;
     }
 
     /* Frame Wall Lightbox Modal */
@@ -11669,9 +11681,6 @@
     }
 
     @media (max-width: 680px) {
-      .gallery-top-bar {
-        padding: calc(max(12px, env(safe-area-inset-top, 0px)) + 8px) 12px 4px;
-      }
       .gallery-door-btn {
         width: 34px;
         height: 64px;
@@ -15121,6 +15130,1075 @@
     }
 
     /* ========================================================= */
+    /* AWAKE PICC LINE PLACEMENT PREPARATION                     */
+    /* ========================================================= */
+    #screenPICCLine {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #603335 url('assets/GameBackground.png') center bottom / cover no-repeat;
+    }
+
+    #screenPICCLine .game-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      z-index: 30;
+      pointer-events: none;
+      padding: calc(max(24px, env(safe-area-inset-top, 0px)) + 10px) 20px 4px;
+      box-sizing: border-box;
+    }
+
+    #screenPICCLine .game-top-bar button {
+      pointer-events: auto;
+    }
+
+    .picc-success-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 20px;
+    }
+
+    .picc-success-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 34px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      animation: piccPopIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .picc-success-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .picc-success-card h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .picc-success-card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: #475569;
+    }
+
+    .picc-stage-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .picc-monitor-card {
+      position: absolute;
+      top: 19%;
+      left: 3.5%;
+      width: clamp(200px, 24%, 310px);
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      border-radius: 16px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      z-index: 25;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+    }
+    .picc-monitor-card.visible {
+      display: block;
+      animation: piccPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .picc-monitor-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .picc-monitor-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+    .picc-monitor-screen {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      background: #0b1320;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      overflow: hidden;
+    }
+    .picc-monitor-caption {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .picc-target-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 3px dashed rgba(56, 189, 248, 0.95);
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.2), 0 0 22px rgba(56, 189, 248, 0.55);
+      cursor: pointer;
+      z-index: 22;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: piccPulseTarget 1.5s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .picc-target-btn.visible {
+      display: flex;
+    }
+    .picc-target-btn-label {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .picc-tool-dock {
+      position: absolute;
+      right: 4%;
+      bottom: 6%;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .picc-tool-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2), 0 0 0 4px rgba(56, 189, 248, 0.28);
+      cursor: pointer;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .picc-tool-card:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.24), 0 0 0 5px rgba(56, 189, 248, 0.45);
+    }
+    .picc-tool-card:active {
+      transform: scale(0.97);
+    }
+    .picc-tool-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #f1f5f9;
+    }
+    .picc-tool-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      display: block;
+      text-align: left;
+    }
+
+    .picc-step-pill {
+      position: absolute;
+      left: 4%;
+      bottom: 6%;
+      z-index: 26;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @keyframes piccPulseTarget {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+    @keyframes piccPopIn {
+      from { opacity: 0; transform: scale(0.94) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ========================================================= */
+    /* OR ANESTHESIA INDUCTION PREPARATION                       */
+    /* ========================================================= */
+    #screenORAnesthesia {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .or-scene-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 12;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 108px 42px 92px;
+      box-sizing: border-box;
+      pointer-events: auto;
+    }
+
+    .or-scene-layer.active {
+      display: flex;
+      animation: orFadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #orPreopScene,
+    #orTeamScene {
+      padding: 0;
+      display: none;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    #orPreopScene.active,
+    #orTeamScene.active {
+      display: block;
+      animation: none;
+    }
+
+    .or-team-char-btn {
+      position: absolute;
+      bottom: 8%;
+      height: 56%;
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      z-index: 4;
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.18));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+    }
+
+    .or-team-top-cta-wrap {
+      position: absolute;
+      left: 50%;
+      top: 17.5%;
+      transform: translateX(-50%);
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .or-team-char-btn:hover {
+      z-index: 6;
+      transform: translateY(-4px) scale(1.03);
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.65)) drop-shadow(0 10px 18px rgba(15, 23, 42, 0.22));
+    }
+
+    .or-team-char-btn.selected {
+      z-index: 7;
+      transform: translateY(-6px) scale(1.06);
+      filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.92)) drop-shadow(0 12px 22px rgba(15, 23, 42, 0.26));
+    }
+
+    .or-team-char-btn:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 6px;
+      border-radius: 18px;
+    }
+
+    .or-team-char-btn img {
+      display: block;
+      height: 100%;
+      width: auto;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .or-team-char-childlife {
+      left: 16%;
+      aspect-ratio: 224 / 605;
+    }
+
+    .or-team-char-anesth {
+      left: 41.5%;
+      aspect-ratio: 240 / 605;
+    }
+
+    .or-team-char-surgeon {
+      left: 63%;
+      width: 29%;
+    }
+
+    .or-team-char-surgeon .or-team-nurse-behind {
+      position: absolute;
+      left: 0%;
+      bottom: 4%;
+      height: 94%;
+      width: auto;
+      z-index: 1;
+    }
+
+    .or-team-char-surgeon .or-team-surgeon-front {
+      position: absolute;
+      right: 0%;
+      bottom: 0%;
+      height: 98%;
+      width: auto;
+      z-index: 2;
+    }
+
+    .or-team-char-btn .or-hotspot-pulse {
+      top: 48%;
+      left: 50%;
+    }
+
+    .or-team-char-surgeon .or-hotspot-pulse {
+      left: 64%;
+      top: 48%;
+    }
+
+    .or-team-char-btn .or-hotspot-done-badge {
+      right: 8%;
+      top: 2%;
+      z-index: 4;
+    }
+
+    .or-team-char-btn.completed .or-hotspot-pulse {
+      display: none;
+    }
+
+    .or-team-char-btn.completed .or-hotspot-done-badge {
+      display: flex;
+      animation: piccPopIn 0.25s ease;
+    }
+
+    #orPreopScene.intro-waiting .or-hotspot-pulse {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #orPreopScene .or-hotspot-pulse {
+      transition: opacity 0.3s ease;
+    }
+
+    .or-room-hotspot {
+      position: absolute;
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+    }
+
+    .or-room-hotspot:hover {
+      transform: scale(1.04);
+      filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.38));
+    }
+
+    .or-room-hotspot:active {
+      transform: scale(0.97);
+    }
+
+    .or-room-hotspot:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 4px;
+      border-radius: 16px;
+    }
+
+    .or-clipboard-hotspot {
+      left: 52.5%;
+      top: 64.5%;
+      width: 14%;
+      height: 9.5%;
+      z-index: 4;
+    }
+
+    .or-hotspot-done-badge {
+      position: absolute;
+      right: 10%;
+      top: -6%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(34, 197, 94, 0.45);
+      border: 2px solid #ffffff;
+      pointer-events: none;
+    }
+
+    .or-vitals-hotspot {
+      left: 80.5%;
+      top: 42.5%;
+      width: 16%;
+      height: 47.5%;
+      z-index: 5;
+    }
+
+    .or-hotspot-pulse {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 38px;
+      height: 38px;
+      margin-left: -19px;
+      margin-top: -19px;
+      border-radius: 50%;
+      border: 3px solid #00e5ff;
+      background: transparent;
+      box-shadow: 0 0 12px #00e5ff, inset 0 0 12px #00e5ff;
+      pointer-events: none;
+      animation: mriPulse 2s infinite ease-out;
+    }
+
+    .or-vitals-hotspot .or-hotspot-pulse {
+      left: 48%;
+      top: 20%;
+    }
+
+    .or-room-hotspot.completed .or-hotspot-pulse {
+      display: none;
+    }
+
+    .or-preop-modal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 48;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 126px 20px 28px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: auto;
+      box-sizing: border-box;
+      animation: orPreopModalBackdropIn 0.24s ease;
+    }
+
+    @keyframes orPreopModalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .or-preop-modal-fit {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      container-type: size;
+    }
+
+    .or-preop-modal-card {
+      position: relative;
+      width: min(92cqw, 126cqh, 660px);
+      aspect-ratio: 1366 / 1024;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: orFadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .or-preop-modal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 20px 38px rgba(15, 23, 42, 0.42));
+    }
+
+    .or-vitals-wave-canvas {
+      position: absolute;
+      left: 16.7%;
+      top: 17.6%;
+      width: 42.45%;
+      height: 47.07%;
+      pointer-events: none;
+      z-index: 2;
+      display: block;
+    }
+
+    .or-vitals-heart-pulse {
+      position: absolute;
+      left: 67.9%;
+      top: 28.56%;
+      width: 7%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) scale(0.85);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(126, 203, 161, 0.65) 0%, rgba(126, 203, 161, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .or-vitals-heart-pulse.beat {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.38);
+    }
+
+    .or-preop-modal-close {
+      position: absolute;
+      transform: translate(42%, -42%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: #242b38;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+      z-index: 5;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .or-preop-modal-close.or-clipboard-close {
+      right: 26.5%;
+      top: 9.2%;
+    }
+
+    .or-preop-modal-close.or-vitals-close {
+      right: 10.2%;
+      top: 8.9%;
+    }
+
+    .or-preop-modal-close:hover {
+      background: #4b239c;
+      transform: translate(42%, -42%) scale(1.08);
+    }
+
+    .or-preop-modal-close:active {
+      transform: translate(42%, -42%) scale(0.95);
+    }
+
+    .or-preop-bottom-bar {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(74px, 10.5%, 96px);
+      transform: translateX(-50%);
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .or-preop-center-cta-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .or-hotspot-pulse,
+      .or-preop-modal-overlay,
+      .or-preop-modal-card {
+        animation: none !important;
+      }
+    }
+
+    @keyframes orFadeSlideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .or-glass-panel {
+      width: min(920px, 92%);
+      max-height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 24px 28px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+      color: #1e293b;
+      box-sizing: border-box;
+    }
+
+    .or-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .or-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .or-badge.blue {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .or-badge.green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .or-card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    .or-card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    @media (max-width: 680px) {
+      .or-scene-layer {
+        padding: 96px 16px 86px;
+      }
+      .or-glass-panel {
+        padding: 16px;
+        border-radius: 22px;
+      }
+      .or-card-grid-2,
+      .or-card-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .or-action-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 18px 16px;
+      border-radius: 22px;
+      border: 2.5px solid #e2e8f0;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+      font-family: inherit;
+      color: #1e293b;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .or-action-card:hover {
+      transform: translateY(-3px) scale(1.015);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.22);
+    }
+
+    .or-action-card:active {
+      transform: scale(0.97);
+    }
+
+    .or-action-card.completed {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.16);
+    }
+
+    .or-action-card.selected {
+      border-color: #8b5cf6;
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.22);
+    }
+
+    .or-card-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(34, 197, 94, 0.35);
+    }
+
+    .or-action-card.completed .or-card-check {
+      display: flex;
+      animation: piccPopIn 0.25s ease;
+    }
+
+    .or-icon-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .or-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .or-card-desc {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.38;
+    }
+
+    .or-vitals-readout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .or-vital-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #0f172a;
+      color: #38bdf8;
+    }
+
+    .or-speech-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: #1e293b;
+      text-align: center;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .or-primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .or-primary-cta:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.38);
+    }
+
+    .or-primary-cta:active {
+      transform: scale(0.97);
+    }
+
+    .or-primary-cta:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .or-hallway-track {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 65%, #cbd5e1 65%, #94a3b8 100%);
+      border: 2px solid #cbd5e1;
+      overflow: hidden;
+      margin: 12px 0 16px;
+    }
+
+    .or-hallway-doors {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      bottom: 24px;
+      width: 112px;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+      border: 3px solid #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 10px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .or-hallway-doors-line {
+      position: absolute;
+      top: 34px;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .or-traveler {
+      position: absolute;
+      left: 34px;
+      bottom: 18px;
+      height: 118px;
+      display: flex;
+      align-items: flex-end;
+      transition: left 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .or-traveler.arrived {
+      left: calc(100% - 175px);
+      opacity: 0.25;
+    }
+
+    .or-scent-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .or-scent-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .or-scent-pill.active {
+      border-color: #ec4899;
+      background: #fdf2f8;
+      color: #be185d;
+      transform: scale(1.05);
+    }
+
+    .or-induction-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 170px;
+    }
+
+    .or-mask-prop {
+      width: 170px;
+      height: auto;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.22));
+    }
+
+    .or-mask-prop.breathing {
+      transform: scale(1.12) translateY(-6px);
+      filter: drop-shadow(0 0 22px rgba(236, 72, 153, 0.55));
+    }
+
+    .or-progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .or-progress-pip {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
+      transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .or-progress-pip.filled {
+      background: #38bdf8;
+      border-color: #0284c7;
+      transform: scale(1.15);
+    }
+
+    .or-sleep-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: radial-gradient(circle at center, rgba(99, 102, 241, 0.28), rgba(15, 23, 42, 0.68));
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 24px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .or-sleep-veil.visible {
+      display: flex;
+      animation: orFadeSlideIn 0.4s ease;
+    }
+
+    .or-family-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%);
+      border: 2px solid #f9a8d4;
+      margin: 12px 0;
+      animation: piccPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .or-scene-layer.active,
+      .or-traveler,
+      .or-mask-prop,
+      .or-sleep-veil.visible,
+      .or-family-banner {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ========================================================= */
     /* APP LAUNCH INTRO OVERLAY                                  */
     /* ========================================================= */
     #appIntroOverlay {
@@ -15324,6 +16402,12 @@
       animation: none;
     }
 
+    .app-intro-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .app-intro-text-img {
       width: clamp(260px, 56vw, 560px);
       height: auto;
@@ -15344,14 +16428,33 @@
     }
 
     .app-intro-subtitle {
-      margin: 22px 0 0;
+      margin: 14px 0 0;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        rgba(214, 52, 70, 0.72) 0%,
+        rgba(186, 32, 49, 0.62) 55%,
+        rgba(154, 22, 38, 0.74) 100%
+      );
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+        inset 0 -2px 4px rgba(95, 10, 20, 0.28),
+        inset 0 0 12px rgba(255, 255, 255, 0.14),
+        0 8px 24px rgba(130, 18, 30, 0.26),
+        0 2px 6px rgba(15, 23, 42, 0.12);
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: clamp(22px, 3.4vw, 34px);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: #375b72;
+      font-size: clamp(16px, 2.2vw, 21px);
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #ffffff;
       text-align: center;
-      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 2px rgba(100, 10, 20, 0.35);
+      line-height: 1.2;
       opacity: 0;
       transition: opacity 0.65s ease;
     }
@@ -16643,14 +17746,16 @@
                 class="app-intro-wagon-img"
                 decoding="async"
               />
-              <img
-                src="assets/Riley_Text.png"
-                alt="Riley Hospital for Children"
-                class="app-intro-text-img"
-                decoding="async"
-              />
+              <div class="app-intro-text-col">
+                <img
+                  src="assets/Riley_Text.png"
+                  alt="Riley Hospital for Children"
+                  class="app-intro-text-img"
+                  decoding="async"
+                />
+                <p class="app-intro-subtitle">Child Life Companion</p>
+              </div>
             </div>
-            <p class="app-intro-subtitle">Child Life Companion</p>
           </div>
           <button type="button" id="appIntroSkipBtn" class="app-intro-skip-btn" aria-label="Skip intro">
             Skip
@@ -16832,9 +17937,19 @@
                   <img src="assets/ButtonNGTube.png" alt="Nasogastric Tube (NG Tube)" decoding="async" />
                 </button>
 
+                <!-- Card 4b: OR Anesthesia Induction -->
+                <button class="procedure-card" id="card-or-anesthesia" onclick="openProcedure('OR Anesthesia Induction')">
+                  <img src="assets/ButtonORAnesthesia.png" alt="OR Anesthesia Induction (Going to Sleep for Surgery)" decoding="async" />
+                </button>
+
                 <!-- Card 5: Port Access -->
                 <button class="procedure-card" id="card-port-access" onclick="openProcedure('Port Access')">
                   <img src="assets/ButtonPortAccess.png" alt="Port Access" decoding="async" />
+                </button>
+
+                <!-- Card 5b: Peripherally Inserted Central Catheter Line (PICC Line) -->
+                <button class="procedure-card" id="card-picc-line" onclick="openProcedure('PICC Line')">
+                  <img src="assets/ButtonPICCLine.png" alt="Peripherally Inserted Central Catheter Line (PICC Line)" decoding="async" />
                 </button>
 
                 <!-- Card 6: Urinary Catheter -->
@@ -18315,6 +19430,509 @@
         </div>
 
         <!-- ========================================================= -->
+        <!-- SCREEN 3P: AWAKE PICC LINE PLACEMENT PREPARATION          -->
+        <!-- ========================================================= -->
+        <div id="screenPICCLine" class="app-screen">
+          <div class="game-content">
+            <!-- Top Navigation Header -->
+            <div class="mri-top-bar game-top-bar">
+              <button class="game-top-btn" onclick="goToPreparations()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Procedures</span>
+              </button>
+              <div class="game-top-actions">
+                <button class="game-top-btn-icon sound-toggle-btn" onclick="toggleSound()" title="Mute/Unmute Sound" aria-label="Toggle Sound">
+                  <svg class="sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <svg class="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                </button>
+                <button class="game-top-btn-icon game-restart-btn" onclick="handlePICCRestartClick()" title="Restart Preparation" aria-label="Restart Preparation">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </button>
+                <button class="game-top-btn-icon" onclick="goToHome()" title="Home" aria-label="Home">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Top Instruction Prompt Bar -->
+            <div class="ng-tube-top-prompt-bar visible can-confirm" id="piccPromptBar" role="status" aria-live="polite">
+              <div class="step-instruction-card">
+                <span class="step-instruction-dot confirm-pulse" id="piccPromptDot" aria-hidden="true"></span>
+                <span class="step-instruction-text" id="piccPromptText">Step 1: Clean the front and back of the arm with cold orange soap!</span>
+              </div>
+            </div>
+
+            <!-- Responsive 1366x1024 Stage -->
+            <div class="game-stage-wrapper" id="piccStageWrapper">
+              <div class="game-stage" id="piccStage">
+                <img class="game-layer" src="assets/GameBackground.png" alt="Hospital Room Background" style="z-index: 1;" loading="lazy" decoding="async" />
+                <!-- Hospital Bed / Padded Procedure Surface beneath Pillow -->
+                <svg class="game-layer" viewBox="0 0 1366 1024" preserveAspectRatio="xMidYMid slice" style="z-index: 3;" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="piccBedGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#64748b"/>
+                      <stop offset="100%" stop-color="#475569"/>
+                    </linearGradient>
+                    <linearGradient id="piccSheetGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#cbd5e1"/>
+                      <stop offset="100%" stop-color="#94a3b8"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Bed frame / rail -->
+                  <rect x="-20" y="645" width="1406" height="390" rx="28" fill="url(#piccBedGrad)" stroke="#334155" stroke-width="5" />
+                  <!-- Padded fitted sheet top surface -->
+                  <path d="M -20 560 Q 680 540 1386 565 L 1386 745 Q 680 765 -20 740 Z" fill="url(#piccSheetGrad)" stroke="#64748b" stroke-width="4" />
+                  <!-- Soft shadow directly under the white pillow for crisp contrast -->
+                  <ellipse cx="755" cy="692" rx="495" ry="72" fill="#334155" opacity="0.28" />
+                </svg>
+                <img class="game-layer" src="assets/PICCArmBase.png" alt="Patient Arm Resting on Pillow" style="z-index: 4;" decoding="async" />
+
+                <!-- Clinical Overlay Layers Aligned to Upper Inside Arm -->
+                <svg id="piccStageSvg" class="picc-stage-svg" viewBox="0 0 1366 1024" preserveAspectRatio="xMidYMid slice" aria-label="Awake PICC Line Placement Overlays">
+                  <defs>
+                    <linearGradient id="piccOrangeSoapGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.44"/>
+                      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.34"/>
+                    </linearGradient>
+                    <linearGradient id="piccBlueTowelGrad" x1="0" y1="0" x2="0.8" y2="1">
+                      <stop offset="0%" stop-color="#7dd3fc"/>
+                      <stop offset="55%" stop-color="#3b82f6"/>
+                      <stop offset="100%" stop-color="#2563eb"/>
+                    </linearGradient>
+                    <radialGradient id="piccNumbGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Group aligned to the upper inside arm (cx=420, cy=468, rotated 18deg along arm) -->
+                  <g transform="translate(420, 468) rotate(18)">
+                    <!-- Subtle Vein Line (revealed during ultrasound) -->
+                    <path id="piccVeinPath" d="M -90 2 Q 0 -6 85 0" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" opacity="0" />
+
+                    <!-- Orange Cold Soap Wash Layer (Step 1 -> wiped off in Step 8) -->
+                    <ellipse id="piccSoapFront" cx="0" cy="-8" rx="96" ry="44" fill="url(#piccOrangeSoapGrad)" opacity="0" />
+                    <ellipse id="piccSoapBack" cx="0" cy="24" rx="88" ry="30" fill="url(#piccOrangeSoapGrad)" opacity="0" />
+
+                    <!-- Frost / Freezy Spray Mist (Step 3/4) -->
+                    <g id="piccFrostCloud" opacity="0">
+                      <circle cx="0" cy="0" r="42" fill="#e0f2fe" opacity="0.72" />
+                      <circle cx="-18" cy="-12" r="22" fill="#bae6fd" opacity="0.72" />
+                      <circle cx="18" cy="10" r="26" fill="#bae6fd" opacity="0.66" />
+                    </g>
+
+                    <!-- Lidocaine Numbing Halo (Step 4) -->
+                    <circle id="piccWarmNumbGlow" cx="0" cy="0" r="54" fill="#fb923c" opacity="0" />
+                    <circle id="piccNumbBubble" cx="0" cy="0" r="52" fill="url(#piccNumbGlow)" opacity="0" />
+
+                    <!-- Cold Ultrasound Jelly (Step 5) -->
+                    <ellipse id="piccColdJelly" cx="0" cy="-2" rx="30" ry="15" fill="#38bdf8" opacity="0" />
+
+                    <!-- Ultrasound Wand (Step 5) -->
+                    <g id="piccUltrasoundWand" opacity="0" transform="translate(-26, -108)">
+                      <rect x="12" y="0" width="28" height="72" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="3" />
+                      <path d="M 8 68 L 44 68 L 38 92 L 14 92 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3" />
+                    </g>
+
+                    <!-- Bendy Guide Wire (Step 6) -->
+                    <path id="piccGuideWire" d="M -110 0 Q -40 -6 0 0 Q 55 4 95 -10" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 6" opacity="0" />
+
+                    <!-- Measuring Tape (Step 6) -->
+                    <g id="piccMeasureTape" opacity="0" transform="translate(-105, -62)">
+                      <rect x="0" y="0" width="210" height="22" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" />
+                      <line x1="30" y1="0" x2="30" y2="11" stroke="#854d0e" stroke-width="2" />
+                      <line x1="60" y1="0" x2="60" y2="13" stroke="#854d0e" stroke-width="2" />
+                      <line x1="90" y1="0" x2="90" y2="11" stroke="#854d0e" stroke-width="2" />
+                      <line x1="120" y1="0" x2="120" y2="13" stroke="#854d0e" stroke-width="2" />
+                      <line x1="150" y1="0" x2="150" y2="11" stroke="#854d0e" stroke-width="2" />
+                      <line x1="180" y1="0" x2="180" y2="13" stroke="#854d0e" stroke-width="2" />
+                    </g>
+
+                    <!-- Placed PICC Line Catheter + Dual Hub (Steps 6-8) -->
+                    <g id="piccLineCatheter" opacity="0">
+                      <path d="M -100 0 Q -40 -5 0 0" fill="none" stroke="#c4b5fd" stroke-width="6" stroke-linecap="round" opacity="0.78" />
+                      <polygon points="0,0 36,-14 36,14" fill="#818cf8" stroke="#4f46e5" stroke-width="2.5" />
+                      <path d="M 36 -8 Q 82 -20 116 -12" fill="none" stroke="#a5b4fc" stroke-width="6" stroke-linecap="round" />
+                      <path d="M 36 8 Q 82 20 116 12" fill="none" stroke="#f9a8d4" stroke-width="6" stroke-linecap="round" />
+                      <rect x="112" y="-21" width="20" height="15" rx="5" fill="#6366f1" />
+                      <rect x="112" y="5" width="20" height="15" rx="5" fill="#ec4899" />
+                    </g>
+
+                    <!-- Special Orange Securement Holder (Step 7) -->
+                    <g id="piccOrangeHolder" opacity="0">
+                      <rect x="6" y="-26" width="40" height="52" rx="12" fill="#fb923c" stroke="#ea580c" stroke-width="2.5" />
+                      <rect x="14" y="-12" width="24" height="24" rx="6" fill="#fed7aa" />
+                    </g>
+
+                    <!-- Clear Protective Dressing (Steps 7-8) -->
+                    <rect id="piccClearDressing" x="-42" y="-44" width="124" height="88" rx="18" fill="rgba(224, 242, 254, 0.42)" stroke="#bae6fd" stroke-width="3.5" opacity="0" />
+
+                    <!-- Little Protective PICC Sock Sleeve (Step 8) -->
+                    <g id="piccLittleSock" opacity="0">
+                      <path d="M -88 -54 Q 0 -64 88 -52 Q 96 0 88 54 Q 0 64 -88 52 Q -96 0 -88 -54 Z" fill="#a78bfa" stroke="#6d28d9" stroke-width="3.5" />
+                      <path d="M -70 -54 Q -66 0 -70 52" fill="none" stroke="#ddd6fe" stroke-width="10" opacity="0.7" />
+                      <path d="M 66 -53 Q 70 0 66 53" fill="none" stroke="#ddd6fe" stroke-width="10" opacity="0.7" />
+                    </g>
+                  </g>
+
+                  <!-- Soft Draped Blue Sterile Towels over Body & Lower Arm (Step 2) -->
+                  <g id="piccBlueTowels" opacity="0">
+                    <!-- Body / Shoulder Drape -->
+                    <path d="M 0 185 Q 190 175 332 295 Q 315 510 278 730 Q 140 760 0 740 Z" fill="url(#piccBlueTowelGrad)" stroke="#1d4ed8" stroke-width="3.5" />
+                    <path d="M 115 240 Q 130 470 105 700" fill="none" stroke="#bfdbfe" stroke-width="3" opacity="0.55" />
+                    <path d="M 225 275 Q 240 490 205 710" fill="none" stroke="#bfdbfe" stroke-width="3" opacity="0.45" />
+                    <!-- Lower Arm / Forearm & Hand Drape -->
+                    <path d="M 520 435 Q 920 400 1320 415 Q 1340 580 1315 735 Q 910 755 545 685 Q 525 560 520 435 Z" fill="url(#piccBlueTowelGrad)" stroke="#1d4ed8" stroke-width="3.5" />
+                    <path d="M 640 445 Q 655 565 645 685" fill="none" stroke="#bfdbfe" stroke-width="3" opacity="0.5" />
+                    <path d="M 960 435 Q 975 570 955 715" fill="none" stroke="#bfdbfe" stroke-width="3" opacity="0.45" />
+                  </g>
+                </svg>
+
+                <!-- Mini Monitor Card (Ultrasound & X-Ray Camera) -->
+                <div class="picc-monitor-card" id="piccMonitorCard">
+                  <div class="picc-monitor-title">
+                    <span class="picc-monitor-dot"></span>
+                    <span id="piccMonitorTitle">Ultrasound View</span>
+                  </div>
+                  <div class="picc-monitor-screen" id="piccMonitorScreen"></div>
+                  <div class="picc-monitor-caption" id="piccMonitorCaption">Finding the best vein in your upper arm!</div>
+                </div>
+
+                <!-- Interactive Arm Target Hotspot -->
+                <button type="button" class="picc-target-btn" id="piccTargetBtn" style="left: 31%; top: 46%; width: 112px; height: 112px;" onclick="handlePICCTargetTap()">
+                  <span class="picc-target-btn-label" id="piccTargetLabel">Tap here!</span>
+                </button>
+
+                <!-- Step Progress Pill -->
+                <div class="picc-step-pill" id="piccStepPill">Step 1 of 10</div>
+
+                <!-- Interactive Tool Action Card -->
+                <div class="picc-tool-dock" id="piccToolDock">
+                  <button type="button" class="picc-tool-card" id="piccToolBtn" onclick="handlePICCToolTap()">
+                    <span class="picc-tool-icon" id="piccToolIcon"></span>
+                    <span>
+                      <span id="piccToolTitle">Cold Orange Soap</span>
+                      <span class="picc-tool-sub" id="piccToolSub">Tap to clean front & back of arm</span>
+                    </span>
+                  </button>
+                </div>
+
+                <!-- Celebration Card -->
+                <div id="piccSuccessOverlay" class="picc-success-overlay" style="display: none;">
+                  <div class="picc-success-card">
+                    <div class="picc-success-badge">✨ All Done!</div>
+                    <h2>You Did It!</h2>
+                    <p>Your PICC line is safely in place and covered with a clean clear dressing.</p>
+                    <div style="display: flex; gap: 14px; justify-content: center; margin-top: 18px;">
+                      <button class="ng-tube-choice-btn ng-tube-btn-yes" onclick="goToPreparations()" style="padding: 10px 24px; font-size: 16px; border-radius: 24px;">Finished</button>
+                      <button class="game-btn-replay" onclick="handlePICCRestartClick()" style="margin: 0; padding: 10px 24px; font-size: 16px; border-radius: 24px;">Play Again</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 3Q: OR ANESTHESIA INDUCTION PREPARATION            -->
+        <!-- ========================================================= -->
+        <div id="screenORAnesthesia" class="app-screen">
+          <div class="burn-dressing-content">
+            <!-- Top Navigation Header -->
+            <div class="mri-top-bar game-top-bar burn-dressing-top-bar">
+              <button class="game-top-btn" onclick="goToPreparations()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Procedures</span>
+              </button>
+              <div class="game-top-actions">
+                <button class="game-top-btn-icon sound-toggle-btn" onclick="toggleSound()" title="Mute/Unmute Sound" aria-label="Toggle Sound">
+                  <svg class="sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <svg class="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                </button>
+                <button class="game-top-btn-icon game-restart-btn" onclick="handleORRestartClick()" title="Restart Preparation" aria-label="Restart Preparation">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </button>
+                <button class="game-top-btn-icon" onclick="goToHome()" title="Home" aria-label="Home">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Top Instruction Prompt Bar -->
+            <div class="burn-dressing-top-prompt-bar visible" id="orAnesthesiaPromptBar" role="status" aria-live="polite" onclick="advanceORPreopIntro()">
+              <div class="step-instruction-card">
+                <div class="step-instruction-dot"></div>
+                <div class="step-instruction-text" id="orAnesthesiaPromptText">Welcome to the Pre-Op room! This is where we get ready before an operation!</div>
+              </div>
+            </div>
+
+            <!-- Responsive 1366x1024 Stage -->
+            <div class="burn-dressing-stage-wrapper" id="orAnesthesiaStageWrapper">
+              <div id="orAnesthesiaBackdrop" class="burn-dressing-backdrop" aria-hidden="true">
+                <img id="orBackdropImg" class="burn-backdrop-img" src="assets/PreOpRoomBG.png" alt="" decoding="async" />
+              </div>
+
+              <div class="burn-dressing-stage" id="orAnesthesiaStage" onclick="advanceORPreopIntro()">
+                <img id="orRoomBgImg" class="burn-dressing-layer" src="assets/PreOpRoomBG.png" alt="Pre-Op Hospital Room" decoding="sync" draggable="false" style="z-index: 4; object-fit: cover;" />
+
+                <!-- Step 0: Universal Pre-Op Check-In & 2nd Floor Pre-Op Room (Clear Room + Hotspots) -->
+                <div id="orPreopScene" class="or-scene-layer active">
+                  <!-- Clipboard placed on the hospital bed (part of room illustration) -->
+                  <button type="button" id="orClipboardHotspot" class="or-room-hotspot or-clipboard-hotspot" onclick="tapORHistoryCheck()" aria-label="Tap clipboard on the hospital bed to review health history">
+                    <span class="or-hotspot-pulse" aria-hidden="true"></span>
+                  </button>
+
+                  <!-- Vitals machine hotspot on the right -->
+                  <button type="button" id="orVitalsHotspot" class="or-room-hotspot or-vitals-hotspot" onclick="tapORVitalsCheck()" aria-label="Tap vitals machine for nurse to check temperature, heart rate, and oxygen levels">
+                    <span class="or-hotspot-pulse" aria-hidden="true"></span>
+                  </button>
+
+                  <!-- Continue Button (appears centered once both vitals and clipboard are completed) -->
+                  <div class="or-preop-center-cta-wrap">
+                    <button type="button" id="orPreopNextBtn" class="ng-tube-choice-btn burn-med-choice-btn" onclick="enterORTeamStep()" style="display: none;">Meet Your Care Team &rarr;</button>
+                  </div>
+                </div>
+
+                <!-- Step 1: Meet Child Life Specialist, Anesthesiologist & Surgery Team (Interactive Characters in Room) -->
+                <div id="orTeamScene" class="or-scene-layer">
+                  <div class="or-team-top-cta-wrap">
+                    <button type="button" id="orTeamNextBtn" class="ng-tube-choice-btn burn-med-choice-btn" onclick="enterORTransportStep()" style="display: none;">Go to the OR &rarr;</button>
+                  </div>
+
+                  <button type="button" id="orTeamBtnChildLife" class="or-team-char-btn or-team-char-childlife" onclick="talkToORTeamMember('childLife')" aria-label="Meet the Child Life Specialist">
+                    <img src="assets/ORTeamChildLife.png" alt="Child Life Specialist holding a rainbow pop-it fidget toy" decoding="async" draggable="false" />
+                    <span class="or-hotspot-done-badge" aria-hidden="true">&#10003;</span>
+                  </button>
+
+                  <button type="button" id="orTeamBtnAnesth" class="or-team-char-btn or-team-char-anesth" onclick="talkToORTeamMember('anesthesiologist')" aria-label="Meet the Anesthesiologist">
+                    <img src="assets/ORTeamAnesth.png" alt="Anesthesiologist holding a small pediatric anesthesia mask" decoding="async" draggable="false" />
+                    <span class="or-hotspot-done-badge" aria-hidden="true">&#10003;</span>
+                  </button>
+
+                  <button type="button" id="orTeamBtnSurgeon" class="or-team-char-btn or-team-char-surgeon" onclick="talkToORTeamMember('surgeon')" aria-label="Meet the Surgeon and Surgery Team">
+                    <img class="or-team-nurse-behind" src="assets/ORTeamNurse.png" alt="Nurse waving from behind the surgeon" decoding="async" draggable="false" />
+                    <img class="or-team-surgeon-front" src="assets/ORTeamSurgeon.png" alt="Surgeon in teal scrubs and cap with hands on hips" decoding="async" draggable="false" />
+                    <span class="or-hotspot-pulse" aria-hidden="true"></span>
+                    <span class="or-hotspot-done-badge" aria-hidden="true">&#10003;</span>
+                  </button>
+                </div>
+
+                <!-- Step 3: Walk or Ride on a Bed to the Operating Room -->
+                <div id="orTransportScene" class="or-scene-layer">
+                  <div class="or-glass-panel" style="max-width: 780px;">
+                    <div class="or-panel-header">
+                      <span class="or-badge">Heading to the Operating Room</span>
+                      <span id="orTransportModeLabel" style="font-size: 13px; font-weight: 800; color: #475569;">Choose how to travel</span>
+                    </div>
+
+                    <div id="orTransportChoiceRow" class="or-card-grid-2">
+                      <button type="button" id="orTransportWalkBtn" class="or-action-card" onclick="handleORTransportChoice('walk')">
+                        <div class="or-icon-circle" style="background: #fef3c7;">
+                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="13" cy="4" r="2"/>
+                            <path d="M10 22l2-7 3 3v4"/>
+                            <path d="M7 13l4-4 3 2 4-1"/>
+                          </svg>
+                        </div>
+                        <div class="or-card-title">Walk to the OR</div>
+                        <div class="or-card-desc">Walk down the hallway right alongside your care team!</div>
+                      </button>
+
+                      <button type="button" id="orTransportBedBtn" class="or-action-card" onclick="handleORTransportChoice('bed')">
+                        <div class="or-icon-circle" style="background: #e0f2fe;">
+                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12h20v5H2z"/>
+                            <path d="M4 12V8h6v4"/>
+                            <circle cx="6" cy="19" r="2"/>
+                            <circle cx="18" cy="19" r="2"/>
+                          </svg>
+                        </div>
+                        <div class="or-card-title">Ride on a Bed</div>
+                        <div class="or-card-desc">Get cozy under a warm blanket and roll down the hall on wheels!</div>
+                      </button>
+                    </div>
+
+                    <div class="or-hallway-track" id="orHallwayTrack" style="display: none;">
+                      <div class="or-hallway-doors">
+                        <span>OR DOORS</span>
+                        <div class="or-hallway-doors-line"></div>
+                      </div>
+                      <div class="or-traveler" id="orTraveler"></div>
+                    </div>
+
+                    <div style="display: flex; justify-content: center; gap: 12px; margin-top: 8px;">
+                      <button type="button" id="orStartTravelBtn" class="or-primary-cta" onclick="startORTransportJourney()" style="display: none;">Let's Go to the OR!</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 4: Breathe with Mask or Get an IV to Go to Sleep -->
+                <div id="orInductionScene" class="or-scene-layer">
+                  <div class="or-glass-panel" style="max-width: 780px; position: relative; overflow: hidden;">
+                    <div class="or-panel-header">
+                      <span class="or-badge blue">Operating Room &bull; Sleep Time</span>
+                      <span id="orInductionMethodLabel" style="font-size: 13px; font-weight: 800; color: #475569;">Pick Mask or IV</span>
+                    </div>
+
+                    <div id="orInductionChoiceRow" class="or-card-grid-2">
+                      <button type="button" class="or-action-card" onclick="handleORInductionChoice('mask')">
+                        <div class="or-icon-circle" style="background: #fdf2f8;">
+                          <img src="assets/Mask 2.png" alt="" style="width: 52px; height: auto;" decoding="async" />
+                        </div>
+                        <div class="or-card-title">Breathe with the Mask</div>
+                        <div class="or-card-desc">Pick a fun scent and take calm breaths into the soft mask to drift off to sleep!</div>
+                      </button>
+
+                      <button type="button" class="or-action-card" onclick="handleORInductionChoice('iv')">
+                        <div class="or-icon-circle" style="background: #e0f2fe;">
+                          <img src="assets/GameIVCatheterItem.png" alt="" style="width: 48px; height: auto;" decoding="async" />
+                        </div>
+                        <div class="or-card-title">Sleepy Medicine in IV</div>
+                        <div class="or-card-desc">Gentle sleepy medicine flows through your tiny IV straw so you fall right asleep!</div>
+                      </button>
+                    </div>
+
+                    <!-- Mask Sub-Panel -->
+                    <div id="orMaskSubPanel" class="or-induction-visual" style="display: none;">
+                      <div class="or-scent-pills" role="group" aria-label="Choose mask scent">
+                        <button type="button" class="or-scent-pill active" onclick="pickORMaskScent(this, 'Bubblegum')">Bubblegum</button>
+                        <button type="button" class="or-scent-pill" onclick="pickORMaskScent(this, 'Strawberry')">Strawberry</button>
+                        <button type="button" class="or-scent-pill" onclick="pickORMaskScent(this, 'Watermelon')">Watermelon</button>
+                        <button type="button" class="or-scent-pill" onclick="pickORMaskScent(this, 'Cotton Candy')">Cotton Candy</button>
+                      </div>
+                      <img id="orMaskPropImg" class="or-mask-prop" src="assets/Mask 2.png" alt="Anesthesia Mask" decoding="async" />
+                      <div class="or-progress-dots" id="orMaskBreathDots">
+                        <span class="or-progress-pip"></span>
+                        <span class="or-progress-pip"></span>
+                        <span class="or-progress-pip"></span>
+                      </div>
+                      <button type="button" id="orMaskBreathBtn" class="or-primary-cta" onclick="takeORMaskBreath()">Take Calm Breath (1 of 3)</button>
+                    </div>
+
+                    <!-- IV Sub-Panel -->
+                    <div id="orIVSubPanel" class="or-induction-visual" style="display: none;">
+                      <img id="orIVPropImg" class="or-mask-prop" src="assets/GameIVCatheterItem.png" alt="IV Sleepy Medicine" style="width: 140px;" decoding="async" />
+                      <div class="or-progress-dots" id="orIVDropDots">
+                        <span class="or-progress-pip"></span>
+                        <span class="or-progress-pip"></span>
+                        <span class="or-progress-pip"></span>
+                      </div>
+                      <button type="button" id="orIVDropBtn" class="or-primary-cta" onclick="giveORIVSleepDrop()">Send Sleepy Medicine (1 of 3)</button>
+                    </div>
+
+                    <!-- Gentle Falling Asleep Veil -->
+                    <div id="orSleepVeil" class="or-sleep-veil">
+                      <div style="font-size: 44px; margin-bottom: 8px;">&#10024;&#127769;</div>
+                      <div style="font-size: 24px; font-weight: 800; margin-bottom: 6px;">Sweet Dreams!</div>
+                      <div style="font-size: 15px; font-weight: 600; opacity: 0.92;">You're fast asleep while your care team takes wonderful care of you.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 5: Wake Up in Recovery Room & Family Joins You -->
+                <div id="orRecoveryScene" class="or-scene-layer">
+                  <div class="or-glass-panel" style="max-width: 680px; text-align: center;">
+                    <span class="or-badge green">Recovery Room &bull; All Done!</span>
+                    <h3 id="orRecoveryTitle" style="margin: 12px 0 8px; font-size: 24px; font-weight: 800; color: #0f172a;">Surgery Is All Finished!</h3>
+                    <p id="orRecoveryDesc" style="margin: 0 0 16px; font-size: 15.5px; font-weight: 600; color: #475569; line-height: 1.45;">
+                      You're waking up slowly in the cozy recovery room under a warm blanket. Tap below to stretch and open your eyes!
+                    </p>
+
+                    <div id="orFamilyBanner" class="or-family-banner" style="display: none;">
+                      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                      </svg>
+                      <div style="text-align: left;">
+                        <div style="font-size: 18px; font-weight: 800; color: #831843;">Your Family Is Here!</div>
+                        <div style="font-size: 14px; font-weight: 600; color: #9d174d;">They came right in to hold your hand and celebrate with you!</div>
+                      </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                      <button type="button" id="orWakeUpBtn" class="or-primary-cta" onclick="wakeUpInORRecovery()">Wake Up &amp; Stretch!</button>
+                      <button type="button" id="orInviteFamilyBtn" class="or-primary-cta" onclick="inviteFamilyToORRecovery()" style="display: none;">Invite Family In! &#10084;&#65039;</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 6: Celebration Overlay -->
+                <div id="orFinalVictoryOverlay" class="game-success-overlay" style="display: none; z-index: 45;">
+                  <canvas id="orConfettiCanvas" class="game-confetti-canvas"></canvas>
+                  <div class="success-content">
+                    <img class="game-you-did-it-img" src="assets/GameYouDidIt.png" alt="You Did It!" draggable="false" loading="lazy" decoding="async" />
+                    <p style="color: #ffffff; font-size: 17px; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.45); max-width: 480px; margin: 10px auto 0;">You met your care team, went safely to sleep in the OR, and woke right back up with your family!</p>
+                    <div style="display: flex; gap: 14px; justify-content: center; margin-top: 18px;">
+                      <button type="button" class="ng-tube-choice-btn ng-tube-btn-yes" onclick="finishORToProcedures()" style="padding: 10px 24px; font-size: 16px; border-radius: 24px;">Finished</button>
+                      <button type="button" class="game-btn-replay" onclick="restartORFromVictory()" style="margin: 0; padding: 10px 24px; font-size: 16px; border-radius: 24px;">Play Again</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Section Scrub Bar -->
+                <div id="orAnesthesiaScrubBar" class="burn-scrub-bar" onpointerdown="startDragORScrubBar(event)" onclick="event.stopPropagation()">
+                  <div class="burn-scrub-track" id="orAnesthesiaScrubTrack">
+                    <div class="burn-scrub-fill" id="orAnesthesiaScrubFill"></div>
+                    <div class="burn-scrub-thumb" id="orAnesthesiaScrubThumb"></div>
+                    <div class="burn-scrub-dots">
+                      <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToORSection(0)" aria-label="Pre-Op"><span>Pre-Op</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToORSection(1)" aria-label="Team"><span>Team</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToORSection(2)" aria-label="To OR"><span>To OR</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToORSection(3)" aria-label="Sleep"><span>Sleep</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToORSection(4)" aria-label="Wake Up"><span>Wake Up</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToORSection(5)" aria-label="Done"><span>Done</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centered Blurred Clipboard Modal Overlay -->
+            <div id="orHistoryCallout" class="or-preop-modal-overlay" style="display: none;" onclick="closeORPreopModal('orHistoryCallout', event)">
+              <div class="or-preop-modal-fit">
+                <div class="or-preop-modal-card" onclick="event.stopPropagation()">
+                  <img class="or-preop-modal-img" src="assets/ORClipboard.png" alt="Health History Clipboard: Allergies, Medicines, Questions" decoding="async" draggable="false" />
+                  <button type="button" class="or-preop-modal-close or-clipboard-close" onclick="closeORPreopModal('orHistoryCallout', event)" aria-label="Close clipboard">&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centered Blurred Vitals Monitor Modal Overlay -->
+            <div id="orVitalsModal" class="or-preop-modal-overlay" style="display: none;" onclick="closeORPreopModal('orVitalsModal', event)">
+              <div class="or-preop-modal-fit">
+                <div class="or-preop-modal-card" onclick="event.stopPropagation()">
+                  <img class="or-preop-modal-img" src="assets/ORVitalsScreen.png" alt="Vitals Monitor Screen: Heart Rate 92, Oxygen 99, CO2 38, Temperature 98.6F" decoding="async" draggable="false" />
+                  <canvas id="orVitalsWaveCanvas" class="or-vitals-wave-canvas" width="580" height="482" aria-hidden="true"></canvas>
+                  <span id="orVitalsHeartPulse" class="or-vitals-heart-pulse" aria-hidden="true"></span>
+                  <button type="button" class="or-preop-modal-close or-vitals-close" onclick="closeORPreopModal('orVitalsModal', event)" aria-label="Close vitals monitor">&times;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
         <!-- SCREEN 3: IV GAME (Tourniquet Placement)                  -->
         <!-- ========================================================= -->
         <div id="screenIVGame" class="app-screen">
@@ -19588,27 +21206,35 @@
             <div class="gallery-stage-wrapper" id="galleryRoomViewport">
               <div class="gallery-scene-canvas" id="gallerySceneCanvas">
                 <div class="gallery-room-scene" id="galleryRoomScene">
-                  <img id="galleryRoomBg" class="gallery-room-bg" src="assets/GalleryFoyerV4.png" alt="Hospital Art Gallery" />
+                  <img id="galleryRoomBg" class="gallery-room-bg" src="assets/GalleryFoyer_CleanV11.png" alt="Hospital Art Gallery" />
                   <div class="gallery-frame-hotspots" id="galleryFrameHotspots"></div>
                 </div>
               </div>
             </div>
 
-            <!-- Floating Top Bar (Matches MRI / Games Fullscreen Style) -->
-            <div class="gallery-top-bar">
-              <button class="game-top-btn" id="galleryTopBackBtn" onclick="handleGalleryBack()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Back</span>
-              </button>
-
-              <div class="game-top-actions">
-                <button class="game-top-btn-icon" onclick="goToHome()" title="Home" aria-label="Home">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            <!-- Floating Top Bar (Matches Home & Main Page Header Positions) -->
+            <header class="home-custom-header gallery-top-bar" id="galleryHeader">
+              <div class="home-header-left header-left">
+                <button class="header-glass-btn header-back-btn" id="galleryTopBackBtn" onclick="handleGalleryBack()" title="Back" aria-label="Back">
+                  <svg class="header-back-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/>
                   </svg>
                 </button>
               </div>
-            </div>
+
+              <div class="home-header-right header-right">
+                <button class="header-glass-btn header-home-btn" onclick="goToHome()" title="Home" aria-label="Home">
+                  <svg class="header-home-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </button>
+                <button class="header-glass-btn home-setting-btn" onclick="goToSettings()" title="Settings" aria-label="Settings">
+                  <svg class="setting-gear-icon" viewBox="0 0 24 24">
+                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                  </svg>
+                </button>
+              </div>
+            </header>
 
             <!-- Standardized Bottom Prompt Bar (Matches MRI & Anatomy Explorer) -->
             <div class="anatomy-bottom-prompt-bar gallery-bottom-prompt-bar visible" id="galleryPromptBar" role="status" aria-live="polite">
@@ -20244,6 +21870,8 @@
       const screenMRI = document.getElementById('screenMRI');
       const screenNGTube = document.getElementById('screenNGTube');
       const screenPortAccess = document.getElementById('screenPortAccess');
+      const screenPICCLine = document.getElementById('screenPICCLine');
+      const screenORAnesthesia = document.getElementById('screenORAnesthesia');
       const screenBurnDressing = document.getElementById('screenBurnDressing');
       const screenCatheter = document.getElementById('screenCatheter');
       const screenGames = document.getElementById('screenGames');
@@ -20269,6 +21897,8 @@
         else if (screenMRI && screenMRI.classList.contains('active')) previousScreen = 'mri';
         else if (screenNGTube && screenNGTube.classList.contains('active')) previousScreen = 'ng-tube';
         else if (screenPortAccess && screenPortAccess.classList.contains('active')) previousScreen = 'port-access';
+        else if (screenPICCLine && screenPICCLine.classList.contains('active')) previousScreen = 'picc-line';
+        else if (screenORAnesthesia && screenORAnesthesia.classList.contains('active')) previousScreen = 'or-anesthesia';
         else if (screenBurnDressing && screenBurnDressing.classList.contains('active')) previousScreen = 'burn-dressing';
         else if (screenCatheter && screenCatheter.classList.contains('active')) previousScreen = 'catheter';
         else if (screenGames && screenGames.classList.contains('active')) previousScreen = 'games';
@@ -20291,6 +21921,8 @@
         'mri': screenMRI,
         'ng-tube': screenNGTube,
         'port-access': screenPortAccess,
+        'picc-line': screenPICCLine,
+        'or-anesthesia': screenORAnesthesia,
         'burn-dressing': screenBurnDressing,
         'catheter': screenCatheter,
         'games': screenGames,
@@ -20325,7 +21957,7 @@
       // Deactivate other screens immediately
       const allScreens = [
         screenHome, screenPrep, screenGame, screenMask, screenAbout, screenLegal, screenSettings,
-        screenAnatomy, screenMRI, screenNGTube, screenPortAccess, screenBurnDressing, screenCatheter, screenGames,
+        screenAnatomy, screenMRI, screenNGTube, screenPortAccess, screenPICCLine, screenORAnesthesia, screenBurnDressing, screenCatheter, screenGames,
         screenCLZPuzzle, screenMatchingGame, screenGallery
       ];
       allScreens.forEach(s => {
@@ -20340,6 +21972,8 @@
       if (typeof stopPuzzleCelebration === 'function') stopPuzzleCelebration();
       if (typeof stopMatchingCelebration === 'function') stopMatchingCelebration();
       if (typeof stopPortConfetti === 'function') stopPortConfetti();
+      if (typeof stopORAnesthesiaConfetti === 'function') stopORAnesthesiaConfetti();
+      if (typeof clearORAnesthesiaTimers === 'function') clearORAnesthesiaTimers();
 
       if (screenName === 'gallery') {
         clearAnatomyTimers();
@@ -20620,6 +22254,43 @@
         if (select) select.value = 'catheter';
         if (statusSpan) statusSpan.textContent = 'Urinary Catheter Active • Helping patient prepare';
         initCatheter();
+      } else if (screenName === 'picc-line') {
+        clearAnatomyTimers();
+        clearIVIntroTimers();
+        clearMRITimers();
+        clearNGTubeTimers();
+        stopIVBackgroundMusic();
+        stopMaskBackgroundMusic();
+        stopPortBackgroundMusic();
+        resetMaskScene();
+        stopClothWipeSound(true);
+        stopClothWetWipeSound(true);
+        stopYouDidItSound(true);
+        if (typeof stopYouDidItChimeSound === 'function') stopYouDidItChimeSound(true);
+        if (typeof stopMaskConfetti === 'function') stopMaskConfetti();
+        if (screenPICCLine) screenPICCLine.classList.add('active');
+        if (select) select.value = 'picc-line';
+        if (statusSpan) statusSpan.textContent = 'Awake PICC Line Placement Active • Step-by-step preparation';
+        initPICCLine();
+      } else if (screenName === 'or-anesthesia') {
+        clearAnatomyTimers();
+        clearIVIntroTimers();
+        clearMRITimers();
+        clearNGTubeTimers();
+        clearORAnesthesiaTimers();
+        stopIVBackgroundMusic();
+        stopMaskBackgroundMusic();
+        stopPortBackgroundMusic();
+        resetMaskScene();
+        stopClothWipeSound(true);
+        stopClothWetWipeSound(true);
+        stopYouDidItSound(true);
+        if (typeof stopYouDidItChimeSound === 'function') stopYouDidItChimeSound(true);
+        if (typeof stopMaskConfetti === 'function') stopMaskConfetti();
+        if (screenORAnesthesia) screenORAnesthesia.classList.add('active');
+        if (select) select.value = 'or-anesthesia';
+        if (statusSpan) statusSpan.textContent = 'OR Anesthesia Induction Active • Pre-Op to Recovery journey';
+        initORAnesthesia();
       } else {
         // Navigating away from games stops background music and audio
         clearAnatomyTimers();
@@ -20715,7 +22386,20 @@
       setTimeout(updateLegalScrollFade, 60);
     }
 
+    let settingsReturnScreen = 'home';
+
     function goToSettings() {
+      const currentActive = document.querySelector('.app-screen.active');
+      const idToScreen = {
+        screenHome: 'home',
+        screenPreparations: 'preparations',
+        screenAbout: 'about',
+        screenLegal: 'legal',
+        screenGallery: 'gallery',
+        screenGames: 'games',
+        screenAnatomyExplorer: 'anatomy-explorer'
+      };
+      settingsReturnScreen = (currentActive && idToScreen[currentActive.id]) || previousScreen || 'home';
       switchScreen('settings');
     }
 
@@ -20742,7 +22426,7 @@
     }
 
     function goBackFromSettings() {
-      switchScreen(previousScreen || 'home');
+      switchScreen(settingsReturnScreen || previousScreen || 'home');
     }
 
     // =========================================================
@@ -29162,12 +30846,17 @@
         }
       }
 
-      // Responsive Burn Dressing & Catheter Stage Sizing
-      const burnWrapper = document.getElementById('burnDressingStageWrapper');
-      const burnStage = document.getElementById('burnDressingStage');
-      if (burnWrapper && burnStage) {
-        const wrapW = burnWrapper.clientWidth;
-        const wrapH = burnWrapper.clientHeight;
+      // Responsive Burn Dressing, Catheter & OR Anesthesia Stage Sizing
+      [
+        ['burnDressingStageWrapper', 'burnDressingStage'],
+        ['catheterStageWrapper', 'catheterStage'],
+        ['orAnesthesiaStageWrapper', 'orAnesthesiaStage']
+      ].forEach(([wrapperId, stageId]) => {
+        const wrapper = document.getElementById(wrapperId);
+        const stage = document.getElementById(stageId);
+        if (!wrapper || !stage) return;
+        const wrapW = wrapper.clientWidth;
+        const wrapH = wrapper.clientHeight;
         if (wrapW > 0 && wrapH > 0) {
           const targetAspect = 1366 / 1024;
           const currentAspect = wrapW / wrapH;
@@ -29180,32 +30869,10 @@
             stageW = wrapW;
             stageH = Math.round(stageW / targetAspect);
           }
-          burnStage.style.width = stageW + 'px';
-          burnStage.style.height = stageH + 'px';
+          stage.style.width = stageW + 'px';
+          stage.style.height = stageH + 'px';
         }
-      }
-
-      const cathWrapper = document.getElementById('catheterStageWrapper');
-      const cathStage = document.getElementById('catheterStage');
-      if (cathWrapper && cathStage) {
-        const wrapW = cathWrapper.clientWidth;
-        const wrapH = cathWrapper.clientHeight;
-        if (wrapW > 0 && wrapH > 0) {
-          const targetAspect = 1366 / 1024;
-          const currentAspect = wrapW / wrapH;
-          let stageW, stageH;
-          if (currentAspect > targetAspect) {
-            const fillFactor = Math.min(1.05, currentAspect / targetAspect);
-            stageH = Math.round(wrapH * fillFactor);
-            stageW = Math.round(stageH * targetAspect);
-          } else {
-            stageW = wrapW;
-            stageH = Math.round(stageW / targetAspect);
-          }
-          cathStage.style.width = stageW + 'px';
-          cathStage.style.height = stageH + 'px';
-        }
-      }
+      });
 
       updateArrowStates();
     }
@@ -29323,6 +30990,10 @@
         goToNGTube();
       } else if (name === 'Port Access') {
         goToPortAccess();
+      } else if (name === 'PICC Line' || name === 'Awake PICC Line Placement') {
+        goToPICCLine();
+      } else if (name === 'OR Anesthesia Induction' || name === 'OR Anesthesia') {
+        goToORAnesthesia();
       } else if (name === 'Burn Dressing Change') {
         goToBurnDressing();
       } else if (name === 'Urinary Catheter') {
@@ -41540,7 +43211,7 @@
         isFoyer: true,
         name: 'Gallery Foyer',
         shortName: 'Foyer',
-        bg: 'assets/GalleryFoyerV4.png',
+        bg: 'assets/GalleryFoyer_CleanV11.png',
         accent: '#6d3ec9',
         description: 'Welcome to the Riley Hospital Art Gallery! Click any arched doorway to step inside an area.',
         doors: [
@@ -41576,7 +43247,7 @@
         id: 'child-life-zone',
         name: 'Child Life Zone',
         shortName: 'Child Life Zone',
-        bg: 'assets/GalleryRoomCLZ_Photos_v3.png',
+        bg: 'assets/GalleryRoomCLZ_Courtyard_v3.png',
         accent: '#e07a5f',
         description: 'A joyful playroom at Riley where kids can play games, win prizes, and make art!',
         frames: [
@@ -41616,45 +43287,39 @@
         id: 'operating-room',
         name: 'Operating Room',
         shortName: 'Operating Room',
-        bg: 'assets/GalleryRoomOR.png',
+        bg: 'assets/GalleryRoomOR_Photos_v2.png',
         accent: '#2a9d8f',
         description: 'A bright, caring room where doctors and nurses help fix things while you take a cozy nap.',
         frames: [
           {
-            left: '34.00%', top: '30.69%', width: '9.92%', height: '13.28%',
-            title: 'Friendly OR Care Team',
-            desc: 'Everyone wears matching caps and masks so they stay super clean—and you can decorate your own mask too!',
-            svg: buildExhibitSvg('#e6f7f4', '#cceee8', '#2a9d8f', 'OR Team', 'teddy')
+            left: '30.75%', top: '30.69%', width: '12.75%', height: '11.50%',
+            title: 'Operating Room — Photo 1',
+            img: 'assets/Gallery_OR_1.jpg'
           },
           {
-            left: '33.92%', top: '45.54%', width: '10.00%', height: '13.39%',
-            title: 'The Sunshine Dome Lights',
-            desc: 'Big round overhead lights shine bright like gentle suns so your doctors can see clearly.',
-            svg: buildExhibitSvg('#fef9c3', '#fef08a', '#eab308', 'OR Lights', 'light')
+            left: '32.08%', top: '44.31%', width: '11.42%', height: '11.50%',
+            title: 'Operating Room — Photo 2',
+            img: 'assets/Gallery_OR_2.jpg'
           },
           {
-            left: '45.17%', top: '30.69%', width: '9.92%', height: '13.28%',
-            title: 'Decorate Your Sleepy Mask',
-            desc: 'Before you take your special nap, you can pick fun scents and stickers for your soft breathing mask!',
-            img: 'assets/ButtonMaskGame.png'
+            left: '45.08%', top: '27.79%', width: '13.58%', height: '14.17%',
+            title: 'Operating Room — Photo 3',
+            img: 'assets/Gallery_OR_3.jpg'
           },
           {
-            left: '45.25%', top: '45.65%', width: '9.83%', height: '13.28%',
-            title: 'Heartbeat & Helper Monitor',
-            desc: 'A cheerful screen plays soft beeps and shows your steady heartbeat while you rest.',
-            svg: buildExhibitSvg('#ecfdf5', '#d1fae5', '#10b981', 'Heart Monitor', 'monitor')
+            left: '60.25%', top: '27.79%', width: '7.75%', height: '14.84%',
+            title: 'Operating Room — Photo 4',
+            img: 'assets/Gallery_OR_4.jpg'
           },
           {
-            left: '56.42%', top: '30.69%', width: '9.83%', height: '13.28%',
-            title: 'Cozy Warming Blankets',
-            desc: 'We tuck you into extra-warm, toasty blankets so your bed feels just like a cozy cloud.',
-            svg: buildExhibitSvg('#eff6ff', '#dbeafe', '#3b82f6', 'Warm Blanket', 'blanket')
+            left: '45.08%', top: '44.08%', width: '10.58%', height: '11.27%',
+            title: 'Operating Room — Photo 5',
+            img: 'assets/Gallery_OR_5.jpg'
           },
           {
-            left: '56.42%', top: '45.76%', width: '9.83%', height: '13.17%',
-            title: 'Comfy Hospital Gown',
-            desc: 'Soft gowns with fun patterns keep you comfy before and after your procedure.',
-            img: 'assets/Gown Card.png'
+            left: '57.25%', top: '44.75%', width: '11.42%', height: '10.60%',
+            title: 'Operating Room — Photo 6',
+            img: 'assets/Gallery_OR_6.jpg'
           }
         ]
       },
@@ -41662,45 +43327,39 @@
         id: 'mri',
         name: 'MRI',
         shortName: 'MRI',
-        bg: 'assets/GalleryRoomMRI.png',
+        bg: 'assets/GalleryRoomMRI_Photos_v2.png',
         accent: '#6366f1',
         description: 'A giant donut-shaped camera that uses magnets and music to take cool pictures inside your body.',
         frames: [
           {
-            left: '22.75%', top: '32.70%', width: '7.17%', height: '12.50%',
-            title: 'Welcome to the MRI Room',
-            desc: 'The MRI room has soft glowing lights you can customize to your favorite color!',
-            img: 'assets/MRIRoomLightsOn.png'
+            left: '20.75%', top: '31.81%', width: '9.58%', height: '9.71%',
+            title: 'MRI — Photo 1',
+            img: 'assets/Gallery_MRI_1.jpg'
           },
           {
-            left: '22.75%', top: '46.32%', width: '7.08%', height: '12.50%',
-            title: 'Inside the Donut Camera',
-            desc: 'Looking inside the MRI tunnel feels like peeking into a bright, friendly spaceship.',
-            img: 'assets/MRIInside.png'
+            left: '31.75%', top: '28.24%', width: '8.25%', height: '15.07%',
+            title: 'MRI — Photo 2',
+            img: 'assets/Gallery_MRI_2.jpg'
           },
           {
-            left: '31.00%', top: '32.70%', width: '7.25%', height: '12.50%',
-            title: 'Meet Your MRI Technologist',
-            desc: 'Your friendly MRI team guides you every step of the way and talks with you through a microphone.',
-            img: 'assets/MRIGirlWelcome.png'
+            left: '40.75%', top: '44.31%', width: '7.58%', height: '8.15%',
+            title: 'MRI — Photo 3',
+            img: 'assets/Gallery_MRI_3.jpg'
           },
           {
-            left: '31.08%', top: '46.32%', width: '7.08%', height: '12.50%',
-            title: 'Movie & Music Headphones',
-            desc: 'Put on cozy headphones to listen to your favorite songs or watch a movie while holding still.',
-            img: 'assets/MRIRemoteController.png'
+            left: '21.92%', top: '43.42%', width: '8.42%', height: '14.62%',
+            title: 'MRI — Photo 4',
+            img: 'assets/Gallery_MRI_4.jpg'
           },
           {
-            left: '39.25%', top: '32.70%', width: '7.17%', height: '12.50%',
-            title: 'The Moving Bed',
-            desc: 'You lie down on a padded bed that gently glides you into the center of the camera.',
-            img: 'assets/MRIBedEmpty.png'
+            left: '31.75%', top: '45.20%', width: '7.58%', height: '13.28%',
+            title: 'MRI — Photo 5',
+            img: 'assets/Gallery_MRI_5.jpg'
           },
           {
-            left: '39.33%', top: '46.32%', width: '7.08%', height: '12.50%',
-            title: 'Glowing Rainbow Lights',
-            desc: 'The scanner ring lights up in calming blues, purples, and pinks while it takes pictures.',
-            img: 'assets/MRIScannerGlow.png'
+            left: '41.42%', top: '30.25%', width: '6.75%', height: '12.17%',
+            title: 'MRI — Photo 6',
+            img: 'assets/Gallery_MRI_6.jpg'
           }
         ]
       },
@@ -41945,7 +43604,13 @@
               aria-label="Enter ${door.label}"
               onclick="goToGalleryRoom(${door.roomIdx}, 'next')"
             ></button>
-          `).join('');
+          `).join('') + `
+            <img
+              class="gallery-foyer-prop-wagon"
+              src="assets/GalleryFoyerWagon_Flipped.png"
+              alt="Riley 4 Kids Wagon"
+            />
+          `;
         }
       } else {
         if (hotspots) {
@@ -42043,6 +43708,1040 @@
           else stepGalleryRoom(-1);
         }
       });
+    }
+
+    // =========================================================
+    // AWAKE PICC LINE PLACEMENT PREPARATION (UNIVERSAL)
+    // =========================================================
+    let piccStepIndex = 0;
+
+    const PICC_STEPS = [
+      {
+        id: 'orange-soap',
+        prompt: 'Clean the front & back of your arm with cold orange soap. Once it\'s on, we can\'t touch it—even if it itches!',
+        toolTitle: 'Cold Orange Soap',
+        toolSub: 'Tap to clean arm (no touching!)',
+        targetLabel: 'Tap to clean arm!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="6" fill="#fb923c" stroke="#c2410c" stroke-width="2"/><circle cx="9" cy="11" r="1.5" fill="#fff7ed"/><circle cx="13" cy="13" r="1" fill="#fff7ed"/></svg>',
+        monitor: null
+      },
+      {
+        id: 'blue-towels',
+        prompt: 'Draping blue towels over you creates a super clean blanket that keeps germs away from your arm.',
+        toolTitle: 'Blue Sterile Towels',
+        toolSub: 'Tap to drape super clean towels',
+        targetLabel: 'Tap to place towels!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/><line x1="8" y1="6" x2="8" y2="18" stroke="#bfdbfe" stroke-width="2"/></svg>',
+        monitor: null
+      },
+      {
+        id: 'freezy-spray',
+        prompt: 'First, we use super cold freezy spray (or a J-Tip) so you don\'t feel the poke as much!',
+        toolTitle: 'Freezy Spray / J-Tip',
+        toolSub: 'Tap for super cold numbing mist',
+        targetLabel: 'Tap for cold spray!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5.5 7.5l13 9M18.5 7.5l-13 9" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/></svg>',
+        monitor: null
+      },
+      {
+        id: 'warm-numbing',
+        prompt: 'Next is a quick poke of numbing medicine—it feels super warm for a few seconds, then you won\'t feel the rest!',
+        toolTitle: 'Warm Numbing Medicine',
+        toolSub: 'Tap for quick warm-to-numb medicine',
+        targetLabel: 'Tap to numb arm!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 6 10.5 6 14.5A6 6 0 0 0 18 14.5C18 10.5 12 3 12 3Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/></svg>',
+        monitor: null
+      },
+      {
+        id: 'ultrasound',
+        prompt: 'Now we use an ultrasound (just like moms use to see babies!). No pokes—just cold jelly to see your vein.',
+        toolTitle: 'Ultrasound + Cold Jelly',
+        toolSub: 'Tap to scan upper inside arm',
+        targetLabel: 'Tap to scan vein!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="8" y="3" width="8" height="11" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><path d="M7 14h10l-2 5H9l-2-5z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/></svg>',
+        monitor: {
+          title: 'Ultrasound View',
+          caption: 'No pokes—just cold jelly to see which vein to use!',
+          svg: '<svg viewBox="0 0 160 100" width="100%" height="100%"><rect width="160" height="100" fill="#0b1320"/><path d="M10 42 Q80 28 150 38" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.4"/><ellipse cx="82" cy="54" rx="22" ry="11" fill="#0284c7" stroke="#7dd3fc" stroke-width="2.5"/><text x="82" y="84" fill="#bae6fd" font-size="10" font-family="sans-serif" text-anchor="middle">Vein Found!</text></svg>'
+        }
+      },
+      {
+        id: 'place-picc',
+        prompt: 'Placing the PICC line: you may feel pulling, tugging, or pressure. If you ever feel pain, tell us for more numbing medicine!',
+        toolTitle: 'Place PICC Line',
+        toolSub: 'Tap to guide & place PICC',
+        targetLabel: 'Tap to place PICC!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="3" fill="#0f172a" stroke="#475569" stroke-width="2"/><path d="M7 13c3-4 7-4 10 0" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/></svg>',
+        monitor: {
+          title: 'Special X-Ray Camera',
+          caption: 'Guiding the soft bendy wire & measuring your PICC line!',
+          svg: '<svg viewBox="0 0 160 100" width="100%" height="100%"><rect width="160" height="100" fill="#0f172a"/><path d="M55 24 C45 14 30 22 36 36 C42 48 55 56 55 56 C55 56 68 48 74 36 C80 22 65 14 55 24 Z" fill="#334155" stroke="#64748b" stroke-width="2"/><path d="M145 78 Q 102 68 62 34" stroke="#facc15" stroke-width="3" stroke-dasharray="5 3" fill="none"/><circle cx="62" cy="34" r="4" fill="#38bdf8"/></svg>'
+        }
+      },
+      {
+        id: 'secure-picc',
+        prompt: 'Once your PICC is in the right spot, we\'ll use a big sticker, a couple strings, or a special orange holder to keep it in place!',
+        toolTitle: 'Secure Your PICC',
+        toolSub: 'Tap to keep PICC safely in place',
+        targetLabel: 'Tap to secure PICC!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="10" rx="4" fill="#fb923c" stroke="#c2410c" stroke-width="2"/><rect x="8" y="10" width="8" height="4" rx="1.5" fill="#ffedd5"/></svg>',
+        monitor: null
+      },
+      {
+        id: 'wipe-and-sock',
+        prompt: 'We\'ll wipe the orange soap off your arm and cover your PICC with a little sock so it doesn\'t get in your way!',
+        toolTitle: 'Wipe Soap & Little Sock',
+        toolSub: 'Tap to clean & put on PICC sock',
+        targetLabel: 'Tap for little sock!',
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="5" fill="#a78bfa" stroke="#6d28d9" stroke-width="2"/><line x1="9" y1="6" x2="9" y2="18" stroke="#ede9fe" stroke-width="2.2"/></svg>',
+        monitor: null
+      }
+    ];
+
+    function goToPICCLine() {
+      const ds = document.querySelector('.device-screen');
+      if (ds) ds.scrollTop = 0;
+      window.scrollTo(0, 0);
+      switchScreen('picc-line');
+      setTimeout(updateResponsiveLayout, 20);
+    }
+
+    function handlePICCRestartClick() {
+      if (typeof playClickSound === 'function') playClickSound();
+      initPICCLine();
+    }
+
+    function initPICCLine() {
+      piccStepIndex = 0;
+      const overlay = document.getElementById('piccSuccessOverlay');
+      if (overlay) overlay.style.display = 'none';
+      const dock = document.getElementById('piccToolDock');
+      if (dock) dock.style.display = 'flex';
+      renderPICCStage();
+    }
+
+    function setPICCOpacity(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('opacity', String(val));
+    }
+
+    function renderPICCStage() {
+      const total = PICC_STEPS.length;
+      const isDone = piccStepIndex >= total;
+      const step = isDone ? PICC_STEPS[total - 1] : PICC_STEPS[piccStepIndex];
+      const stepId = step ? step.id : '';
+
+      const promptText = document.getElementById('piccPromptText');
+      if (promptText) {
+        promptText.textContent = isDone
+          ? 'All done! Your PICC line is safely in place and covered with a little sock.'
+          : `Step ${piccStepIndex + 1}: ${step.prompt}`;
+      }
+      const stepPill = document.getElementById('piccStepPill');
+      if (stepPill) {
+        stepPill.textContent = isDone ? 'Complete!' : `Step ${piccStepIndex + 1} of ${total}`;
+      }
+
+      const idxOf = (id) => PICC_STEPS.findIndex((s) => s.id === id);
+      const passed = (id) => {
+        const i = idxOf(id);
+        return i !== -1 && piccStepIndex > i;
+      };
+      const isAt = (id) => !isDone && stepId === id;
+
+      const soapActive = passed('orange-soap') && !passed('wipe-and-sock');
+      setPICCOpacity('piccSoapFront', soapActive ? 1 : 0);
+      setPICCOpacity('piccSoapBack', soapActive ? 1 : 0);
+      setPICCOpacity('piccBlueTowels', passed('blue-towels') && !passed('wipe-and-sock') ? 1 : 0);
+      setPICCOpacity('piccFrostCloud', isAt('warm-numbing') ? 1 : 0);
+      setPICCOpacity('piccWarmNumbGlow', isAt('ultrasound') ? 0.45 : 0);
+      setPICCOpacity('piccNumbBubble', passed('warm-numbing') && !passed('wipe-and-sock') ? 1 : 0);
+      setPICCOpacity('piccColdJelly', isAt('ultrasound') ? 0.72 : 0);
+      setPICCOpacity('piccUltrasoundWand', isAt('ultrasound') ? 1 : 0);
+      setPICCOpacity('piccVeinPath', (passed('ultrasound') || isAt('place-picc')) && !passed('place-picc') ? 1 : 0);
+      setPICCOpacity('piccGuideWire', isAt('place-picc') ? 1 : 0);
+      setPICCOpacity('piccMeasureTape', isAt('place-picc') ? 1 : 0);
+      setPICCOpacity('piccLineCatheter', passed('place-picc') ? 1 : 0);
+      setPICCOpacity('piccOrangeHolder', passed('secure-picc') ? 1 : 0);
+      setPICCOpacity('piccClearDressing', passed('secure-picc') ? 1 : 0);
+      setPICCOpacity('piccLittleSock', passed('wipe-and-sock') ? 1 : 0);
+
+      const monitorCard = document.getElementById('piccMonitorCard');
+      const monitorTitle = document.getElementById('piccMonitorTitle');
+      const monitorScreen = document.getElementById('piccMonitorScreen');
+      const monitorCaption = document.getElementById('piccMonitorCaption');
+      if (monitorCard && step.monitor && !isDone) {
+        if (monitorTitle) monitorTitle.textContent = step.monitor.title;
+        if (monitorScreen) monitorScreen.innerHTML = step.monitor.svg;
+        if (monitorCaption) monitorCaption.textContent = step.monitor.caption;
+        monitorCard.classList.add('visible');
+      } else if (monitorCard) {
+        monitorCard.classList.remove('visible');
+      }
+
+      const targetBtn = document.getElementById('piccTargetBtn');
+      const targetLabel = document.getElementById('piccTargetLabel');
+      const dock = document.getElementById('piccToolDock');
+      const toolTitle = document.getElementById('piccToolTitle');
+      const toolSub = document.getElementById('piccToolSub');
+      const toolIcon = document.getElementById('piccToolIcon');
+      const successOverlay = document.getElementById('piccSuccessOverlay');
+      const successMsg = successOverlay ? successOverlay.querySelector('p') : null;
+
+      if (isDone) {
+        if (targetBtn) targetBtn.classList.remove('visible');
+        if (dock) dock.style.display = 'none';
+        if (successMsg) {
+          successMsg.textContent = 'Your PICC line is safely secured in place and covered with a cozy little sock!';
+        }
+        if (successOverlay) successOverlay.style.display = 'flex';
+        if (typeof playYouDidItSound === 'function') playYouDidItSound();
+      } else {
+        if (successOverlay) successOverlay.style.display = 'none';
+        if (targetBtn) targetBtn.classList.add('visible');
+        if (targetLabel) targetLabel.textContent = step.targetLabel;
+        if (dock) dock.style.display = 'flex';
+        if (toolTitle) toolTitle.textContent = step.toolTitle;
+        if (toolSub) toolSub.textContent = step.toolSub;
+        if (toolIcon) toolIcon.innerHTML = step.icon;
+      }
+    }
+
+    function advancePICCStep() {
+      if (piccStepIndex >= PICC_STEPS.length) return;
+      const stepId = PICC_STEPS[piccStepIndex].id;
+      if (stepId === 'orange-soap' && typeof playClothWetWipeSound === 'function') {
+        playClothWetWipeSound();
+      } else if ((stepId === 'blue-towels' || stepId === 'wipe-and-sock') && typeof playClothWipeSound === 'function') {
+        playClothWipeSound();
+      } else if ((stepId === 'freezy-spray' || stepId === 'warm-numbing' || stepId === 'place-picc') && typeof playSparkleSound === 'function') {
+        playSparkleSound();
+      } else if (typeof playClickSound === 'function') {
+        playClickSound();
+      }
+      piccStepIndex += 1;
+      renderPICCStage();
+    }
+
+    function handlePICCTargetTap() {
+      advancePICCStep();
+    }
+
+    function handlePICCToolTap() {
+      advancePICCStep();
+    }
+
+    // =========================================================
+    // OR ANESTHESIA INDUCTION PREPARATION (UNIVERSAL)
+    // =========================================================
+    let orCurrentStep = 'preop';
+    let orVitalsDone = false;
+    let orHistoryDone = false;
+    let orMetTeam = { childLife: false, anesthesiologist: false, surgeon: false };
+    let orTransportChoice = null;
+    let orInductionChoice = null;
+    let orMaskScent = 'Bubblegum';
+    let orInductionCount = 0;
+    let orWokeUp = false;
+    let orFamilyJoined = false;
+    let orStepTimer = null;
+    let orStepTimer2 = null;
+    let orConfettiAnimId = null;
+    let orVitalsWaveAnimId = null;
+
+    const OR_TEAM_MESSAGES = {
+      childLife: "Child Life Specialist: \"Hi! I'm here to help explain everything in kid-friendly words, bring fun comfort toys, and help you pick a cool scent for your sleep mask!\"",
+      anesthesiologist: "Anesthesiologist: \"Hi! I'm your sleep doctor. I'll give you special sleepy air through this mask or sleepy medicine in an IV so you stay comfy during surgery!\"",
+      surgeon: "Surgeon & Surgery Team: \"Hi! We're your surgery team. We'll take great care of your body and answer all your and your family's questions before we begin!\""
+    };
+
+    function stopORVitalsMonitorAnimation() {
+      if (orVitalsWaveAnimId) {
+        cancelAnimationFrame(orVitalsWaveAnimId);
+        orVitalsWaveAnimId = null;
+      }
+      const heartPulse = document.getElementById('orVitalsHeartPulse');
+      if (heartPulse) heartPulse.classList.remove('beat');
+    }
+
+    function evalORVitalsECG(phase) {
+      // Single P-QRS-T heartbeat cycle over phase in [0, 1)
+      if (phase < 0.10) return 0;
+      if (phase < 0.22) {
+        const t = (phase - 0.10) / 0.12;
+        return -15 * Math.sin(Math.PI * t);
+      }
+      if (phase < 0.30) return 0;
+      if (phase < 0.34) {
+        const t = (phase - 0.30) / 0.04;
+        return 11 * Math.sin(Math.PI * t);
+      }
+      if (phase < 0.40) {
+        const t = (phase - 0.34) / 0.06;
+        return -72 * Math.sin(Math.PI * t);
+      }
+      if (phase < 0.45) {
+        const t = (phase - 0.40) / 0.05;
+        return 24 * Math.sin(Math.PI * t);
+      }
+      if (phase < 0.56) return 0;
+      if (phase < 0.72) {
+        const t = (phase - 0.56) / 0.16;
+        return -17 * Math.sin(Math.PI * t);
+      }
+      return 0;
+    }
+
+    function evalORVitalsPleth(phase) {
+      // Smooth SpO2 / arterial pulse plethysmograph with dicrotic notch
+      const p = (phase + 0.85) % 1;
+      if (p < 0.22) {
+        const t = p / 0.22;
+        return -52 * Math.pow(Math.sin((Math.PI / 2) * t), 1.4);
+      }
+      if (p < 0.42) {
+        const t = (p - 0.22) / 0.20;
+        return -52 + 28 * Math.sin((Math.PI / 2) * t);
+      }
+      if (p < 0.52) {
+        const t = (p - 0.42) / 0.10;
+        return -24 - 7 * Math.sin(Math.PI * t);
+      }
+      if (p < 0.82) {
+        const t = (p - 0.52) / 0.30;
+        return -24 * (1 - t);
+      }
+      return 0;
+    }
+
+    function evalORVitalsCO2(phase) {
+      // Smooth pediatric respiration / capnography waveform
+      if (phase < 0.16) return 0;
+      if (phase < 0.32) {
+        const t = (phase - 0.16) / 0.16;
+        return -56 * (0.5 - 0.5 * Math.cos(Math.PI * t));
+      }
+      if (phase < 0.66) {
+        const t = (phase - 0.32) / 0.34;
+        return -56 - 7 * Math.sin((Math.PI / 2) * t);
+      }
+      if (phase < 0.82) {
+        const t = (phase - 0.66) / 0.16;
+        return -63 * (0.5 + 0.5 * Math.cos(Math.PI * t));
+      }
+      return 0;
+    }
+
+    function startORVitalsMonitorAnimation() {
+      stopORVitalsMonitorAnimation();
+      const canvas = document.getElementById('orVitalsWaveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      const sweepSpeed = 165; // px per second (~3.5s per full screen sweep)
+      const eraseGap = 36;
+      const beatPeriodPx = W / 3.0;
+      const respPeriodPx = W / 2.2;
+      const tracks = [
+        { baseY: 105, color: '#7ecba1', glow: 'rgba(126, 203, 161, 0.85)', evalFn: (x) => evalORVitalsECG((x % beatPeriodPx) / beatPeriodPx) },
+        { baseY: 281, color: '#88c6d6', glow: 'rgba(136, 198, 214, 0.85)', evalFn: (x) => evalORVitalsPleth((x % beatPeriodPx) / beatPeriodPx) },
+        { baseY: 454, color: '#d5948c', glow: 'rgba(213, 148, 140, 0.85)', evalFn: (x) => evalORVitalsCO2((x % respPeriodPx) / respPeriodPx) }
+      ];
+
+      let sweepX = 0;
+      let lastTime = null;
+      let lastBeatIdx = -1;
+      let beatTimer = null;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const drawFrame = (curSweepX, isStatic) => {
+        // Seamless slate background + matching diagonal glass glare from ORVitalsScreen.png
+        ctx.fillStyle = '#3d4655';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#48525e';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(W * 0.831, 0);
+        ctx.lineTo(W * 0.402, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle medical monitor grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let gx = 48; gx < W; gx += 48) {
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, H);
+        }
+        for (let gy = 48; gy < H; gy += 48) {
+          ctx.moveTo(0, gy);
+          ctx.lineTo(W, gy);
+        }
+        ctx.stroke();
+
+        // Draw each sweeping waveform, skipping the erase gap immediately ahead of curSweepX
+        const gapStart = curSweepX;
+        const gapEnd = (curSweepX + eraseGap) % W;
+        const inGap = (x) => {
+          if (isStatic) return false;
+          return gapStart < gapEnd ? (x > gapStart && x < gapEnd) : (x > gapStart || x < gapEnd);
+        };
+
+        tracks.forEach((tr) => {
+          ctx.save();
+          ctx.strokeStyle = tr.color;
+          ctx.lineWidth = 5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.shadowColor = tr.glow;
+          ctx.shadowBlur = 7;
+
+          let drawing = false;
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 2) {
+            if (inGap(x)) {
+              if (drawing) {
+                ctx.stroke();
+                ctx.beginPath();
+                drawing = false;
+              }
+              continue;
+            }
+            const y = tr.baseY + tr.evalFn(x);
+            if (!drawing) {
+              ctx.moveTo(x, y);
+              drawing = true;
+            } else {
+              ctx.lineTo(x, y);
+            }
+          }
+          if (drawing) ctx.stroke();
+
+          if (!isStatic) {
+            const tipY = tr.baseY + tr.evalFn(curSweepX);
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(curSweepX, tipY, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+      };
+
+      if (reducedMotion) {
+        drawFrame(W * 0.85, true);
+        return;
+      }
+
+      const tick = (now) => {
+        const modal = document.getElementById('orVitalsModal');
+        if (!modal || modal.style.display === 'none') {
+          stopORVitalsMonitorAnimation();
+          return;
+        }
+        if (lastTime === null) lastTime = now;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        sweepX = (sweepX + sweepSpeed * dt) % W;
+
+        // Pulse the heart icon when the sweep passes each ECG R-peak (~0.37 of beat period)
+        const beatIndex = Math.floor(sweepX / beatPeriodPx);
+        const beatPhase = (sweepX % beatPeriodPx) / beatPeriodPx;
+        if (beatPhase >= 0.35 && beatPhase <= 0.45 && beatIndex !== lastBeatIdx) {
+          lastBeatIdx = beatIndex;
+          const heartPulse = document.getElementById('orVitalsHeartPulse');
+          if (heartPulse) {
+            heartPulse.classList.add('beat');
+            if (beatTimer) clearTimeout(beatTimer);
+            beatTimer = setTimeout(() => heartPulse.classList.remove('beat'), 190);
+          }
+        }
+
+        drawFrame(sweepX, false);
+        orVitalsWaveAnimId = requestAnimationFrame(tick);
+      };
+
+      orVitalsWaveAnimId = requestAnimationFrame(tick);
+    }
+
+    function clearORAnesthesiaTimers() {
+      if (orStepTimer) { clearTimeout(orStepTimer); orStepTimer = null; }
+      if (orStepTimer2) { clearTimeout(orStepTimer2); orStepTimer2 = null; }
+      stopORVitalsMonitorAnimation();
+    }
+
+    function stopORAnesthesiaConfetti() {
+      if (orConfettiAnimId) {
+        cancelAnimationFrame(orConfettiAnimId);
+        orConfettiAnimId = null;
+      }
+      const canvas = document.getElementById('orConfettiCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function goToORAnesthesia() {
+      const ds = document.querySelector('.device-screen');
+      if (ds) ds.scrollTop = 0;
+      window.scrollTo(0, 0);
+      switchScreen('or-anesthesia');
+      setTimeout(updateResponsiveLayout, 20);
+    }
+
+    function handleORRestartClick() {
+      if (typeof playClickSound === 'function') playClickSound();
+      initORAnesthesia();
+    }
+
+    function setORPrompt(text, pulse) {
+      const el = document.getElementById('orAnesthesiaPromptText');
+      if (el) el.textContent = text;
+      const bar = document.getElementById('orAnesthesiaPromptBar');
+      if (bar) {
+        bar.classList.remove('highlight-advance');
+        if (pulse) {
+          void bar.offsetWidth;
+          bar.classList.add('highlight-advance');
+        }
+      }
+    }
+
+    function setORBackdrop(imgSrc) {
+      const roomImg = document.getElementById('orRoomBgImg');
+      const backdropImg = document.getElementById('orBackdropImg');
+      if (roomImg) roomImg.src = imgSrc;
+      if (backdropImg) backdropImg.src = imgSrc;
+    }
+
+    function syncORScrubBar(stepIdx, overridePct) {
+      const fill = document.getElementById('orAnesthesiaScrubFill');
+      const thumb = document.getElementById('orAnesthesiaScrubThumb');
+      const dots = document.querySelectorAll('#orAnesthesiaScrubBar .burn-scrub-dot');
+      const pct = typeof overridePct === 'number' ? overridePct : (stepIdx / 5) * 100;
+      if (fill) fill.style.width = `${pct}%`;
+      if (thumb) thumb.style.left = `${pct}%`;
+      dots.forEach((dot, i) => {
+        if (i <= stepIdx) dot.classList.add('active');
+        else dot.classList.remove('active');
+      });
+    }
+
+    function hideAllORScenes() {
+      stopORVitalsMonitorAnimation();
+      ['orPreopScene', 'orTeamScene', 'orTransportScene', 'orInductionScene', 'orRecoveryScene'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+      const victory = document.getElementById('orFinalVictoryOverlay');
+      if (victory) {
+        victory.classList.remove('visible');
+        victory.style.display = 'none';
+      }
+      const veil = document.getElementById('orSleepVeil');
+      if (veil) veil.classList.remove('visible');
+      ['orHistoryCallout', 'orVitalsModal'].forEach((id) => {
+        const modal = document.getElementById(id);
+        if (modal) modal.style.display = 'none';
+      });
+    }
+
+    function initORAnesthesia() {
+      clearORAnesthesiaTimers();
+      stopORAnesthesiaConfetti();
+      orMetTeam = { childLife: false, anesthesiologist: false, surgeon: false };
+      orTransportChoice = null;
+      orInductionChoice = null;
+      orMaskScent = 'Bubblegum';
+      orInductionCount = 0;
+      orWokeUp = false;
+      orFamilyJoined = false;
+
+      enterORPreopStep();
+      if (typeof updateResponsiveLayout === 'function') updateResponsiveLayout();
+    }
+
+    function enterORPreopStep() {
+      clearORAnesthesiaTimers();
+      orCurrentStep = 'preop-intro';
+      orVitalsDone = false;
+      orHistoryDone = false;
+      hideAllORScenes();
+      syncORScrubBar(0);
+      setORBackdrop('assets/PreOpRoomBG.png');
+
+      const vitalsHotspot = document.getElementById('orVitalsHotspot');
+      const clipboardHotspot = document.getElementById('orClipboardHotspot');
+      const vitalsModal = document.getElementById('orVitalsModal');
+      const historyCallout = document.getElementById('orHistoryCallout');
+      const nextBtn = document.getElementById('orPreopNextBtn');
+
+      if (vitalsHotspot) vitalsHotspot.classList.remove('completed');
+      if (clipboardHotspot) clipboardHotspot.classList.remove('completed');
+      if (vitalsModal) vitalsModal.style.display = 'none';
+      if (historyCallout) historyCallout.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+
+      const scene = document.getElementById('orPreopScene');
+      if (scene) {
+        scene.classList.add('active', 'intro-waiting');
+      }
+      setORPrompt("Welcome to the Pre-Op room! This is where we get ready before an operation!", true);
+      orStepTimer = setTimeout(advanceORPreopIntro, 2800);
+    }
+
+    function advanceORPreopIntro() {
+      if (orCurrentStep !== 'preop-intro') return;
+      clearORAnesthesiaTimers();
+      orCurrentStep = 'preop';
+      const scene = document.getElementById('orPreopScene');
+      if (scene) scene.classList.remove('intro-waiting');
+      setORPrompt("Tap on the clipboard to review health history with your nurse, or tap on the vitals machine to check how your body is doing!", true);
+    }
+
+    function isAnyORPreopModalOpen() {
+      return ['orHistoryCallout', 'orVitalsModal'].some((id) => {
+        const el = document.getElementById(id);
+        return el && el.style.display !== 'none';
+      });
+    }
+
+    function updateORPreopStatus() {
+      const modalOpen = isAnyORPreopModalOpen();
+      const nextBtn = document.getElementById('orPreopNextBtn');
+      const doneCount = (orVitalsDone ? 1 : 0) + (orHistoryDone ? 1 : 0);
+
+      if (doneCount < 2) {
+        if (nextBtn) nextBtn.style.display = 'none';
+        if (modalOpen) return;
+        if (orVitalsDone && !orHistoryDone) {
+          setORPrompt("Awesome! Your nurse checked your temperature (98.6\u00B0F), heart rate (92 bpm), and oxygen (99%). Now tap on the clipboard to review health history with your nurse!");
+        } else if (orHistoryDone && !orVitalsDone) {
+          setORPrompt("Health history reviewed! Now tap on the vitals machine to check how your body is doing!");
+        }
+      } else {
+        if (modalOpen) {
+          if (nextBtn) nextBtn.style.display = 'none';
+          return;
+        }
+        if (nextBtn) nextBtn.style.display = 'inline-flex';
+        if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+        setORPrompt("Awesome! Vitals look great and your health history is all checked in. Tap 'Meet Your Care Team' to continue!");
+      }
+    }
+
+    function openORPreopModal(modalId, hotspotId, promptText, wasDone) {
+      if (orCurrentStep === 'preop-intro') advanceORPreopIntro();
+      const hotspot = document.getElementById(hotspotId);
+      const modal = document.getElementById(modalId);
+      if (hotspot) hotspot.classList.add('completed');
+      if (modal) modal.style.display = 'flex';
+      if (wasDone) {
+        if (typeof playClickSound === 'function') playClickSound();
+      } else if (typeof playSparkleSound === 'function') {
+        playSparkleSound();
+      }
+      setORPrompt(promptText, true);
+      const nextBtn = document.getElementById('orPreopNextBtn');
+      if (nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function closeORPreopModal(modalId, e) {
+      if (e) e.stopPropagation();
+      const modal = document.getElementById(modalId);
+      if (modal) modal.style.display = 'none';
+      if (modalId === 'orVitalsModal') stopORVitalsMonitorAnimation();
+      if (typeof playClickSound === 'function') playClickSound();
+      updateORPreopStatus();
+    }
+
+    function tapORVitalsCheck() {
+      const wasDone = orVitalsDone;
+      orVitalsDone = true;
+      openORPreopModal(
+        'orVitalsModal',
+        'orVitalsHotspot',
+        "Check out your vitals! Your nurse checked your heart rate, oxygen, and temperature—tap the X when you're ready to close!",
+        wasDone
+      );
+      startORVitalsMonitorAnimation();
+    }
+
+    function tapORHistoryCheck() {
+      const wasDone = orHistoryDone;
+      orHistoryDone = true;
+      openORPreopModal(
+        'orHistoryCallout',
+        'orClipboardHotspot',
+        "Review your health history with your nurse, then tap the X to close the clipboard!",
+        wasDone
+      );
+    }
+
+    function enterORTeamStep() {
+      clearORAnesthesiaTimers();
+      orCurrentStep = 'team';
+      orMetTeam = { childLife: false, anesthesiologist: false, surgeon: false };
+      hideAllORScenes();
+      syncORScrubBar(1);
+      setORBackdrop('assets/PreOpRoomBG.png');
+
+      ['orTeamBtnChildLife', 'orTeamBtnAnesth', 'orTeamBtnSurgeon'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.remove('completed', 'selected');
+      });
+
+      const nextBtn = document.getElementById('orTeamNextBtn');
+      if (nextBtn) nextBtn.style.display = 'none';
+
+      const scene = document.getElementById('orTeamScene');
+      if (scene) scene.classList.add('active');
+      setORPrompt('Meet your care team in the Pre-Op room! Tap each person to learn what they do.', true);
+    }
+
+    function talkToORTeamMember(member) {
+      const btnMap = {
+        childLife: 'orTeamBtnChildLife',
+        anesthesiologist: 'orTeamBtnAnesth',
+        surgeon: 'orTeamBtnSurgeon'
+      };
+      const btnId = btnMap[member];
+      if (!btnId) return;
+      const wasMet = orMetTeam[member];
+      orMetTeam[member] = true;
+
+      Object.values(btnMap).forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove('selected');
+      });
+      const activeBtn = document.getElementById(btnId);
+      if (activeBtn) {
+        activeBtn.classList.add('completed', 'selected');
+      }
+
+      setORPrompt(OR_TEAM_MESSAGES[member] || '', true);
+
+      const metCount = Object.values(orMetTeam).filter(Boolean).length;
+      const nextBtn = document.getElementById('orTeamNextBtn');
+      if (metCount === 3) {
+        if (nextBtn) nextBtn.style.display = 'inline-flex';
+        if (!wasMet && typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+      } else if (typeof playClickSound === 'function') {
+        playClickSound();
+      }
+    }
+
+    function enterORTransportStep() {
+      clearORAnesthesiaTimers();
+      orCurrentStep = 'transport';
+      orTransportChoice = null;
+      hideAllORScenes();
+      syncORScrubBar(2);
+      setORBackdrop('assets/PreOpRoomBG.png');
+
+      const choiceRow = document.getElementById('orTransportChoiceRow');
+      const track = document.getElementById('orHallwayTrack');
+      const traveler = document.getElementById('orTraveler');
+      const startBtn = document.getElementById('orStartTravelBtn');
+      const modeLabel = document.getElementById('orTransportModeLabel');
+      if (choiceRow) choiceRow.style.display = 'grid';
+      if (track) track.style.display = 'none';
+      if (traveler) { traveler.classList.remove('arrived'); traveler.innerHTML = ''; }
+      if (startBtn) { startBtn.style.display = 'none'; startBtn.disabled = false; }
+      if (modeLabel) modeLabel.textContent = 'Choose how to travel';
+
+      const scene = document.getElementById('orTransportScene');
+      if (scene) scene.classList.add('active');
+      setORPrompt('Time to go to the Operating Room! Would you like to walk or ride on a bed?');
+    }
+
+    function handleORTransportChoice(mode) {
+      orTransportChoice = mode === 'bed' ? 'bed' : 'walk';
+      if (typeof playClickSound === 'function') playClickSound();
+
+      const choiceRow = document.getElementById('orTransportChoiceRow');
+      const track = document.getElementById('orHallwayTrack');
+      const traveler = document.getElementById('orTraveler');
+      const startBtn = document.getElementById('orStartTravelBtn');
+      const modeLabel = document.getElementById('orTransportModeLabel');
+
+      if (choiceRow) choiceRow.style.display = 'none';
+      if (track) track.style.display = 'block';
+      if (modeLabel) modeLabel.textContent = orTransportChoice === 'bed' ? 'Riding on a Bed' : 'Walking to the OR';
+
+      if (traveler) {
+        traveler.classList.remove('arrived');
+        traveler.innerHTML = orTransportChoice === 'bed'
+          ? '<img src="assets/Full Bed with Girl.png" alt="Riding on Hospital Bed" style="height: 112px; width: auto; transform: rotate(90deg); filter: drop-shadow(0 6px 10px rgba(15,23,42,0.2));" decoding="async" />'
+          : '<img src="assets/Character_YoungerGirl_Solo.png" alt="Walking Patient" style="height: 116px; width: auto; filter: drop-shadow(0 6px 10px rgba(15,23,42,0.2));" decoding="async" />';
+      }
+      if (startBtn) {
+        startBtn.textContent = orTransportChoice === 'bed' ? 'Roll Bed Into the OR!' : 'Walk Into the OR!';
+        startBtn.style.display = 'inline-flex';
+        startBtn.disabled = false;
+      }
+      setORPrompt(orTransportChoice === 'bed'
+        ? 'All tucked in! Tap to roll on your cozy bed down the hall to the Operating Room.'
+        : 'Ready to walk! Tap to walk down the hall into the Operating Room.');
+    }
+
+    function startORTransportJourney() {
+      const traveler = document.getElementById('orTraveler');
+      const startBtn = document.getElementById('orStartTravelBtn');
+      if (startBtn) startBtn.disabled = true;
+      if (typeof playSparkleSound === 'function') playSparkleSound();
+      if (traveler) {
+        requestAnimationFrame(() => traveler.classList.add('arrived'));
+      }
+      orStepTimer = setTimeout(enterORInductionStep, 1700);
+    }
+
+    function enterORInductionStep() {
+      clearORAnesthesiaTimers();
+      orCurrentStep = 'induction';
+      orInductionChoice = null;
+      orInductionCount = 0;
+      hideAllORScenes();
+      syncORScrubBar(3);
+      setORBackdrop('assets/GalleryWallOperatingRoom.png');
+
+      const choiceRow = document.getElementById('orInductionChoiceRow');
+      const maskPanel = document.getElementById('orMaskSubPanel');
+      const ivPanel = document.getElementById('orIVSubPanel');
+      const methodLabel = document.getElementById('orInductionMethodLabel');
+      const veil = document.getElementById('orSleepVeil');
+      if (choiceRow) choiceRow.style.display = 'grid';
+      if (maskPanel) maskPanel.style.display = 'none';
+      if (ivPanel) ivPanel.style.display = 'none';
+      if (methodLabel) methodLabel.textContent = 'Pick Mask or IV';
+      if (veil) veil.classList.remove('visible');
+
+      const scene = document.getElementById('orInductionScene');
+      if (scene) scene.classList.add('active');
+      setORPrompt("You're in the Operating Room! Choose how you'll go to sleep for surgery: breathe with the mask or get sleepy medicine in an IV.");
+    }
+
+    function handleORInductionChoice(method) {
+      orInductionChoice = method === 'iv' ? 'iv' : 'mask';
+      orInductionCount = 0;
+      if (typeof playClickSound === 'function') playClickSound();
+
+      const choiceRow = document.getElementById('orInductionChoiceRow');
+      const maskPanel = document.getElementById('orMaskSubPanel');
+      const ivPanel = document.getElementById('orIVSubPanel');
+      const methodLabel = document.getElementById('orInductionMethodLabel');
+      if (choiceRow) choiceRow.style.display = 'none';
+
+      if (orInductionChoice === 'mask') {
+        if (methodLabel) methodLabel.textContent = 'Mask Induction';
+        if (maskPanel) maskPanel.style.display = 'flex';
+        document.querySelectorAll('#orMaskBreathDots .or-progress-pip').forEach((p) => p.classList.remove('filled'));
+        const btn = document.getElementById('orMaskBreathBtn');
+        if (btn) { btn.disabled = false; btn.textContent = 'Take Calm Breath (1 of 3)'; }
+        setORPrompt('Pick your favorite mask scent and take 3 slow, calm breaths to float off to sleep!');
+      } else {
+        if (methodLabel) methodLabel.textContent = 'IV Induction';
+        if (ivPanel) ivPanel.style.display = 'flex';
+        document.querySelectorAll('#orIVDropDots .or-progress-pip').forEach((p) => p.classList.remove('filled'));
+        const btn = document.getElementById('orIVDropBtn');
+        if (btn) { btn.disabled = false; btn.textContent = 'Send Sleepy Medicine (1 of 3)'; }
+        setORPrompt('Tap 3 times to send gentle sleepy medicine through your IV so you drift comfortably off to sleep!');
+      }
+    }
+
+    function pickORMaskScent(btn, scent) {
+      orMaskScent = scent;
+      document.querySelectorAll('.or-scent-pill').forEach((p) => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (typeof playClickSound === 'function') playClickSound();
+      setORPrompt(`Yum, ${scent}! Now take 3 calm breaths into your mask.`);
+    }
+
+    function takeORMaskBreath() {
+      if (orInductionCount >= 3) return;
+      orInductionCount += 1;
+      const maskImg = document.getElementById('orMaskPropImg');
+      const dots = document.querySelectorAll('#orMaskBreathDots .or-progress-pip');
+      const btn = document.getElementById('orMaskBreathBtn');
+
+      if (dots[orInductionCount - 1]) dots[orInductionCount - 1].classList.add('filled');
+      if (maskImg) {
+        maskImg.classList.add('breathing');
+        setTimeout(() => maskImg.classList.remove('breathing'), 420);
+      }
+      if (typeof playSparkleSound === 'function') playSparkleSound();
+
+      if (orInductionCount < 3) {
+        if (btn) btn.textContent = `Take Calm Breath (${orInductionCount + 1} of 3)`;
+      } else {
+        if (btn) { btn.disabled = true; btn.textContent = 'Fast Asleep!'; }
+        triggerORSleepTransition();
+      }
+    }
+
+    function giveORIVSleepDrop() {
+      if (orInductionCount >= 3) return;
+      orInductionCount += 1;
+      const ivImg = document.getElementById('orIVPropImg');
+      const dots = document.querySelectorAll('#orIVDropDots .or-progress-pip');
+      const btn = document.getElementById('orIVDropBtn');
+
+      if (dots[orInductionCount - 1]) dots[orInductionCount - 1].classList.add('filled');
+      if (ivImg) {
+        ivImg.classList.add('breathing');
+        setTimeout(() => ivImg.classList.remove('breathing'), 420);
+      }
+      if (typeof playSparkleSound === 'function') playSparkleSound();
+
+      if (orInductionCount < 3) {
+        if (btn) btn.textContent = `Send Sleepy Medicine (${orInductionCount + 1} of 3)`;
+      } else {
+        if (btn) { btn.disabled = true; btn.textContent = 'Fast Asleep!'; }
+        triggerORSleepTransition();
+      }
+    }
+
+    function triggerORSleepTransition() {
+      const veil = document.getElementById('orSleepVeil');
+      if (veil) veil.classList.add('visible');
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+      setORPrompt('Sweet dreams! You are fast asleep while your surgical team takes wonderful care of you.');
+      orStepTimer = setTimeout(enterORRecoveryStep, 2100);
+    }
+
+    function enterORRecoveryStep() {
+      clearORAnesthesiaTimers();
+      orCurrentStep = 'recovery';
+      orWokeUp = false;
+      orFamilyJoined = false;
+      hideAllORScenes();
+      syncORScrubBar(4);
+      setORBackdrop('assets/GalleryRoomSedation.png');
+
+      const title = document.getElementById('orRecoveryTitle');
+      const desc = document.getElementById('orRecoveryDesc');
+      const familyBanner = document.getElementById('orFamilyBanner');
+      const wakeBtn = document.getElementById('orWakeUpBtn');
+      const familyBtn = document.getElementById('orInviteFamilyBtn');
+      if (title) title.textContent = 'Surgery Is All Finished!';
+      if (desc) desc.textContent = "You're waking up slowly in the cozy recovery room under a warm blanket. Tap below to stretch and open your eyes!";
+      if (familyBanner) familyBanner.style.display = 'none';
+      if (wakeBtn) { wakeBtn.style.display = 'inline-flex'; wakeBtn.disabled = false; }
+      if (familyBtn) { familyBtn.style.display = 'none'; familyBtn.disabled = false; }
+
+      const scene = document.getElementById('orRecoveryScene');
+      if (scene) scene.classList.add('active');
+      setORPrompt('Now you wake up safely in the recovery room! Tap to wake up and bring your family in to join you.');
+    }
+
+    function wakeUpInORRecovery() {
+      if (orWokeUp) return;
+      orWokeUp = true;
+      const title = document.getElementById('orRecoveryTitle');
+      const desc = document.getElementById('orRecoveryDesc');
+      const wakeBtn = document.getElementById('orWakeUpBtn');
+      const familyBtn = document.getElementById('orInviteFamilyBtn');
+      if (typeof playSparkleSound === 'function') playSparkleSound();
+      if (title) title.textContent = 'Good Morning! You Did Amazing!';
+      if (desc) desc.textContent = 'Your nurse is right beside you, and your family is waiting right outside to see you!';
+      if (wakeBtn) wakeBtn.style.display = 'none';
+      if (familyBtn) familyBtn.style.display = 'inline-flex';
+      setORPrompt("You're awake in the recovery room! Tap to invite your family in to join you.");
+    }
+
+    function inviteFamilyToORRecovery() {
+      if (orFamilyJoined) return;
+      orFamilyJoined = true;
+      const familyBanner = document.getElementById('orFamilyBanner');
+      const familyBtn = document.getElementById('orInviteFamilyBtn');
+      if (familyBanner) familyBanner.style.display = 'flex';
+      if (familyBtn) familyBtn.disabled = true;
+      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
+      setORPrompt('Yay! Your family joined you in the recovery room!');
+      orStepTimer = setTimeout(enterORDoneStep, 1800);
+    }
+
+    function enterORDoneStep() {
+      clearORAnesthesiaTimers();
+      orCurrentStep = 'done';
+      syncORScrubBar(5);
+      showORFinalVictory();
+    }
+
+    function showORFinalVictory() {
+      if (typeof playYouDidItSound === 'function') playYouDidItSound();
+      const overlay = document.getElementById('orFinalVictoryOverlay');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        requestAnimationFrame(() => overlay.classList.add('visible'));
+      }
+      stopORAnesthesiaConfetti();
+      if (typeof launchStandardConfettiBurst === 'function') {
+        launchStandardConfettiBurst('orConfettiCanvas', (id) => { orConfettiAnimId = id; });
+      }
+    }
+
+    function jumpToORSection(idx) {
+      const clamped = Math.max(0, Math.min(5, idx));
+      clearORAnesthesiaTimers();
+      stopORAnesthesiaConfetti();
+      if (clamped === 0) enterORPreopStep();
+      else if (clamped === 1) enterORTeamStep();
+      else if (clamped === 2) enterORTransportStep();
+      else if (clamped === 3) enterORInductionStep();
+      else if (clamped === 4) enterORRecoveryStep();
+      else if (clamped === 5) enterORDoneStep();
+    }
+
+    function startDragORScrubBar(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const bar = document.getElementById('orAnesthesiaScrubBar');
+      const track = document.getElementById('orAnesthesiaScrubTrack');
+      if (!bar || !track) return;
+      bar.classList.add('dragging');
+      let targetIdx = 0;
+      const updateScrub = (clientX) => {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        targetIdx = Math.round(ratio * 5);
+        syncORScrubBar(targetIdx, ratio * 100);
+      };
+      updateScrub(e.clientX);
+      const onMove = (ev) => updateScrub(ev.clientX);
+      const onUp = () => {
+        bar.classList.remove('dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        jumpToORSection(targetIdx);
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function finishORToProcedures() {
+      stopORAnesthesiaConfetti();
+      clearORAnesthesiaTimers();
+      const overlay = document.getElementById('orFinalVictoryOverlay');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+      }
+      goToPreparations();
+    }
+
+    function restartORFromVictory() {
+      stopORAnesthesiaConfetti();
+      initORAnesthesia();
     }
 
     function initAppIntro() {

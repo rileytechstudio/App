@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1280" width="1024" height="1280">
+  <defs>
+    <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6ad88"/>
+      <stop offset="100%" stop-color="#caa07a"/>
+    </linearGradient>
+    <linearGradient id="clipGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cedbe6"/>
+      <stop offset="100%" stop-color="#b4c4d2"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#845c3c" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+  <!-- Wooden Clipboard Backing -->
+  <g id="clipboard-board">
+    <rect x="112" y="168" width="800" height="1020" rx="64" fill="#a87b56"/>
+    <rect x="112" y="152" width="800" height="1020" rx="64" fill="url(#boardGrad)"/>
+  </g>
+
+  <!-- Paper Sheet -->
+  <g id="clipboard-paper" filter="url(#softShadow)">
+    <rect x="176" y="232" width="672" height="864" rx="24" fill="#f9f9ef"/>
+  </g>
+
+  <!-- Pastel Metal Clip -->
+  <g id="clipboard-clip">
+    <path d="M468 96 H556 A44 44 0 0 1 600 140 V192 H424 V140 A44 44 0 0 1 468 96 Z M486 128 V152 H538 V128 A14 14 0 0 0 524 114 H500 A14 14 0 0 0 486 128 Z" fill="#cedbe6" fill-rule="evenodd"/>
+    <rect x="336" y="174" width="352" height="96" rx="24" fill="#98a8b6"/>
+    <rect x="336" y="168" width="352" height="92" rx="24" fill="url(#clipGrad)"/>
+    <circle cx="387" cy="215" r="9" fill="#9aaab8"/>
+    <circle cx="637" cy="215" r="9" fill="#9aaab8"/>
+  </g>
+
+  <!-- Medical Cross -->
+  <g id="medical-cross" fill="#7eb8ae">
+    <rect x="486" y="336" width="52" height="112" rx="14"/>
+    <rect x="456" y="366" width="112" height="52" rx="14"/>
+  </g>
+
+  <!-- Checklist Rows -->
+  <g id="checklist-rows">
+    <rect x="252" y="514" width="52" height="52" rx="12" fill="none" stroke="#b0c0cc" stroke-width="9"/>
+    <rect x="348" y="529" width="390" height="22" rx="11" fill="#a8b9c6"/>
+
+    <rect x="252" y="664" width="52" height="52" rx="12" fill="none" stroke="#b0c0cc" stroke-width="9"/>
+    <rect x="348" y="679" width="365" height="22" rx="11" fill="#a8b9c6"/>
+
+    <rect x="252" y="814" width="52" height="52" rx="12" fill="none" stroke="#b0c0cc" stroke-width="9"/>
+    <rect x="348" y="829" width="395" height="22" rx="11" fill="#a8b9c6"/>
+
+    <rect x="252" y="964" width="52" height="52" rx="12" fill="none" stroke="#b0c0cc" stroke-width="9"/>
+    <rect x="348" y="979" width="310" height="22" rx="11" fill="#a8b9c6"/>
+  </g>
+</svg>

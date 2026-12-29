@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 1024" width="1366" height="1024">
+  <defs>
+    <clipPath id="screenClip">
+      <rect x="236" y="168" width="898" height="574" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Monitor Outer Housing -->
+  <g id="monitor-housing">
+    <rect x="510" y="868" width="346" height="54" rx="26" fill="#ced4de"/>
+    <rect x="154" y="106" width="1058" height="780" rx="62" fill="#d6dae2"/>
+    <rect x="154" y="90" width="1058" height="780" rx="62" fill="#f4f5f7"/>
+    <rect x="170" y="102" width="1026" height="752" rx="52" fill="#fafbfc"/>
+  </g>
+
+  <!-- Recessed Dark Slate Screen -->
+  <g id="monitor-screen">
+    <rect x="226" y="158" width="914" height="590" rx="30" fill="#29303b"/>
+    <rect x="236" y="168" width="898" height="574" rx="24" fill="#3d4654"/>
+    <polygon points="236,168 720,168 420,742 236,742" fill="#ffffff" fill-opacity="0.06" clip-path="url(#screenClip)"/>
+    <rect x="818" y="198" width="4" height="514" rx="2" fill="#525e6e" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Waveforms -->
+  <g id="vitals-waveforms" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <polyline stroke="#7ecba1" points="266,286 312,286 326,268 340,286 360,286 370,298 384,212 398,322 410,286 438,286 454,272 470,286 506,286 520,268 534,286 554,286 564,298 578,212 592,322 604,286 632,286 648,272 664,286 700,286 714,268 728,286 748,286 758,298 772,212 786,322 796,286"/>
+    <polyline stroke="#88c6d6" points="266,456 312,456 326,438 340,456 360,456 370,468 384,386 398,490 410,456 438,456 454,442 470,456 506,456 520,438 534,456 554,456 564,468 578,386 592,490 604,456 632,456 648,442 664,456 700,456 714,438 728,456 748,456 758,468 772,386 786,490 796,456"/>
+    <polyline stroke="#d5948c" points="266,628 308,628 324,608 342,560 358,558 378,616 396,602 416,628 478,628 496,608 514,560 530,558 550,616 568,602 588,628 650,628 668,608 686,560 702,558 722,616 740,602 760,628 796,628"/>
+  </g>
+
+  <!-- Readout Slots -->
+  <g id="readout-slots">
+    <rect x="854" y="202" width="240" height="140" rx="18" fill="#303844"/>
+    <path d="M872 202 H1076 A18 18 0 0 1 1094 220 V250 H854 V220 A18 18 0 0 1 872 202 Z" fill="#7ecba1"/>
+
+    <rect x="854" y="378" width="240" height="140" rx="18" fill="#303844"/>
+    <path d="M872 378 H1076 A18 18 0 0 1 1094 396 V426 H854 V396 A18 18 0 0 1 872 378 Z" fill="#88c6d6"/>
+
+    <rect x="854" y="554" width="240" height="140" rx="18" fill="#303844"/>
+    <path d="M872 554 H1076 A18 18 0 0 1 1094 572 V602 H854 V572 A18 18 0 0 1 872 554 Z" fill="#d5948c"/>
+  </g>
+
+  <!-- Bottom Bezel Controls -->
+  <g id="bezel-controls">
+    <rect x="252" y="790" width="62" height="32" rx="16" fill="#a6ce98"/>
+    <rect x="468" y="790" width="78" height="34" rx="17" fill="#b7afc9"/>
+    <rect x="568" y="790" width="78" height="34" rx="17" fill="#b2aea2"/>
+    <rect x="668" y="790" width="78" height="34" rx="17" fill="#9ec2be"/>
+    <rect x="768" y="790" width="78" height="34" rx="17" fill="#aabed3"/>
+    <circle cx="1066" cy="808" r="42" fill="#96a4b2"/>
+    <circle cx="1066" cy="802" r="42" fill="#b6c3d0"/>
+    <circle cx="1066" cy="802" r="30" fill="#d0dae4"/>
+  </g>
+</svg>
