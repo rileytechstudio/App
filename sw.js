@@ -1,5 +1,5 @@
 // Riley PWA Service Worker
-const CACHE_NAME = 'riley-pwa-v736';
+const CACHE_NAME = 'riley-pwa-v762';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -352,7 +352,16 @@ const PRECACHE_ASSETS = [
   './assets/Isolated_Gallery_Selected.png',
   './assets/Isolated_Gallery_Not_Selected.png?v=5fa08f',
   './assets/Isolated_Gallery_Not_Selected.png',
-  './assets/SedationSuite360.jpg',
+  './assets/ORHallwayBG.png',
+  './assets/ORHallwayBed.png',
+  './assets/ORHallwayBedTurn.png',
+  './assets/ORHallwayBedRear.png',
+  './assets/ORRoomBG.png',
+  './assets/ORMaskIcon.png',
+  './assets/ORIVSmallNeedleIcon.png',
+  './assets/ORBirthdayCake.png',
+  './assets/ORHallwayDoorLeft.png',
+  './assets/ORHallwayDoorRight.png',
   './assets/PurpleBG.png',
   './assets/PuzzleGameBG.png',
   './assets/Purple BG.png',
