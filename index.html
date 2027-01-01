@@ -1973,7 +1973,7 @@
     .mri-still-hud {
       position: absolute;
       top: auto;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       left: 0;
       width: 100%;
       display: flex;
@@ -2527,7 +2527,7 @@
 
     .mri-contrast-label {
       position: absolute;
-      bottom: calc(56px + clamp(10px, 1.8vw, 18px));
+      bottom: calc(78px + clamp(8px, 1.4vw, 14px));
       display: inline-block;
       color: #ffffff;
       font-size: clamp(14px, 1.9vw, 17px);
@@ -2550,7 +2550,7 @@
 
     .mri-contrast-done-btn {
       position: absolute;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 32;
@@ -2635,7 +2635,7 @@
     /* MRI Continue Button (appears at bottom-middle after remote & stress ball) */
     .mri-all-done-btn {
       position: absolute;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) scale(0.92);
       z-index: 60;
@@ -2868,7 +2868,7 @@
     /* Tap hint overlay during welcome */
     .mri-tap-hint {
       position: absolute;
-      bottom: 24px;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
       right: 28px;
       background: rgba(0, 0, 0, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -3829,7 +3829,7 @@
 
     .ng-tube-tap-hint {
       position: absolute;
-      bottom: 68px;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       background: rgba(16, 8, 34, 0.72);
@@ -4750,7 +4750,7 @@
     .ng-tube-whiteboard-modal {
       position: absolute;
       inset: 0;
-      z-index: 45;
+      z-index: 55;
       background: rgba(15, 23, 42, 0.95);
       display: flex;
       align-items: center;
@@ -13400,6 +13400,43 @@
       pointer-events: none;
     }
 
+    .anatomy-muscular-assembly-box {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+    }
+
+    .anatomy-muscle-layer {
+      position: absolute;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transform-origin: 50% 50%;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+      pointer-events: auto;
+    }
+
+    .anatomy-muscle-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .anatomy-muscle-layer.is-selected {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 16px rgba(255, 215, 0, 0.9)) drop-shadow(0 0 24px rgba(255, 235, 59, 0.65));
+      z-index: 35 !important;
+    }
+
+    .anatomy-muscle-layer.is-speaking img {
+      animation: boneSpeakPulse 0.45s ease-in-out;
+    }
+
     .anatomy-skeleton-assembly-box {
       position: absolute;
       inset: 0;
@@ -13453,6 +13490,56 @@
       40% { transform: scale(1.14); }
       75% { transform: scale(1.04); }
       100% { transform: scale(1.06); }
+    }
+
+    .anatomy-exploration-selection-pill {
+      position: absolute;
+      bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 215, 0, 0.78);
+      background: linear-gradient(180deg, rgba(26, 14, 52, 0.94) 0%, rgba(42, 20, 80, 0.98) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 215, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .anatomy-exploration-selection-pill.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .anatomy-exploration-selection-pill:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    .anatomy-selection-pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffd700;
+      box-shadow: 0 0 8px #ffd700;
+      flex-shrink: 0;
+    }
+
+    .anatomy-selection-pill-action {
+      color: #ffd700;
+      font-weight: 800;
     }
 
     /* =========================================================
@@ -14756,6 +14843,47 @@
       animation: signRiseAscent 2.8s cubic-bezier(0.42, 0, 0.15, 1) forwards;
     }
 
+    .anatomy-sign-stage.skipped {
+      transform: translate(-50%, -150%);
+      animation: none !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .anatomy-intro-skip-btn {
+      position: absolute;
+      bottom: calc(max(18px, env(safe-area-inset-bottom, 0px)) + 16px);
+      right: calc(max(18px, env(safe-area-inset-right, 0px)) + 20px);
+      z-index: 40;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 23, 42, 0.55);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: background-color 0.2s ease, opacity 0.25s ease, transform 0.15s ease;
+    }
+
+    .anatomy-intro-skip-btn:hover {
+      background: rgba(15, 23, 42, 0.78);
+    }
+
+    .anatomy-intro-skip-btn:active {
+      transform: scale(0.95);
+    }
+
+    .anatomy-intro-skip-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     @keyframes signLowerDescent {
       0% {
         transform: translate(-50%, -150%);
@@ -15311,7 +15439,7 @@
     .picc-tool-dock {
       position: absolute;
       right: 4%;
-      bottom: 6%;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       z-index: 30;
       display: flex;
       flex-direction: column;
@@ -15363,7 +15491,7 @@
     .picc-step-pill {
       position: absolute;
       left: 4%;
-      bottom: 6%;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
       z-index: 26;
       background: rgba(15, 23, 42, 0.72);
       color: #f8fafc;
@@ -16666,7 +16794,7 @@
 
     .or-iv-open-stage .game-packet-wipe-wrapper {
       left: 17%;
-      top: 12.5%;
+      top: 15.5%;
       width: 17.5%;
       height: 24.5%;
     }
@@ -16676,6 +16804,13 @@
       top: 13%;
       width: 19%;
       height: 24.5%;
+    }
+
+    .or-iv-open-stage .game-iv-wrapper .iv-catheter-img {
+      left: -7.26%;
+      top: 42.69%;
+      width: 101.65%;
+      height: auto;
     }
 
     .or-iv-open-stage .game-tape-wrapper {
@@ -16755,11 +16890,50 @@
       transform: scale(1.15);
     }
 
+    #orPovBlinkOverlay {
+      z-index: 65;
+    }
+
+    #orWakePovOverlay {
+      z-index: 65;
+    }
+
+    #orWakePovOverlay.instant-on,
+    #orWakePovOverlay.instant-on * {
+      transition: none !important;
+    }
+
+    #orWakePovOverlay.heavy-lids .pov-eyelid-top,
+    #orWakePovOverlay.heavy-lids .pov-eyelid-bottom {
+      transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+
+    #orWakePovOverlay.heavy-lids .pov-blink-open-img {
+      transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.8s ease;
+    }
+
+    #orWakePovOverlay.heavy-lids .pov-fade-to-black {
+      transition: opacity 0.95s ease-out;
+    }
+
+    #orRecoveryPanel {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #orRecoveryPanel.wake-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
     .or-sleep-veil {
       position: absolute;
       inset: 0;
-      z-index: 30;
-      background: radial-gradient(circle at center, rgba(99, 102, 241, 0.28), rgba(15, 23, 42, 0.68));
+      z-index: 70;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0.45));
       display: none;
       flex-direction: column;
       align-items: center;
@@ -16767,8 +16941,7 @@
       color: #ffffff;
       text-align: center;
       padding: 24px;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      pointer-events: none;
     }
 
     .or-sleep-veil.visible {
@@ -16776,25 +16949,11 @@
       animation: orFadeSlideIn 0.4s ease;
     }
 
-    .or-family-banner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 16px 22px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%);
-      border: 2px solid #f9a8d4;
-      margin: 12px 0;
-      animation: piccPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .or-scene-layer.active,
       .or-traveler,
       .or-mask-prop,
-      .or-sleep-veil.visible,
-      .or-family-banner {
+      .or-sleep-veil.visible {
         animation: none !important;
         transition: none !important;
       }
@@ -18940,6 +19099,23 @@
                   <span>Tap anywhere to begin</span>
                 </div>
               </div>
+
+              <!-- Bottom Section Scrub Bar -->
+              <div id="mriScrubBar" class="burn-scrub-bar" onpointerdown="startDragMRIScrubBar(event)" onclick="event.stopPropagation()">
+                <div class="burn-scrub-track" id="mriScrubTrack">
+                  <div class="burn-scrub-fill" id="mriScrubFill"></div>
+                  <div class="burn-scrub-thumb" id="mriScrubThumb"></div>
+                  <div class="burn-scrub-dots">
+                    <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToMRISection(0)" aria-label="Explore"><span>Explore</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToMRISection(1)" aria-label="Lights"><span>Lights</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToMRISection(2)" aria-label="Contrast"><span>Contrast</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToMRISection(3)" aria-label="Inside"><span>Inside</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToMRISection(4)" aria-label="Bed"><span>Bed</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToMRISection(5)" aria-label="Freeze"><span>Freeze</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="6" onclick="jumpToMRISection(6)" aria-label="Scan"><span>Scan</span></button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Standard Accessible Bottom Instruction & Prompt Bar (Anatomy Explorer Standard) -->
@@ -19311,6 +19487,23 @@
                     <button class="ng-tube-choice-btn ng-tube-choice-btn-secondary" onclick="restartNGTubeMaze()">
                       <span>Play Again</span>
                     </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Section Scrub Bar -->
+              <div id="ngTubeScrubBar" class="burn-scrub-bar" onpointerdown="startDragNGTubeScrubBar(event)" onclick="event.stopPropagation()">
+                <div class="burn-scrub-track" id="ngTubeScrubTrack">
+                  <div class="burn-scrub-fill" id="ngTubeScrubFill"></div>
+                  <div class="burn-scrub-thumb" id="ngTubeScrubThumb"></div>
+                  <div class="burn-scrub-dots">
+                    <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToNGTubeSection(0)" aria-label="Meds"><span>Meds</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToNGTubeSection(1)" aria-label="Drinks"><span>Drinks</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToNGTubeSection(2)" aria-label="Measure"><span>Measure</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToNGTubeSection(3)" aria-label="Jelly"><span>Jelly</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToNGTubeSection(4)" aria-label="Guide"><span>Guide</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToNGTubeSection(5)" aria-label="Tape"><span>Tape</span></button>
+                    <button type="button" class="burn-scrub-dot" data-step-idx="6" onclick="jumpToNGTubeSection(6)" aria-label="Board"><span>Board</span></button>
                   </div>
                 </div>
               </div>
@@ -20028,6 +20221,24 @@
               </div>
             </div>
 
+            <!-- Bottom Section Scrub Bar -->
+            <div id="portScrubBar" class="burn-scrub-bar" onpointerdown="startDragPortScrubBar(event)" onclick="event.stopPropagation()">
+              <div class="burn-scrub-track" id="portScrubTrack">
+                <div class="burn-scrub-fill" id="portScrubFill"></div>
+                <div class="burn-scrub-thumb" id="portScrubThumb"></div>
+                <div class="burn-scrub-dots">
+                  <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToPortSection(0)" aria-label="Gown"><span>Gown</span></button>
+                  <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToPortSection(1)" aria-label="Cream"><span>Cream</span></button>
+                  <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToPortSection(2)" aria-label="Wait"><span>Wait</span></button>
+                  <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToPortSection(3)" aria-label="Mask"><span>Mask</span></button>
+                  <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToPortSection(4)" aria-label="Clean"><span>Clean</span></button>
+                  <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToPortSection(5)" aria-label="Access"><span>Access</span></button>
+                  <button type="button" class="burn-scrub-dot" data-step-idx="6" onclick="jumpToPortSection(6)" aria-label="Swab"><span>Swab</span></button>
+                  <button type="button" class="burn-scrub-dot" data-step-idx="7" onclick="jumpToPortSection(7)" aria-label="Bandage"><span>Bandage</span></button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -20240,6 +20451,24 @@
                     </div>
                   </div>
                 </div>
+
+                <!-- Bottom Section Scrub Bar -->
+                <div id="piccScrubBar" class="burn-scrub-bar" onpointerdown="startDragPICCScrubBar(event)" onclick="event.stopPropagation()">
+                  <div class="burn-scrub-track" id="piccScrubTrack">
+                    <div class="burn-scrub-fill" id="piccScrubFill"></div>
+                    <div class="burn-scrub-thumb" id="piccScrubThumb"></div>
+                    <div class="burn-scrub-dots">
+                      <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToPICCSection(0)" aria-label="Soap"><span>Soap</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToPICCSection(1)" aria-label="Towels"><span>Towels</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToPICCSection(2)" aria-label="Spray"><span>Spray</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToPICCSection(3)" aria-label="Numb"><span>Numb</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToPICCSection(4)" aria-label="Scan"><span>Scan</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToPICCSection(5)" aria-label="Place"><span>Place</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="6" onclick="jumpToPICCSection(6)" aria-label="Secure"><span>Secure</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="7" onclick="jumpToPICCSection(7)" aria-label="Sock"><span>Sock</span></button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -20363,7 +20592,7 @@
                       <button type="button" class="or-action-card or-choice-mask" onclick="handleORInductionChoice('mask')">
                         <img class="or-choice-hero-img" src="assets/ORMaskIcon.png" alt="Anesthesia Mask" decoding="async" />
                         <div class="or-card-title">Breathe with the Mask</div>
-                        <div class="or-card-desc">Pick a fun scent and take calm breaths into the soft mask to drift off to sleep!</div>
+                        <div class="or-card-desc">Decorate and take calm breaths into the soft mask to drift off to sleep!</div>
                       </button>
 
                       <button type="button" class="or-action-card or-choice-iv" onclick="handleORInductionChoice('iv')">
@@ -20577,7 +20806,7 @@
                       <div id="orIVSleepPulse" class="or-iv-sleep-pulse" aria-hidden="true"></div>
 
                       <!-- Drop Zones -->
-                      <div id="orIVElbowZone" class="elbow-drop-zone" style="display: none;"></div>
+                      <div id="orIVElbowZone" class="elbow-drop-zone"></div>
                       <div id="orIVVeinZone" class="vein-drop-zone" style="display: none;"></div>
                       <div id="orIVTapeZone" class="tape-drop-zone" style="display: none;"></div>
 
@@ -20587,10 +20816,10 @@
                         <div class="band-drag-prompt" id="orIVWipePrompt">Wipe the arm clean!</div>
                       </div>
 
-                      <!-- Step 2: IV Needle & Soft Catheter Straw -->
+                      <!-- Step 2: IV Needle & Soft Catheter Straw with Tube Attachment -->
                       <div id="orIVNeedleWrap" class="game-iv-wrapper" style="display: none;" onpointerdown="startORIVNeedleDrag(event)" onclick="onORIVWrapperClick(event)">
-                        <img id="orIVNeedleImg" class="iv-needle-img" src="assets/GameIVNeedleItem.png" alt="IV Needle" draggable="false" decoding="async" />
-                        <img id="orIVCatheterImg" class="iv-catheter-img" src="assets/GameIVCatheterItem.png" alt="Tiny IV Straw" style="display: none;" draggable="false" decoding="async" />
+                        <img id="orIVNeedleImg" class="iv-needle-img" src="assets/ORIVSmallNeedleItem.png" alt="IV Needle" draggable="false" decoding="async" />
+                        <img id="orIVCatheterImg" class="iv-catheter-img" src="assets/BurnDressing/IVWithTube2.png" alt="Tiny IV Straw with Tube Attachment" style="display: none;" draggable="false" decoding="async" />
                         <div class="band-drag-prompt" id="orIVNeedlePrompt">Guide to the vein!</div>
                       </div>
 
@@ -20602,13 +20831,17 @@
 
                       <!-- Step 4: Send Sleepy Medicine Controls -->
                       <div id="orIVSleepControls" class="or-iv-sleep-controls">
-                        <div class="or-progress-dots" id="orIVDropDots">
-                          <span class="or-progress-pip"></span>
-                          <span class="or-progress-pip"></span>
-                          <span class="or-progress-pip"></span>
-                        </div>
-                        <button type="button" id="orIVDropBtn" class="or-primary-cta" onclick="giveORIVSleepDrop()">Send Sleepy Medicine (1 of 3)</button>
+                        <button type="button" id="orIVDropBtn" class="or-primary-cta" onclick="giveORIVSleepDrop()">Send Sleepy Medicine</button>
                       </div>
+                    </div>
+
+                    <!-- POV Eyes Closing Animation Overlay (Recycled from Original Prep) -->
+                    <div class="pov-blink-overlay" id="orPovBlinkOverlay" aria-hidden="true">
+                      <img class="pov-blink-open-img" src="assets/Blink Open.png" alt="" draggable="false" decoding="async" />
+                      <div class="pov-eyelid-curtain pov-eyelid-top" aria-hidden="true"></div>
+                      <div class="pov-eyelid-curtain pov-eyelid-bottom" aria-hidden="true"></div>
+                      <img class="pov-blink-closed-img" src="assets/Blink Closed.png" alt="" draggable="false" decoding="async" />
+                      <div class="pov-fade-to-black" aria-hidden="true"></div>
                     </div>
 
                     <!-- Gentle Falling Asleep Veil -->
@@ -20622,29 +20855,22 @@
 
                 <!-- Step 5: Wake Up in Recovery Room & Family Joins You -->
                 <div id="orRecoveryScene" class="or-scene-layer">
-                  <div class="or-glass-panel" style="max-width: 680px; text-align: center;">
-                    <span class="or-badge green">Recovery Room &bull; All Done!</span>
-                    <h3 id="orRecoveryTitle" style="margin: 12px 0 8px; font-size: 24px; font-weight: 800; color: #0f172a;">Surgery Is All Finished!</h3>
-                    <p id="orRecoveryDesc" style="margin: 0 0 16px; font-size: 15.5px; font-weight: 600; color: #475569; line-height: 1.45;">
-                      You're waking up slowly in the cozy recovery room under a warm blanket. Tap below to stretch and open your eyes!
+                  <div class="pov-blink-overlay" id="orWakePovOverlay" aria-hidden="true">
+                    <img class="pov-blink-open-img" src="assets/Blink Open.png" alt="" draggable="false" decoding="async" />
+                    <div class="pov-eyelid-curtain pov-eyelid-top" aria-hidden="true"></div>
+                    <div class="pov-eyelid-curtain pov-eyelid-bottom" aria-hidden="true"></div>
+                    <img class="pov-blink-closed-img" src="assets/Blink Closed.png" alt="" draggable="false" decoding="async" />
+                    <div class="pov-fade-to-black" aria-hidden="true"></div>
+                  </div>
+
+                  <div id="orRecoveryPanel" class="or-glass-panel" style="max-width: 680px; text-align: center;">
+                    <h3 id="orRecoveryTitle" style="margin: 4px 0 12px; font-size: 26px; font-weight: 800; color: #0f172a;">You're Awake!</h3>
+                    <p id="orRecoveryDesc" style="margin: 0 0 20px; font-size: 15.5px; font-weight: 600; color: #475569; line-height: 1.52;">
+                      Right after waking up, you might feel a little weird or not quite like yourself &mdash; maybe groggy, disoriented, sleepy, or dizzy. Don't worry, because that is only temporary, which means it only lasts for a little bit. You will feel like yourself again in the next few hours!
                     </p>
 
-                    <div id="orFamilyBanner" class="or-family-banner" style="display: none;">
-                      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                      </svg>
-                      <div style="text-align: left;">
-                        <div style="font-size: 18px; font-weight: 800; color: #831843;">Your Family Is Here!</div>
-                        <div style="font-size: 14px; font-weight: 600; color: #9d174d;">They came right in to hold your hand and celebrate with you!</div>
-                      </div>
-                    </div>
-
                     <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                      <button type="button" id="orWakeUpBtn" class="or-primary-cta" onclick="wakeUpInORRecovery()">Wake Up &amp; Stretch!</button>
-                      <button type="button" id="orInviteFamilyBtn" class="or-primary-cta" onclick="inviteFamilyToORRecovery()" style="display: none;">Invite Family In! &#10084;&#65039;</button>
+                      <button type="button" id="orFinishPrepBtn" class="or-primary-cta" onclick="enterORDoneStep()">Finish</button>
                     </div>
                   </div>
                 </div>
@@ -20654,7 +20880,7 @@
                   <canvas id="orConfettiCanvas" class="game-confetti-canvas"></canvas>
                   <div class="success-content">
                     <img class="game-you-did-it-img" src="assets/GameYouDidIt.png" alt="You Did It!" draggable="false" loading="lazy" decoding="async" />
-                    <p style="color: #ffffff; font-size: 17px; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.45); max-width: 480px; margin: 10px auto 0;">You met your care team, went safely to sleep in the OR, and woke right back up with your family!</p>
+                    <p style="color: #ffffff; font-size: 17px; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.45); max-width: 480px; margin: 10px auto 0;">You met your care team, went safely to sleep in the OR, and woke right back up in recovery!</p>
                     <div style="display: flex; gap: 14px; justify-content: center; margin-top: 18px;">
                       <button type="button" class="ng-tube-choice-btn ng-tube-btn-yes" onclick="finishORToProcedures()" style="padding: 10px 24px; font-size: 16px; border-radius: 24px;">Finished</button>
                       <button type="button" class="game-btn-replay" onclick="restartORFromVictory()" style="margin: 0; padding: 10px 24px; font-size: 16px; border-radius: 24px;">Play Again</button>
@@ -20855,6 +21081,24 @@
                     <div style="display: flex; gap: 14px; justify-content: center; margin-top: 18px;">
                       <button class="ng-tube-choice-btn ng-tube-btn-yes" onclick="goToPreparations()" style="padding: 10px 24px; font-size: 16px; border-radius: 24px;">Finished</button>
                       <button class="game-btn-replay" onclick="resetGame()" style="margin: 0; padding: 10px 24px; font-size: 16px; border-radius: 24px;">Play Again</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Section Scrub Bar -->
+                <div id="ivScrubBar" class="burn-scrub-bar" onpointerdown="startDragIVScrubBar(event)" onclick="event.stopPropagation()">
+                  <div class="burn-scrub-track" id="ivScrubTrack">
+                    <div class="burn-scrub-fill" id="ivScrubFill"></div>
+                    <div class="burn-scrub-thumb" id="ivScrubThumb"></div>
+                    <div class="burn-scrub-dots">
+                      <button type="button" class="burn-scrub-dot active" data-step-idx="0" onclick="jumpToIVSection(0)" aria-label="Cream"><span>Cream</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="1" onclick="jumpToIVSection(1)" aria-label="Bandage"><span>Bandage</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="2" onclick="jumpToIVSection(2)" aria-label="Peel"><span>Peel</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="3" onclick="jumpToIVSection(3)" aria-label="Wash"><span>Wash</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="4" onclick="jumpToIVSection(4)" aria-label="Band"><span>Band</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="5" onclick="jumpToIVSection(5)" aria-label="Clean"><span>Clean</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="6" onclick="jumpToIVSection(6)" aria-label="IV"><span>IV</span></button>
+                      <button type="button" class="burn-scrub-dot" data-step-idx="7" onclick="jumpToIVSection(7)" aria-label="Tape"><span>Tape</span></button>
                     </div>
                   </div>
                 </div>
@@ -21446,7 +21690,7 @@
 
                     <!-- Assembled Muscular Layer (Revealed through magnifying glass lens when Muscular System is active) -->
                     <div class="anatomy-exploration-muscular-container" id="anatomyExplorationMuscularContainer" aria-hidden="true">
-                      <img class="anatomy-exploration-muscular-img" id="anatomyExplorationMuscularImg" src="assets/Muscular_YoungerBoy.png" alt="Muscular System" loading="lazy" decoding="async" />
+                      <div class="anatomy-muscular-assembly-box" id="anatomyMuscularAssemblyBox"></div>
                     </div>
 
                     <!-- Assembled Nervous Layer (Revealed through magnifying glass lens when Nervous System is active) -->
@@ -21509,6 +21753,13 @@
                       <div class="anatomy-skintone-swatch" id="anatomySkinToneSwatch"></div>
                     </div>
                   </div>
+
+                  <!-- Floating Selection Pill for Easy 2nd-Tap Studio Launch -->
+                  <button type="button" class="anatomy-exploration-selection-pill" id="anatomyExplorationSelectionPill" onclick="handleExplorationSelectionPillTap()" aria-label="Open selected anatomy studio">
+                    <span class="anatomy-selection-pill-dot" aria-hidden="true"></span>
+                    <span id="anatomyExplorationSelectionPillText">Tap to draw!</span>
+                    <span class="anatomy-selection-pill-action">Draw →</span>
+                  </button>
                 </div>
               </div>
 
@@ -21693,6 +21944,9 @@
                 </div>
 
               </div>
+
+              <!-- Skip Intro Button -->
+              <button type="button" id="anatomyIntroSkipBtn" class="anatomy-intro-skip-btn" onclick="skipAnatomyIntro()" aria-label="Skip intro">Skip</button>
 
             </div>
 
@@ -23227,7 +23481,10 @@
 
       // 1. Reset all state: unlit bulbs, remove animation classes
       curtains.classList.remove('parting', 'cleared');
-      stage.classList.remove('lowering', 'at-center', 'rising-up', 'marquee-chasing');
+      stage.classList.remove('lowering', 'at-center', 'rising-up', 'marquee-chasing', 'skipped');
+
+      const skipBtn = document.getElementById('anatomyIntroSkipBtn');
+      if (skipBtn) skipBtn.classList.remove('hidden');
 
       selectedAnatomyCharacter = null;
       isAnatomyCharacterConfirmed = false;
@@ -23366,6 +23623,8 @@
               if (vigDone) {
                 vigDone.classList.add('cleared');
               }
+              const sb = document.getElementById('anatomyIntroSkipBtn');
+              if (sb) sb.classList.add('hidden');
             }, 3250);
             anatomyBulbTimers.push(tCleared);
 
@@ -23394,6 +23653,42 @@
         }, (i % 6) * 50);
         anatomyBulbTimers.push(t);
       });
+    }
+
+    function skipAnatomyIntro() {
+      clearAnatomyTimers();
+
+      const stage = document.getElementById('anatomySignStage');
+      const curtains = document.getElementById('anatomyCurtainsStage');
+      const vig = document.getElementById('anatomyAmbientVignette');
+      const pb = document.getElementById('anatomyBottomPromptBar');
+      const hb = document.getElementById('anatomyHitboxContainer');
+      const sb = document.getElementById('anatomyIntroSkipBtn');
+
+      if (stage) {
+        stage.classList.remove('lowering', 'at-center', 'rising-up', 'marquee-chasing');
+        stage.classList.add('skipped');
+      }
+      if (curtains) {
+        curtains.classList.remove('parting');
+        curtains.classList.add('cleared');
+      }
+      if (vig) {
+        vig.classList.add('fade-out', 'cleared');
+      }
+      if (pb) {
+        pb.classList.add('visible');
+      }
+      if (hb) {
+        hb.classList.add('ready');
+      }
+      if (sb) {
+        sb.classList.add('hidden');
+      }
+
+      if (isHapticsEnabled) {
+        triggerHapticFeedback(12);
+      }
     }
 
     // =========================================================
@@ -23447,6 +23742,8 @@
       isAnatomyCharacterConfirmed = false;
 
       const charInfo = ANATOMY_CHARACTERS[charId];
+      const skipBtn = document.getElementById('anatomyIntroSkipBtn');
+      if (skipBtn) skipBtn.classList.add('hidden');
 
       if (stageFrame) {
         stageFrame.classList.add('has-selection');
@@ -23525,24 +23822,71 @@
 
     let selectedOrganId = null;
 
+    const ORGAN_CHAR_OVERRIDES = {
+      'younger-boy': {
+        brain: [13.93, -2.33, 72.55, 21.16]
+      },
+      'younger-girl': {
+        brain:      [16.00, -1.20, 68.00, 20.40],
+        thyroid:    [36.90, 22.80, 27.00,  8.80],
+        lungs:      [ 2.50, 29.50, 95.00, 30.50],
+        heart:      [45.50, 40.50, 36.00, 14.80],
+        liver:      [11.00, 53.50, 78.00, 16.00],
+        stomach:    [37.00, 60.20, 51.00, 14.50],
+        kidneys:    [14.00, 67.20, 71.00, 12.20],
+        intestines: [ 4.00, 65.50, 90.00, 28.50],
+        bladder:    [28.50, 84.50, 43.00, 15.00]
+      },
+      'older-boy': {
+        brain:      [22.00, -0.30, 56.00, 20.80],
+        thyroid:    [36.00, 24.50, 28.00,  8.60],
+        lungs:      [ 2.00, 31.80, 96.00, 29.00],
+        heart:      [46.00, 42.20, 34.50, 13.50],
+        liver:      [ 9.00, 54.00, 82.00, 16.50],
+        stomach:    [38.50, 63.00, 49.00, 13.80],
+        kidneys:    [13.50, 70.00, 72.00, 11.80],
+        intestines: [ 5.00, 71.00, 89.00, 23.80],
+        bladder:    [28.50, 82.20, 43.00, 14.20]
+      },
+      'older-girl': {
+        brain:      [20.50, -0.30, 59.00, 21.20],
+        thyroid:    [36.00, 24.80, 28.00,  8.60],
+        lungs:      [ 2.50, 32.00, 95.00, 28.80],
+        heart:      [46.00, 42.40, 34.00, 13.40],
+        liver:      [ 9.50, 54.20, 81.00, 16.50],
+        stomach:    [38.50, 63.20, 48.50, 13.60],
+        kidneys:    [14.00, 70.20, 71.00, 11.60],
+        intestines: [ 5.50, 71.20, 88.00, 23.60],
+        bladder:    [29.00, 82.50, 42.00, 14.00]
+      }
+    };
+
+    function getAdjustedOrganFrame(item, charId) {
+      const ov = ORGAN_CHAR_OVERRIDES[charId]?.[item.id];
+      if (!ov) {
+        return { left: item.left, top: item.top, width: item.width, height: item.height };
+      }
+      return { left: `${ov[0]}%`, top: `${ov[1]}%`, width: `${ov[2]}%`, height: `${ov[3]}%` };
+    }
+
     function renderOrganAssembly(isOlder, charId) {
       const box = document.getElementById('anatomyOrgansAssemblyBox');
       if (!box) return;
       box.innerHTML = '';
       selectedOrganId = null;
-      box.style.setProperty('--organ-aspect', isOlder ? '303 / 1042' : '477 / 1583');
+      box.style.setProperty('--organ-aspect', '477 / 1583');
 
-      const list = isOlder ? ORGAN_DEFINITIONS.side : ORGAN_DEFINITIONS.frontal;
+      const list = ORGAN_DEFINITIONS.frontal;
       list.forEach(item => {
-        const isYoungerBoyBrain = (charId === 'younger-boy' && item.id === 'brain');
         const layer = document.createElement('div');
         layer.className = 'anatomy-organ-layer';
         layer.dataset.organ = item.id;
         layer.dataset.name = item.name;
-        layer.style.left = isYoungerBoyBrain ? '13.93%' : item.left;
-        layer.style.top = isYoungerBoyBrain ? '-2.33%' : item.top;
-        layer.style.width = isYoungerBoyBrain ? '72.55%' : item.width;
-        layer.style.height = isYoungerBoyBrain ? '21.16%' : item.height;
+        const frame = getAdjustedOrganFrame(item, charId);
+        layer.style.left = frame.left;
+        layer.style.top = frame.top;
+        layer.style.width = frame.width;
+        layer.style.height = frame.height;
         layer.style.zIndex = item.zIndex;
 
         const img = document.createElement('img');
@@ -23553,7 +23897,8 @@
         layer.addEventListener('pointerdown', (e) => e.stopPropagation());
         layer.addEventListener('click', (e) => {
           e.stopPropagation();
-          onOrganClicked(item.id);
+          const hit = findOrganAtPoint(e.clientX, e.clientY);
+          onOrganClicked(hit || item.id);
         });
 
         box.appendChild(layer);
@@ -23598,59 +23943,59 @@
         { id: 'fibula_tibia', file: 'assets/bones/Bone_younger_boy_fibula_tibia_right.png', x: 71.5, y: 89.4, w: 12.9, h: 17.9, rot: 0, zIndex: 7 },
         { id: 'feet', file: 'assets/bones/Bone_younger_boy_feet_right.png', x: 77.2, y: 98.3, w: 22.1, h: 2.7, rot: 0, zIndex: 8 }
       ],
-      'younger-girl': [
-        { id: 'spine', file: 'assets/bones/Bone_spine.png', x: 50.0, y: 31.0, w: 9.0, h: 26.0, rot: 0, zIndex: 1 },
-        { id: 'pelvis', file: 'assets/bones/Bone_pelvis.png', x: 50.0, y: 49.0, w: 37.0, h: 11.5, rot: 0, zIndex: 2 },
-        { id: 'ribcage', file: 'assets/bones/Bone_ribcage.png', x: 50.0, y: 31.0, w: 41.0, h: 15.0, rot: 0, zIndex: 3 },
-        { id: 'skull', file: 'assets/bones/Bone_skull.png', x: 50.0, y: 12.0, w: 32.0, h: 16.0, rot: 0, zIndex: 10 },
-        { id: 'humerus', file: 'assets/bones/Bone_humerus_left.png', x: 23.0, y: 33.0, w: 13.0, h: 14.0, rot: 15.0, zIndex: 4 },
-        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_left.png', x: 13.5, y: 43.5, w: 9.5, h: 11.5, rot: 12.0, zIndex: 5 },
-        { id: 'hands', file: 'assets/bones/Bone_hands_left.png', x: 8.0, y: 55.0, w: 8.5, h: 8.0, rot: 12.0, zIndex: 6 },
-        { id: 'humerus', file: 'assets/bones/Bone_humerus_right.png', x: 76.0, y: 33.0, w: 12.5, h: 14.0, rot: -15.0, zIndex: 4 },
-        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_right.png', x: 87.0, y: 43.0, w: 8.5, h: 11.0, rot: -17.0, zIndex: 5 },
-        { id: 'hands', file: 'assets/bones/Bone_hands_right.png', x: 92.0, y: 55.0, w: 9.0, h: 8.0, rot: -12.0, zIndex: 6 },
-        { id: 'femur', file: 'assets/bones/Bone_femur_left.png', x: 42.0, y: 62.0, w: 13.0, h: 18.0, rot: 3.0, zIndex: 2 },
-        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_left.png', x: 40.0, y: 81.0, w: 10.0, h: 16.0, rot: 2.0, zIndex: 7 },
-        { id: 'feet', file: 'assets/bones/Bone_feet_left.png', x: 34.0, y: 95.5, w: 14.0, h: 4.5, rot: -4.0, zIndex: 8 },
-        { id: 'femur', file: 'assets/bones/Bone_femur_right.png', x: 58.0, y: 62.0, w: 13.0, h: 18.0, rot: -3.0, zIndex: 2 },
-        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_right.png', x: 63.5, y: 81.0, w: 10.0, h: 16.0, rot: -2.0, zIndex: 7 },
-        { id: 'feet', file: 'assets/bones/Bone_feet_right.png', x: 64.0, y: 95.5, w: 14.0, h: 4.5, rot: 4.0, zIndex: 8 }
+                              'younger-girl': [
+        { id: 'skull', file: 'assets/bones/Bone_skull.png', x: 50.0, y: 12.6, w: 36.27, h: 16.8, rot: 0, zIndex: 10 },
+        { id: 'spine', file: 'assets/bones/Bone_spine_full.png', x: 50.0, y: 34.8, w: 12.72, h: 34.0, rot: 0, zIndex: 1 },
+        { id: 'ribcage', file: 'assets/bones/Bone_ribcage_frontal.png', x: 50.0, y: 32.5, w: 60.56, h: 18.0, rot: 0, zIndex: 3 },
+        { id: 'pelvis', file: 'assets/bones/Bone_pelvis.png', x: 50.0, y: 53.6, w: 44.89, h: 11.8, rot: 0, zIndex: 2 },
+        { id: 'humerus', file: 'assets/bones/Bone_humerus_left.png', x: 17.9, y: 33.7, w: 15.93, h: 15.2, rot: 3.1, zIndex: 4 },
+        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_left.png', x: 10.5, y: 46.4, w: 16.61, h: 13.2, rot: 3.8, zIndex: 5 },
+        { id: 'hands', file: 'assets/bones/Bone_hands_frontal_left.png', x: 6.3, y: 56.1, w: 8.98, h: 7.6, rot: -2.0, zIndex: 6 },
+        { id: 'humerus', file: 'assets/bones/Bone_humerus_right.png', x: 82.1, y: 33.7, w: 15.57, h: 15.2, rot: -3.1, zIndex: 4 },
+        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_right.png', x: 89.5, y: 46.4, w: 16.67, h: 13.2, rot: -3.8, zIndex: 5 },
+        { id: 'hands', file: 'assets/bones/Bone_hands_frontal_right.png', x: 93.7, y: 56.1, w: 8.98, h: 7.6, rot: 2.0, zIndex: 6 },
+        { id: 'femur', file: 'assets/bones/Bone_femur_left.png', x: 39.4, y: 65.4, w: 16.45, h: 19.6, rot: 8.1, zIndex: 1 },
+        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_left.png', x: 38.1, y: 83.2, w: 14.9, h: 20.0, rot: -0.1, zIndex: 7 },
+        { id: 'feet', file: 'assets/bones/Bone_feet_frontal_left.png', x: 35.0, y: 95.0, w: 14.37, h: 5.6, rot: 1.0, zIndex: 8 },
+        { id: 'femur', file: 'assets/bones/Bone_femur_right.png', x: 60.6, y: 65.4, w: 16.45, h: 19.6, rot: -8.1, zIndex: 1 },
+        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_right.png', x: 61.9, y: 83.2, w: 14.99, h: 20.0, rot: 0.1, zIndex: 7 },
+        { id: 'feet', file: 'assets/bones/Bone_feet_frontal_right.png', x: 65.0, y: 95.0, w: 14.37, h: 5.6, rot: -1.0, zIndex: 8 }
       ],
       'older-boy': [
-        { id: 'skull', file: 'assets/bones/Bone_older_boy_skull.png', x: 47.5, y:  9.0, w: 40.5, h: 15.0, rot: 0, zIndex: 10 },
-        { id: 'spine', file: 'assets/bones/Bone_older_boy_spine.png', x: 41.1, y: 36.1, w: 23.2, h: 45.5, rot: 0, zIndex: 1 },
-        { id: 'ribcage', file: 'assets/bones/Bone_older_boy_ribcage.png', x: 41.6, y: 32.7, w: 58.6, h: 22.9, rot: 0, zIndex: 3 },
-        { id: 'pelvis', file: 'assets/bones/Bone_older_boy_pelvis.png', x: 47.5, y: 52.6, w: 45.9, h: 17.0, rot: 0, zIndex: 2 },
-        { id: 'humerus', file: 'assets/bones/Bone_older_boy_humerus_left.png', x: 13.0, y: 30.9, w: 20.5, h: 16.3, rot: 0, zIndex: 4 },
-        { id: 'radius_ulna', file: 'assets/bones/Bone_older_boy_radius_ulna_left.png', x: 13.9, y: 45.4, w: 21.4, h: 12.3, rot: 0, zIndex: 5 },
-        { id: 'hands', file: 'assets/bones/Bone_older_boy_hands_left.png', x: 21.1, y: 55.6, w:  6.8, h:  8.1, rot: 0, zIndex: 6 },
-        { id: 'humerus', file: 'assets/bones/Bone_older_boy_humerus_right.png', x: 69.3, y: 35.2, w: 11.4, h: 11.6, rot: 0, zIndex: 2 },
-        { id: 'radius_ulna', file: 'assets/bones/Bone_older_boy_radius_ulna_right.png', x: 72.5, y: 46.5, w: 15.9, h: 11.2, rot: 0, zIndex: 2 },
-        { id: 'hands', file: 'assets/bones/Bone_older_boy_hands_right.png', x: 77.5, y: 55.9, w: 14.1, h:  7.5, rot: 0, zIndex: 6 },
-        { id: 'femur', file: 'assets/bones/Bone_older_boy_femur_left.png', x: 28.0, y: 65.9, w: 22.3, h: 15.7, rot: 0, zIndex: 4 },
-        { id: 'fibula_tibia', file: 'assets/bones/Bone_older_boy_fibula_tibia_left.png', x: 24.1, y: 83.6, w: 16.4, h: 19.8, rot: 0, zIndex: 7 },
-        { id: 'feet', file: 'assets/bones/Bone_older_boy_feet_left.png', x: 29.3, y: 97.2, w: 28.6, h:  5.0, rot: 0, zIndex: 8 },
-        { id: 'femur', file: 'assets/bones/Bone_older_boy_femur_right.png', x: 58.2, y: 65.8, w: 25.5, h: 15.6, rot: 0, zIndex: 2 },
-        { id: 'fibula_tibia', file: 'assets/bones/Bone_older_boy_fibula_tibia_right.png', x: 62.5, y: 82.6, w: 12.3, h: 18.1, rot: 0, zIndex: 6 },
-        { id: 'feet', file: 'assets/bones/Bone_older_boy_feet_right.png', x: 70.0, y: 95.4, w: 44.5, h:  7.5, rot: 0, zIndex: 7 },
+        { id: 'skull', file: 'assets/bones/Bone_skull.png', x: 50.0, y: 9.2, w: 36.09, h: 13.7, rot: 0, zIndex: 10 },
+        { id: 'spine', file: 'assets/bones/Bone_spine_full.png', x: 50.0, y: 31.5, w: 15.03, h: 34.5, rot: 0, zIndex: 1 },
+        { id: 'ribcage', file: 'assets/bones/Bone_ribcage_frontal.png', x: 50.0, y: 29.8, w: 70.79, h: 17.8, rot: 0, zIndex: 3 },
+        { id: 'pelvis', file: 'assets/bones/Bone_pelvis.png', x: 50.0, y: 49.6, w: 51.82, h: 11.4, rot: 0, zIndex: 2 },
+        { id: 'humerus', file: 'assets/bones/Bone_humerus_left.png', x: 15.9, y: 31.8, w: 19.09, h: 16.5, rot: 3.7, zIndex: 4 },
+        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_left.png', x: 9.1, y: 45.1, w: 18.09, h: 13.1, rot: -1.7, zIndex: 5 },
+        { id: 'hands', file: 'assets/bones/Bone_hands_frontal_left.png', x: 7.7, y: 54.6, w: 10.07, h: 7.5, rot: -2.0, zIndex: 6 },
+        { id: 'humerus', file: 'assets/bones/Bone_humerus_right.png', x: 84.1, y: 31.8, w: 18.66, h: 16.5, rot: -3.7, zIndex: 4 },
+        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_right.png', x: 90.9, y: 45.1, w: 18.15, h: 13.1, rot: 1.7, zIndex: 5 },
+        { id: 'hands', file: 'assets/bones/Bone_hands_frontal_right.png', x: 92.3, y: 54.6, w: 10.07, h: 7.5, rot: 2.0, zIndex: 6 },
+        { id: 'femur', file: 'assets/bones/Bone_femur_left.png', x: 36.1, y: 60.8, w: 19.58, h: 20.6, rot: 9.9, zIndex: 1 },
+        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_left.png', x: 30.9, y: 81.1, w: 18.55, h: 24.7, rot: 2.2, zIndex: 7 },
+        { id: 'feet', file: 'assets/bones/Bone_feet_frontal_left.png', x: 26.6, y: 94.8, w: 16.41, h: 5.6, rot: 1.5, zIndex: 8 },
+        { id: 'femur', file: 'assets/bones/Bone_femur_right.png', x: 63.9, y: 60.8, w: 19.58, h: 20.6, rot: -9.9, zIndex: 1 },
+        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_right.png', x: 68.7, y: 81.1, w: 18.67, h: 24.7, rot: -2.2, zIndex: 7 },
+        { id: 'feet', file: 'assets/bones/Bone_feet_frontal_right.png', x: 73.4, y: 94.8, w: 16.41, h: 5.6, rot: -1.5, zIndex: 8 }
       ],
       'older-girl': [
-        { id: 'skull', file: 'assets/bones/Bone_older_boy_skull.png', x: 52.5, y:  9.2, w: 41.0, h: 14.8, rot: 0, zIndex: 10 },
-        { id: 'spine', file: 'assets/bones/Bone_older_boy_spine.png', x: 47.0, y: 36.5, w: 22.0, h: 45.0, rot: 0, zIndex: 1 },
-        { id: 'ribcage', file: 'assets/bones/Bone_older_boy_ribcage.png', x: 46.5, y: 33.0, w: 56.0, h: 22.5, rot: 0, zIndex: 3 },
-        { id: 'pelvis', file: 'assets/bones/Bone_older_boy_pelvis.png', x: 49.0, y: 52.8, w: 45.0, h: 16.5, rot: 0, zIndex: 2 },
-        { id: 'humerus', file: 'assets/bones/Bone_older_boy_humerus_left.png', x: 16.5, y: 31.2, w: 20.0, h: 16.0, rot: 0, zIndex: 4 },
-        { id: 'radius_ulna', file: 'assets/bones/Bone_older_boy_radius_ulna_left.png', x: 14.5, y: 45.5, w: 20.5, h: 12.2, rot: 0, zIndex: 5 },
-        { id: 'hands', file: 'assets/bones/Bone_older_girl_hands_left.png', x: 20.5, y: 55.6, w:  9.5, h:  8.0, rot: 0, zIndex: 6 },
-        { id: 'humerus', file: 'assets/bones/Bone_older_boy_humerus_right.png', x: 68.5, y: 35.5, w: 11.4, h: 11.6, rot: 0, zIndex: 2 },
-        { id: 'radius_ulna', file: 'assets/bones/Bone_older_boy_radius_ulna_right.png', x: 71.0, y: 46.8, w: 15.9, h: 11.2, rot: 0, zIndex: 2 },
-        { id: 'hands', file: 'assets/bones/Bone_older_boy_hands_right.png', x: 75.5, y: 56.2, w: 14.1, h:  7.5, rot: 0, zIndex: 6 },
-        { id: 'femur', file: 'assets/bones/Bone_older_boy_femur_left.png', x: 31.0, y: 66.2, w: 22.0, h: 15.7, rot: 0, zIndex: 4 },
-        { id: 'fibula_tibia', file: 'assets/bones/Bone_older_boy_fibula_tibia_left.png', x: 26.5, y: 83.8, w: 16.4, h: 19.8, rot: 0, zIndex: 7 },
-        { id: 'feet', file: 'assets/bones/Bone_older_girl_feet_left.png', x: 30.5, y: 97.2, w: 28.0, h:  5.0, rot: 0, zIndex: 8 },
-        { id: 'femur', file: 'assets/bones/Bone_older_boy_femur_right.png', x: 61.5, y: 66.0, w: 25.0, h: 15.6, rot: 0, zIndex: 2 },
-        { id: 'fibula_tibia', file: 'assets/bones/Bone_older_boy_fibula_tibia_right.png', x: 66.0, y: 82.8, w: 12.3, h: 18.1, rot: 0, zIndex: 6 },
-        { id: 'feet', file: 'assets/bones/Bone_older_boy_feet_right.png', x: 73.5, y: 95.6, w: 38.0, h:  7.5, rot: 0, zIndex: 7 }
+        { id: 'skull', file: 'assets/bones/Bone_skull.png', x: 50.0, y: 9.2, w: 36.3, h: 14.4, rot: 0, zIndex: 10 },
+        { id: 'spine', file: 'assets/bones/Bone_spine_full.png', x: 50.0, y: 31.6, w: 14.38, h: 34.5, rot: 0, zIndex: 1 },
+        { id: 'ribcage', file: 'assets/bones/Bone_ribcage_frontal.png', x: 50.0, y: 29.9, w: 68.5, h: 18.0, rot: 0, zIndex: 3 },
+        { id: 'pelvis', file: 'assets/bones/Bone_pelvis.png', x: 50.0, y: 49.0, w: 50.45, h: 11.6, rot: 0, zIndex: 2 },
+        { id: 'humerus', file: 'assets/bones/Bone_humerus_left.png', x: 16.8, y: 31.8, w: 18.16, h: 16.4, rot: 2.0, zIndex: 4 },
+        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_left.png', x: 10.3, y: 45.0, w: 17.05, h: 12.9, rot: 1.3, zIndex: 5 },
+        { id: 'hands', file: 'assets/bones/Bone_hands_frontal_left.png', x: 6.9, y: 54.4, w: 9.51, h: 7.4, rot: -2.0, zIndex: 6 },
+        { id: 'humerus', file: 'assets/bones/Bone_humerus_right.png', x: 83.2, y: 31.8, w: 17.75, h: 16.4, rot: -2.0, zIndex: 4 },
+        { id: 'radius_ulna', file: 'assets/bones/Bone_radius_ulna_right.png', x: 89.7, y: 45.0, w: 17.11, h: 12.9, rot: -1.3, zIndex: 5 },
+        { id: 'hands', file: 'assets/bones/Bone_hands_frontal_right.png', x: 93.1, y: 54.4, w: 9.51, h: 7.4, rot: 2.0, zIndex: 6 },
+        { id: 'femur', file: 'assets/bones/Bone_femur_left.png', x: 37.9, y: 60.4, w: 19.01, h: 20.9, rot: 6.6, zIndex: 1 },
+        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_left.png', x: 36.3, y: 80.9, w: 16.68, h: 24.7, rot: -0.1, zIndex: 7 },
+        { id: 'feet', file: 'assets/bones/Bone_feet_frontal_left.png', x: 33.4, y: 94.8, w: 15.7, h: 5.6, rot: 1.5, zIndex: 8 },
+        { id: 'femur', file: 'assets/bones/Bone_femur_right.png', x: 62.1, y: 60.4, w: 19.01, h: 20.9, rot: -6.6, zIndex: 1 },
+        { id: 'fibula_tibia', file: 'assets/bones/Bone_fibula_tibia_right.png', x: 63.7, y: 80.9, w: 16.79, h: 24.7, rot: 0.1, zIndex: 7 },
+        { id: 'feet', file: 'assets/bones/Bone_feet_frontal_right.png', x: 66.6, y: 94.8, w: 15.7, h: 5.6, rot: -1.5, zIndex: 8 }
       ]
     };
 
@@ -23671,6 +24016,11 @@
         layer.className = 'anatomy-bone-layer';
         layer.dataset.bone = item.id;
         layer.dataset.name = BONE_METADATA[item.id]?.name || item.id;
+        layer.dataset.xPct = item.x;
+        layer.dataset.yPct = item.y;
+        layer.dataset.wPct = item.w;
+        layer.dataset.hPct = item.h;
+        layer.dataset.rot = item.rot || 0;
         layer.style.left = item.x + '%';
         layer.style.top = item.y + '%';
         layer.style.width = item.w + '%';
@@ -23686,7 +24036,8 @@
         layer.addEventListener('pointerdown', (e) => e.stopPropagation());
         layer.addEventListener('click', (e) => {
           e.stopPropagation();
-          onBoneClicked(item.id);
+          const hit = findBoneAtPoint(e.clientX, e.clientY);
+          onBoneClicked(hit || item.id);
         });
 
         box.appendChild(layer);
@@ -23724,7 +24075,9 @@
         }
       });
 
-      if (!isAnatomyInExploration) {
+      if (isAnatomyInExploration) {
+        updateExplorationSelectionPill(bone.name);
+      } else {
         const promptBar = document.getElementById('anatomyBottomPromptBar');
         const promptText = document.getElementById('anatomyPromptText');
         const promptDot = document.getElementById('anatomyPromptDot');
@@ -23773,6 +24126,184 @@
       }
 
       if (isHapticsEnabled) triggerHapticFeedback([12, 60, 20]);
+    }
+
+    const MUSCLE_GROUP_METADATA = {
+      face_neck: { name: 'Facial and Neck Muscles' },
+      shoulders: { name: 'Shoulder Muscles' },
+      chest: { name: 'Chest Muscles' },
+      abs: { name: 'Core and Abdominal Muscles' },
+      arms: { name: 'Arm and Hand Muscles' },
+      thighs: { name: 'Upper Leg Muscles' },
+      calves_feet: { name: 'Lower Leg and Foot Muscles' }
+    };
+
+    const MUSCLE_CHARACTER_LAYOUTS = {
+      'younger-boy': [
+        { id: 'face_neck', key: 'face_neck', file: 'assets/muscles/Muscular_YoungerBoy_face_neck.png', left: 26.08, top: 1.95, width: 46.24, height: 25.0, zIndex: 1 },
+        { id: 'shoulders', key: 'shoulders_left', file: 'assets/muscles/Muscular_YoungerBoy_shoulders_left.png', left: 10.75, top: 24.72, width: 22.31, height: 12.64, zIndex: 2 },
+        { id: 'shoulders', key: 'shoulders_right', file: 'assets/muscles/Muscular_YoungerBoy_shoulders_right.png', left: 68.28, top: 25.46, width: 18.82, height: 11.71, zIndex: 2 },
+        { id: 'chest', key: 'chest', file: 'assets/muscles/Muscular_YoungerBoy_chest.png', left: 23.39, top: 24.07, width: 53.49, height: 12.73, zIndex: 3 },
+        { id: 'abs', key: 'abs', file: 'assets/muscles/Muscular_YoungerBoy_abs.png', left: 23.12, top: 35.41, width: 53.49, height: 22.49, zIndex: 6 },
+        { id: 'arms', key: 'arms_left', file: 'assets/muscles/Muscular_YoungerBoy_arms_left.png', left: 3.49, top: 34.76, width: 20.43, height: 29.55, zIndex: 4 },
+        { id: 'arms', key: 'arms_right', file: 'assets/muscles/Muscular_YoungerBoy_arms_right.png', left: 74.46, top: 34.67, width: 20.7, height: 29.55, zIndex: 4 },
+        { id: 'thighs', key: 'thighs_left', file: 'assets/muscles/Muscular_YoungerBoy_thighs_left.png', left: 19.35, top: 51.49, width: 30.65, height: 22.12, zIndex: 5 },
+        { id: 'thighs', key: 'thighs_right', file: 'assets/muscles/Muscular_YoungerBoy_thighs_right.png', left: 50.0, top: 51.49, width: 29.57, height: 22.12, zIndex: 5 },
+        { id: 'calves_feet', key: 'calves_feet_left', file: 'assets/muscles/Muscular_YoungerBoy_calves_feet_left.png', left: 13.44, top: 72.49, width: 33.06, height: 26.58, zIndex: 7 },
+        { id: 'calves_feet', key: 'calves_feet_right', file: 'assets/muscles/Muscular_YoungerBoy_calves_feet_right.png', left: 54.84, top: 72.49, width: 33.06, height: 26.58, zIndex: 7 }
+      ],
+      'younger-girl': [
+        { id: 'face_neck', key: 'face_neck', file: 'assets/muscles/Muscular_YoungerGirl_face_neck.png', left: 26.38, top: 2.11, width: 47.24, height: 23.62, zIndex: 1 },
+        { id: 'shoulders', key: 'shoulders_left', file: 'assets/muscles/Muscular_YoungerGirl_shoulders_left.png', left: 13.07, top: 24.36, width: 20.1, height: 11.58, zIndex: 2 },
+        { id: 'shoulders', key: 'shoulders_right', file: 'assets/muscles/Muscular_YoungerGirl_shoulders_right.png', left: 66.83, top: 24.36, width: 20.1, height: 11.58, zIndex: 2 },
+        { id: 'chest', key: 'chest', file: 'assets/muscles/Muscular_YoungerGirl_chest.png', left: 25.38, top: 23.25, width: 49.5, height: 12.32, zIndex: 3 },
+        { id: 'abs', key: 'abs', file: 'assets/muscles/Muscular_YoungerGirl_abs.png', left: 25.38, top: 34.19, width: 49.25, height: 22.15, zIndex: 6 },
+        { id: 'arms', key: 'arms_left', file: 'assets/muscles/Muscular_YoungerGirl_arms_left.png', left: 2.51, top: 33.36, width: 25.63, height: 32.72, zIndex: 4 },
+        { id: 'arms', key: 'arms_right', file: 'assets/muscles/Muscular_YoungerGirl_arms_right.png', left: 71.86, top: 33.27, width: 25.63, height: 32.9, zIndex: 4 },
+        { id: 'thighs', key: 'thighs_left', file: 'assets/muscles/Muscular_YoungerGirl_thighs_left.png', left: 23.37, top: 49.45, width: 26.63, height: 23.53, zIndex: 5 },
+        { id: 'thighs', key: 'thighs_right', file: 'assets/muscles/Muscular_YoungerGirl_thighs_right.png', left: 50.0, top: 49.45, width: 26.63, height: 23.53, zIndex: 5 },
+        { id: 'calves_feet', key: 'calves_feet_left', file: 'assets/muscles/Muscular_YoungerGirl_calves_feet_left.png', left: 25.13, top: 71.78, width: 23.12, height: 27.3, zIndex: 7 },
+        { id: 'calves_feet', key: 'calves_feet_right', file: 'assets/muscles/Muscular_YoungerGirl_calves_feet_right.png', left: 52.01, top: 71.78, width: 22.86, height: 27.3, zIndex: 7 }
+      ],
+      'older-boy': [
+        { id: 'face_neck', key: 'face_neck', file: 'assets/muscles/Muscular_OlderBoy_face_neck.png', left: 29.0, top: 1.91, width: 42.0, height: 20.63, zIndex: 1 },
+        { id: 'shoulders', key: 'shoulders_left', file: 'assets/muscles/Muscular_OlderBoy_shoulders_left.png', left: 6.0, top: 19.16, width: 28.25, height: 14.76, zIndex: 2 },
+        { id: 'shoulders', key: 'shoulders_right', file: 'assets/muscles/Muscular_OlderBoy_shoulders_right.png', left: 66.0, top: 19.24, width: 28.0, height: 14.68, zIndex: 2 },
+        { id: 'chest', key: 'chest', file: 'assets/muscles/Muscular_OlderBoy_chest.png', left: 22.25, top: 19.97, width: 55.5, height: 13.51, zIndex: 3 },
+        { id: 'abs', key: 'abs', file: 'assets/muscles/Muscular_OlderBoy_abs.png', left: 21.75, top: 31.94, width: 56.5, height: 22.39, zIndex: 6 },
+        { id: 'arms', key: 'arms_left', file: 'assets/muscles/Muscular_OlderBoy_arms_left.png', left: 0.25, top: 31.28, width: 25.5, height: 32.31, zIndex: 4 },
+        { id: 'arms', key: 'arms_right', file: 'assets/muscles/Muscular_OlderBoy_arms_right.png', left: 74.25, top: 31.2, width: 25.5, height: 32.38, zIndex: 4 },
+        { id: 'thighs', key: 'thighs_left', file: 'assets/muscles/Muscular_OlderBoy_thighs_left.png', left: 18.25, top: 47.43, width: 31.75, height: 24.16, zIndex: 5 },
+        { id: 'thighs', key: 'thighs_right', file: 'assets/muscles/Muscular_OlderBoy_thighs_right.png', left: 50.0, top: 47.43, width: 31.5, height: 24.16, zIndex: 5 },
+        { id: 'calves_feet', key: 'calves_feet_left', file: 'assets/muscles/Muscular_OlderBoy_calves_feet_left.png', left: 14.5, top: 70.48, width: 29.75, height: 28.56, zIndex: 7 },
+        { id: 'calves_feet', key: 'calves_feet_right', file: 'assets/muscles/Muscular_OlderBoy_calves_feet_right.png', left: 56.0, top: 70.48, width: 29.5, height: 28.56, zIndex: 7 }
+      ],
+      'older-girl': [
+        { id: 'face_neck', key: 'face_neck', file: 'assets/muscles/Muscular_OlderGirl_face_neck.png', left: 27.03, top: 1.76, width: 46.17, height: 20.93, zIndex: 1 },
+        { id: 'shoulders', key: 'shoulders_left', file: 'assets/muscles/Muscular_OlderGirl_shoulders_left.png', left: 10.05, top: 19.82, width: 25.12, height: 14.1, zIndex: 2 },
+        { id: 'shoulders', key: 'shoulders_right', file: 'assets/muscles/Muscular_OlderGirl_shoulders_right.png', left: 65.07, top: 19.82, width: 25.36, height: 14.1, zIndex: 2 },
+        { id: 'chest', key: 'chest', file: 'assets/muscles/Muscular_OlderGirl_chest.png', left: 24.4, top: 20.19, width: 51.44, height: 13.58, zIndex: 3 },
+        { id: 'abs', key: 'abs', file: 'assets/muscles/Muscular_OlderGirl_abs.png', left: 22.01, top: 32.38, width: 56.22, height: 21.73, zIndex: 6 },
+        { id: 'arms', key: 'arms_left', file: 'assets/muscles/Muscular_OlderGirl_arms_left.png', left: 0.96, top: 31.2, width: 26.08, height: 32.38, zIndex: 4 },
+        { id: 'arms', key: 'arms_right', file: 'assets/muscles/Muscular_OlderGirl_arms_right.png', left: 73.21, top: 31.13, width: 25.84, height: 32.31, zIndex: 4 },
+        { id: 'thighs', key: 'thighs_left', file: 'assets/muscles/Muscular_OlderGirl_thighs_left.png', left: 18.66, top: 47.14, width: 31.34, height: 24.16, zIndex: 5 },
+        { id: 'thighs', key: 'thighs_right', file: 'assets/muscles/Muscular_OlderGirl_thighs_right.png', left: 50.0, top: 47.14, width: 31.82, height: 24.16, zIndex: 5 },
+        { id: 'calves_feet', key: 'calves_feet_left', file: 'assets/muscles/Muscular_OlderGirl_calves_feet_left.png', left: 22.73, top: 70.19, width: 24.4, height: 28.93, zIndex: 7 },
+        { id: 'calves_feet', key: 'calves_feet_right', file: 'assets/muscles/Muscular_OlderGirl_calves_feet_right.png', left: 53.11, top: 70.19, width: 24.4, height: 28.93, zIndex: 7 }
+      ]
+    };
+
+    let selectedMuscleId = null;
+
+    function renderMuscleAssembly(charId) {
+      const box = document.getElementById('anatomyMuscularAssemblyBox');
+      if (!box) return;
+      box.innerHTML = '';
+      selectedMuscleId = null;
+      box.classList.remove('has-selection');
+
+      const layout = MUSCLE_CHARACTER_LAYOUTS[charId] || MUSCLE_CHARACTER_LAYOUTS['younger-boy'];
+      layout.forEach(item => {
+        const layer = document.createElement('div');
+        layer.className = 'anatomy-muscle-layer';
+        layer.dataset.muscle = item.id;
+        layer.dataset.name = MUSCLE_GROUP_METADATA[item.id]?.name || item.id;
+        layer.style.left = `${item.left}%`;
+        layer.style.top = `${item.top}%`;
+        layer.style.width = `${item.width}%`;
+        layer.style.height = `${item.height}%`;
+        layer.style.zIndex = item.zIndex;
+
+        const img = document.createElement('img');
+        img.src = item.file;
+        img.alt = layer.dataset.name;
+        layer.appendChild(img);
+
+        layer.addEventListener('pointerdown', (e) => e.stopPropagation());
+        layer.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const hit = findMuscleAtPoint(e.clientX, e.clientY);
+          onMuscleClicked(hit || item.id);
+        });
+
+        box.appendChild(layer);
+      });
+    }
+
+    function clearMuscleSelection() {
+      selectedMuscleId = null;
+      const box = document.getElementById('anatomyMuscularAssemblyBox');
+      if (box) {
+        box.classList.remove('has-selection');
+      }
+      document.querySelectorAll('.anatomy-muscle-layer').forEach(layer => {
+        layer.classList.remove('is-selected', 'is-speaking');
+      });
+      if (isAnatomyInExploration) {
+        updateAnatomyExplorationPrompt();
+      }
+    }
+
+    function selectMuscle(muscleId) {
+      selectedMuscleId = muscleId;
+      const info = MUSCLE_GROUP_METADATA[muscleId] || { name: muscleId };
+      const box = document.getElementById('anatomyMuscularAssemblyBox');
+      if (box) {
+        box.classList.add('has-selection');
+      }
+      document.querySelectorAll('.anatomy-muscle-layer').forEach(layer => {
+        if (layer.dataset.muscle === muscleId) {
+          layer.classList.add('is-selected');
+        } else {
+          layer.classList.remove('is-selected', 'is-speaking');
+        }
+      });
+      if (isAnatomyInExploration) {
+        updateExplorationSelectionPill(info.name);
+      } else {
+        const promptBar = document.getElementById('anatomyBottomPromptBar');
+        const promptText = document.getElementById('anatomyPromptText');
+        const promptDot = document.getElementById('anatomyPromptDot');
+        if (promptBar) {
+          promptBar.classList.add('visible', 'can-confirm', 'organ-prompt-active');
+          promptBar.classList.remove('is-confirmed');
+        }
+        if (promptDot) {
+          promptDot.className = 'step-instruction-dot confirm-pulse';
+        }
+        if (promptText) {
+          promptText.innerHTML = `<strong>${info.name}</strong> - Tap again to see and draw!`;
+        }
+      }
+      if (isHapticsEnabled) triggerHapticFeedback(14);
+    }
+
+    function speakMuscleName(muscleId) {
+      const info = MUSCLE_GROUP_METADATA[muscleId] || { name: muscleId };
+      const el = document.querySelector(`.anatomy-muscle-layer[data-muscle="${muscleId}"]`);
+      if (el) {
+        el.classList.remove('is-speaking');
+        void el.offsetWidth;
+        el.classList.add('is-speaking');
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(info.name);
+        utter.rate = 0.88;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      }
+      if (isHapticsEnabled) triggerHapticFeedback([12, 60, 20]);
+    }
+
+    function onMuscleClicked(muscleId) {
+      if (selectedAnatomySystemId !== 'muscular' || !isMagnifierOverCharacter) return;
+      if (selectedMuscleId === muscleId) {
+        openOrganStudio(muscleId);
+      } else {
+        selectMuscle(muscleId);
+        speakMuscleName(muscleId);
+      }
     }
 
     function onBoneClicked(boneId) {
@@ -23927,6 +24458,55 @@
         illustrations: [
           { src: 'assets/bones/Bone_feet.png', label: 'Feet' }
         ]
+      },
+      face_neck: {
+        name: 'Facial and Neck Muscles',
+        dual: false,
+        illustrations: [
+          { src: 'assets/muscles/Studio_muscle_face_neck.png', label: 'Facial and Neck Muscles' }
+        ]
+      },
+      shoulders: {
+        name: 'Shoulder Muscles',
+        dual: false,
+        illustrations: [
+          { src: 'assets/muscles/Studio_muscle_shoulders.png', label: 'Shoulder Muscles' }
+        ]
+      },
+      chest: {
+        name: 'Chest Muscles',
+        dual: false,
+        illustrations: [
+          { src: 'assets/muscles/Studio_muscle_chest.png', label: 'Chest Muscles' }
+        ]
+      },
+      abs: {
+        name: 'Core and Abdominal Muscles',
+        dual: false,
+        illustrations: [
+          { src: 'assets/muscles/Studio_muscle_abs.png', label: 'Core and Abdominal Muscles' }
+        ]
+      },
+      arms: {
+        name: 'Arm and Hand Muscles',
+        dual: false,
+        illustrations: [
+          { src: 'assets/muscles/Studio_muscle_arms.png', label: 'Arm and Hand Muscles' }
+        ]
+      },
+      thighs: {
+        name: 'Upper Leg Muscles',
+        dual: false,
+        illustrations: [
+          { src: 'assets/muscles/Studio_muscle_thighs.png', label: 'Upper Leg Muscles' }
+        ]
+      },
+      calves_feet: {
+        name: 'Lower Leg and Foot Muscles',
+        dual: false,
+        illustrations: [
+          { src: 'assets/muscles/Studio_muscle_calves_feet.png', label: 'Lower Leg and Foot Muscles' }
+        ]
       }
     };
 
@@ -23951,8 +24531,7 @@
 
     function selectOrgan(organId) {
       selectedOrganId = organId;
-      const isOlder = (selectedAnatomyCharacter === 'older-boy' || selectedAnatomyCharacter === 'older-girl');
-      const list = isOlder ? ORGAN_DEFINITIONS.side : ORGAN_DEFINITIONS.frontal;
+      const list = ORGAN_DEFINITIONS.frontal;
       const organ = list.find(o => o.id === organId) || { name: organId.charAt(0).toUpperCase() + organId.slice(1) };
 
       document.querySelectorAll('.anatomy-organ-layer').forEach(layer => {
@@ -23963,7 +24542,9 @@
         }
       });
 
-      if (!isAnatomyInExploration) {
+      if (isAnatomyInExploration) {
+        updateExplorationSelectionPill(organ.name);
+      } else {
         const promptBar = document.getElementById('anatomyBottomPromptBar');
         const promptText = document.getElementById('anatomyPromptText');
         const promptDot = document.getElementById('anatomyPromptDot');
@@ -23983,8 +24564,7 @@
     }
 
     function speakOrganName(organId) {
-      const isOlder = (selectedAnatomyCharacter === 'older-boy' || selectedAnatomyCharacter === 'older-girl');
-      const list = isOlder ? ORGAN_DEFINITIONS.side : ORGAN_DEFINITIONS.frontal;
+      const list = ORGAN_DEFINITIONS.frontal;
       const organ = list.find(o => o.id === organId) || { name: organId.charAt(0).toUpperCase() + organId.slice(1) };
 
       const el = document.querySelector(`.anatomy-organ-layer[data-organ="${organId}"]`);
@@ -24020,6 +24600,7 @@
 
     function openOrganStudio(organId) {
       currentStudioOrganId = organId;
+      updateExplorationSelectionPill(null);
       const def = ORGAN_STUDIO_DEFINITIONS[organId] || {
         name: organId.charAt(0).toUpperCase() + organId.slice(1),
         dual: false,
@@ -24100,8 +24681,7 @@
         if (bone) {
           itemName = bone.name;
         } else {
-          const isOlder = (selectedAnatomyCharacter === 'older-boy' || selectedAnatomyCharacter === 'older-girl');
-          const list = isOlder ? ORGAN_DEFINITIONS.side : ORGAN_DEFINITIONS.frontal;
+          const list = ORGAN_DEFINITIONS.frontal;
           const organ = list.find(o => o.id === currentStudioOrganId) || { name: currentStudioOrganId };
           itemName = organ.name;
         }
@@ -24466,55 +25046,158 @@
       }
     }
 
-    function findOrganAtPoint(clientX, clientY) {
-      const layers = Array.from(document.querySelectorAll('.anatomy-organ-layer'));
-      layers.sort((a, b) => {
-        const getPriority = (el) => {
-          if (el.dataset.organ === 'brain') return 10.0;
-          if (el.dataset.organ === 'stomach') return 5.5;
-          if (el.dataset.organ === 'kidneys') return 5.2;
-          return parseFloat(el.style.zIndex || 0);
-        };
-        return getPriority(b) - getPriority(a);
-      });
-      for (const layer of layers) {
-        const rect = layer.getBoundingClientRect();
-        const isBrain = (layer.dataset.organ === 'brain');
-        const isStomach = (layer.dataset.organ === 'stomach');
-        const isKidneys = (layer.dataset.organ === 'kidneys');
-        const padX = isBrain ? 24 : (isStomach ? 12 : (isKidneys ? 10 : 4));
-        const padTop = isBrain ? 35 : (isKidneys ? 8 : 4);
-        const padBottom = isBrain ? 16 : (isStomach || isKidneys ? 8 : 4);
+    const ANATOMY_ALPHA_CACHE = new Map();
 
-        if (clientX >= (rect.left - padX) && clientX <= (rect.right + padX) &&
-            clientY >= (rect.top - padTop) && clientY <= (rect.bottom + padBottom)) {
-          return layer.dataset.organ;
+    function getAnatomyAlphaMask(img) {
+      if (!img || !img.complete || !img.naturalWidth) return null;
+      const key = img.currentSrc || img.src;
+      if (ANATOMY_ALPHA_CACHE.has(key)) return ANATOMY_ALPHA_CACHE.get(key);
+      try {
+        const size = 96;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+        const mask = new Uint8Array(size * size);
+        for (let i = 0; i < size * size; i++) {
+          mask[i] = data[i * 4 + 3];
+        }
+        const entry = { size, mask };
+        ANATOMY_ALPHA_CACHE.set(key, entry);
+        return entry;
+      } catch (err) {
+        ANATOMY_ALPHA_CACHE.set(key, null);
+        return null;
+      }
+    }
+
+    function getLayerLocalUV(layer, clientX, clientY, boxRect, isBone) {
+      if (!isBone) {
+        const rect = layer.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return null;
+        return {
+          u: (clientX - rect.left) / rect.width,
+          v: (clientY - rect.top) / rect.height,
+          w: rect.width,
+          h: rect.height
+        };
+      }
+      if (!boxRect || boxRect.width <= 0 || boxRect.height <= 0) return null;
+      const xPct = parseFloat(layer.dataset.xPct || 50);
+      const yPct = parseFloat(layer.dataset.yPct || 50);
+      const wPct = parseFloat(layer.dataset.wPct || 10);
+      const hPct = parseFloat(layer.dataset.hPct || 10);
+      const rotRad = (parseFloat(layer.dataset.rot || 0) * Math.PI) / 180;
+      const cx = boxRect.left + boxRect.width * (xPct / 100);
+      const cy = boxRect.top + boxRect.height * (yPct / 100);
+      const lw = boxRect.width * (wPct / 100);
+      const lh = boxRect.height * (hPct / 100);
+      if (lw <= 0 || lh <= 0) return null;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      const cosR = Math.cos(-rotRad);
+      const sinR = Math.sin(-rotRad);
+      const lx = dx * cosR - dy * sinR;
+      const ly = dx * sinR + dy * cosR;
+      return {
+        u: lx / lw + 0.5,
+        v: ly / lh + 0.5,
+        w: lw,
+        h: lh
+      };
+    }
+
+    function sampleLayerAlpha(layer, u, v) {
+      if (u < 0 || u > 1 || v < 0 || v > 1) return 0;
+      const img = layer.querySelector('img');
+      const alphaInfo = getAnatomyAlphaMask(img);
+      if (!alphaInfo) return 255; // Graceful fallback if canvas tainted on file://
+      const ix = Math.min(alphaInfo.size - 1, Math.max(0, Math.floor(u * alphaInfo.size)));
+      const iy = Math.min(alphaInfo.size - 1, Math.max(0, Math.floor(v * alphaInfo.size)));
+      return alphaInfo.mask[iy * alphaInfo.size + ix];
+    }
+
+    function findAnatomyHit(layers, clientX, clientY, boxRect, isBone, keyName) {
+      // Pass 1: exact visible non-transparent pixel under tap
+      for (const layer of layers) {
+        const uv = getLayerLocalUV(layer, clientX, clientY, boxRect, isBone);
+        if (!uv) continue;
+        if (uv.u >= 0 && uv.u <= 1 && uv.v >= 0 && uv.v <= 1 && sampleLayerAlpha(layer, uv.u, uv.v) > 25) {
+          return layer.dataset[keyName];
+        }
+      }
+      // Pass 2: forgiving 22px touch radius finding the nearest visible opaque pixel
+      const radii = [6, 12, 18, 22];
+      const angles = 12;
+      for (const r of radii) {
+        for (let a = 0; a < angles; a++) {
+          const theta = (a / angles) * Math.PI * 2;
+          const sx = clientX + Math.cos(theta) * r;
+          const sy = clientY + Math.sin(theta) * r;
+          for (const layer of layers) {
+            const uv = getLayerLocalUV(layer, sx, sy, boxRect, isBone);
+            if (!uv) continue;
+            if (uv.u >= 0 && uv.u <= 1 && uv.v >= 0 && uv.v <= 1 && sampleLayerAlpha(layer, uv.u, uv.v) > 25) {
+              return layer.dataset[keyName];
+            }
+          }
         }
       }
       return null;
+    }
+
+    function findOrganAtPoint(clientX, clientY) {
+      const layers = Array.from(document.querySelectorAll('.anatomy-organ-layer'));
+      layers.sort((a, b) => parseFloat(b.style.zIndex || 0) - parseFloat(a.style.zIndex || 0));
+      return findAnatomyHit(layers, clientX, clientY, null, false, 'organ');
     }
 
     function findBoneAtPoint(clientX, clientY) {
       const box = document.getElementById('anatomySkeletonAssemblyBox');
       if (!box) return null;
       const boxRect = box.getBoundingClientRect();
-      if (clientX < boxRect.left || clientX > boxRect.right || clientY < boxRect.top || clientY > boxRect.bottom) {
+      if (clientX < boxRect.left - 24 || clientX > boxRect.right + 24 || clientY < boxRect.top - 24 || clientY > boxRect.bottom + 24) {
         return null;
       }
-
-      // Check rendered bone layers sorted by zIndex descending (front bones first)
       const layers = Array.from(box.querySelectorAll('.anatomy-bone-layer'));
       layers.sort((a, b) => (parseInt(b.style.zIndex || 0) - parseInt(a.style.zIndex || 0)));
+      return findAnatomyHit(layers, clientX, clientY, boxRect, true, 'bone');
+    }
 
-      for (const layer of layers) {
-        const rect = layer.getBoundingClientRect();
-        const pad = 8;
-        if (clientX >= (rect.left - pad) && clientX <= (rect.right + pad) &&
-            clientY >= (rect.top - pad) && clientY <= (rect.bottom + pad)) {
-          return layer.dataset.bone;
-        }
+    function findMuscleAtPoint(clientX, clientY) {
+      const box = document.getElementById('anatomyMuscularAssemblyBox');
+      if (!box) return null;
+      const boxRect = box.getBoundingClientRect();
+      if (clientX < boxRect.left - 24 || clientX > boxRect.right + 24 || clientY < boxRect.top - 24 || clientY > boxRect.bottom + 24) {
+        return null;
       }
-      return null;
+      const layers = Array.from(box.querySelectorAll('.anatomy-muscle-layer'));
+      layers.sort((a, b) => (parseInt(b.style.zIndex || 0) - parseInt(a.style.zIndex || 0)));
+      return findAnatomyHit(layers, clientX, clientY, null, false, 'muscle');
+    }
+
+    function updateExplorationSelectionPill(name) {
+      const pill = document.getElementById('anatomyExplorationSelectionPill');
+      const text = document.getElementById('anatomyExplorationSelectionPillText');
+      if (!pill || !text) return;
+      if (isAnatomyInExploration && name && !currentStudioOrganId) {
+        text.textContent = name;
+        pill.classList.add('visible');
+      } else {
+        pill.classList.remove('visible');
+      }
+    }
+
+    function handleExplorationSelectionPillTap() {
+      if (selectedOrganId) {
+        openOrganStudio(selectedOrganId);
+      } else if (selectedBoneId) {
+        openOrganStudio(selectedBoneId);
+      } else if (selectedMuscleId) {
+        openOrganStudio(selectedMuscleId);
+      }
     }
 
     function updateAnatomyExplorationPrompt() {
@@ -24525,6 +25208,7 @@
         promptBar.classList.remove('visible', 'can-confirm', 'is-confirmed', 'organ-prompt-active', 'studio-prompt-active');
         promptBar.style.display = 'none';
       }
+      updateExplorationSelectionPill(null);
     }
 
     function confirmAnatomyCharacter(charId) {
@@ -24534,6 +25218,8 @@
       isAnatomyCharacterConfirmed = true;
       isAnatomyInExploration = true;
       const charInfo = ANATOMY_CHARACTERS[charId];
+      const skipBtn = document.getElementById('anatomyIntroSkipBtn');
+      if (skipBtn) skipBtn.classList.add('hidden');
 
       const charEl = document.getElementById('anatomyChar_' + charId);
       if (charEl) {
@@ -24570,14 +25256,13 @@
       updateCharacterVisualTint(null);
 
       // Set proportional organ alignment parameters for confirmed character
-      const isOlder = (charId === 'older-boy' || charId === 'older-girl');
-      renderOrganAssembly(isOlder, charId);
+      renderOrganAssembly(false, charId);
 
       const organConfigs = {
         'younger-boy': { top: '4%', left: '51%', height: '61%' },
-        'older-boy': { top: '2.2%', left: '44.1%', height: '54.8%' },
-        'younger-girl': { top: '4%', left: '50%', height: '60%' },
-        'older-girl': { top: '2.2%', left: '47.0%', height: '54.8%' }
+        'older-boy': { top: '2.4%', left: '50%', height: '55.0%' },
+        'younger-girl': { top: '4.0%', left: '50%', height: '59.5%' },
+        'older-girl': { top: '2.2%', left: '50%', height: '55.0%' }
       };
       const organsEl = document.getElementById('anatomyExplorationOrgansContainer');
       const cfg = organConfigs[charId] || organConfigs['younger-boy'];
@@ -24606,10 +25291,7 @@
       };
       const charAssetSuffix = charAssetSuffixMap[charId] || 'YoungerBoy';
 
-      const muscularImg = document.getElementById('anatomyExplorationMuscularImg');
-      if (muscularImg) {
-        muscularImg.src = `assets/Muscular_${charAssetSuffix}.png`;
-      }
+      renderMuscleAssembly(charId);
       const muscularEl = document.getElementById('anatomyExplorationMuscularContainer');
       if (muscularEl) {
         muscularEl.style.opacity = '0';
@@ -24676,10 +25358,7 @@
       };
       const charAssetSuffix = charAssetSuffixMap[selectedAnatomyCharacter] || 'YoungerBoy';
 
-      const muscularImg = document.getElementById('anatomyExplorationMuscularImg');
-      if (muscularImg) {
-        muscularImg.src = `assets/Muscular_${charAssetSuffix}.png`;
-      }
+      clearMuscleSelection();
       const muscularEl = document.getElementById('anatomyExplorationMuscularContainer');
       if (muscularEl) {
         muscularEl.style.opacity = '0';
@@ -24777,6 +25456,7 @@
     function resetMagnifierToDock() {
       clearOrganSelection();
       clearBoneSelection();
+      clearMuscleSelection();
       const wrapper = document.getElementById('anatomyMagnifierWrapper');
       if (!wrapper) return;
       magnifierOffsetX = 0;
@@ -24960,7 +25640,7 @@
 
           const dx = e.clientX - startX;
           const dy = e.clientY - startY;
-          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+          if (Math.hypot(dx, dy) > 9) {
             didMove = true;
           }
 
@@ -25002,7 +25682,7 @@
             const { lensX, lensY, lensRadius } = getMagnifierLensMetrics(wrapper);
             const distToLens = Math.hypot(e.clientX - lensX, e.clientY - lensY);
 
-            if (isMagnifierOverCharacter && distToLens <= lensRadius) {
+            if (isMagnifierOverCharacter && distToLens <= lensRadius + 14) {
               if (selectedAnatomySystemId === 'organ') {
                 const clickedOrgan = findOrganAtPoint(e.clientX, e.clientY) || findOrganAtPoint(lensX, lensY);
                 if (clickedOrgan) {
@@ -25013,6 +25693,12 @@
                 const clickedBone = findBoneAtPoint(e.clientX, e.clientY) || findBoneAtPoint(lensX, lensY);
                 if (clickedBone) {
                   onBoneClicked(clickedBone);
+                  return;
+                }
+              } else if (selectedAnatomySystemId === 'muscular') {
+                const clickedMuscle = findMuscleAtPoint(e.clientX, e.clientY) || findMuscleAtPoint(lensX, lensY);
+                if (clickedMuscle) {
+                  onMuscleClicked(clickedMuscle);
                   return;
                 }
               }
@@ -25065,6 +25751,9 @@
       if (selectedAnatomySystemId !== 'skeletal') {
         clearBoneSelection();
       }
+      if (selectedAnatomySystemId !== 'muscular') {
+        clearMuscleSelection();
+      }
       updateAnatomyExplorationPrompt();
       if (isHapticsEnabled) triggerHapticFeedback(12);
       checkMagnifierOverCharacter();
@@ -25098,6 +25787,10 @@
     }
 
     function handleAnatomyPromptBarTap() {
+      if (selectedMuscleId) {
+        openOrganStudio(selectedMuscleId);
+        return;
+      }
       if (selectedBoneId) {
         openOrganStudio(selectedBoneId);
         return;
@@ -29065,6 +29758,7 @@
       stepAdvanceTimeout = setTimeout(() => {
         if (currentStep !== 1 && currentStep !== 2) return;
         currentStep = 2;
+        syncIVScrubBar(1);
 
         // Flash & update step badge
         if (stepBadge) {
@@ -29241,6 +29935,7 @@
       stepAdvanceTimeout = setTimeout(() => {
         if (currentStep !== 2 && currentStep !== 3) return;
         currentStep = 3;
+        syncIVScrubBar(2);
 
         // Flash & update step badge
         if (stepBadge) {
@@ -29294,6 +29989,7 @@
 
         currentStep = 4;
         isBandageRemoved = true;
+        syncIVScrubBar(3);
 
         if (stepBadge) {
           stepBadge.classList.add('highlight-advance');
@@ -29546,6 +30242,7 @@
       stepAdvanceTimeout = setTimeout(() => {
         if (currentStep !== 4 && currentStep !== 5) return;
         currentStep = 5;
+        syncIVScrubBar(4);
 
         // Flash & update step badge
         if (stepBadge) {
@@ -29731,6 +30428,7 @@
     // =========================================================
     function initCleanWipeStep() {
       currentStep = 6;
+      syncIVScrubBar(5);
       isPacketRipped = false;
       isTracingRip = false;
 
@@ -30108,6 +30806,7 @@
 
     function initIVNeedleStep() {
       currentStep = 8;
+      syncIVScrubBar(6);
       isDraggingIV = false;
       isIVLockedToVein = false;
       ivCountdownValue = 3;
@@ -30385,6 +31084,7 @@
 
     function onStagePokePointerDown(e) {
       if (currentStep !== 8 || !canPokeIV || isIVInserted) return;
+      if (e.target && e.target.closest && e.target.closest('.burn-scrub-bar')) return;
       e.preventDefault();
       e.stopPropagation();
       pokeInsertNeedle();
@@ -30468,6 +31168,7 @@
     // --- STEP 9: IV TAPE PLACEMENT ---
     function initTapeStep() {
       currentStep = 9;
+      syncIVScrubBar(7);
       isDraggingTape = false;
       isTapePlaced = false;
       tapeDeltaX = 0;
@@ -30722,9 +31423,11 @@
       playYouDidItSound();
     }
 
-    function resetGame() {
+    function resetGame(skipIntro = false) {
       unlockGameAudioSystem();
       playIVBackgroundMusic();
+      clearIVIntroTimers();
+      syncIVScrubBar(0);
       // Clear any pending step or celebration timeouts
       if (stepAdvanceTimeout) {
         clearTimeout(stepAdvanceTimeout);
@@ -31062,8 +31765,146 @@
 
       if (ointmentPrompt) ointmentPrompt.textContent = 'Drag ointment to elbow!';
 
-      // Trigger medical kit bag introduction sequence (bounce onto table, pop open, ointment emerge)
-      playIVIntroSequence();
+      if (skipIntro) {
+        const closedBag = document.getElementById('gameBagClosed');
+        const openBag = document.getElementById('gameBagOpen');
+        if (closedBag) {
+          closedBag.style.display = 'none';
+          closedBag.classList.remove('anim-bounce-in', 'anim-open-pop');
+        }
+        if (openBag) {
+          openBag.style.display = 'block';
+          openBag.style.opacity = '1';
+        }
+      } else {
+        // Trigger medical kit bag introduction sequence (bounce onto table, pop open, ointment emerge)
+        playIVIntroSequence();
+      }
+    }
+
+    function syncIVScrubBar(stepIdx, customPct) {
+      syncPrepScrubBar('ivScrubBar', 'ivScrubFill', 'ivScrubThumb', stepIdx, 7, customPct);
+    }
+
+    function jumpToIVSection(idx) {
+      const clamped = Math.max(0, Math.min(7, idx));
+      if (clamped === 0) {
+        resetGame(false);
+        return;
+      }
+      resetGame(true);
+
+      const stepBadgeText = document.getElementById('gameStepBadgeText');
+      const elbowZone = document.getElementById('elbowDropZone');
+      const armZone = document.getElementById('armDropZone');
+      const lotionImg = document.getElementById('gameLotionImg');
+      const bandageWrapped = document.getElementById('gameBandageWrapped');
+      const tapPrompt = document.getElementById('bandageTapPrompt');
+      const armBase = document.getElementById('gameArmBase');
+      const armWithBand = document.getElementById('gameArmWithBand');
+
+      if (clamped === 1) {
+        currentStep = 2;
+        if (stepBadgeText) stepBadgeText.textContent = 'Step 2: Place Clear Bandage';
+        if (lotionImg) {
+          lotionImg.style.transform = 'translate(-50%, -50%) scale(1)';
+          lotionImg.style.opacity = '1';
+        }
+        if (elbowZone) {
+          elbowZone.style.display = 'block';
+          elbowZone.classList.add('active');
+        }
+        const bandageWrapper = document.getElementById('gameBandageWrapper');
+        if (bandageWrapper) {
+          bandageWrapper.style.display = 'block';
+          bandageWrapper.style.opacity = '1';
+        }
+        syncIVScrubBar(1);
+      } else if (clamped === 2) {
+        currentStep = 3;
+        if (stepBadgeText) stepBadgeText.textContent = 'Step 3: Tap Bandage to Remove';
+        if (elbowZone) elbowZone.style.display = 'none';
+        if (lotionImg) {
+          lotionImg.style.transform = 'translate(-50%, -50%) scale(1)';
+          lotionImg.style.opacity = '1';
+        }
+        if (bandageWrapped) {
+          bandageWrapped.style.display = 'block';
+          bandageWrapped.style.opacity = '1';
+          bandageWrapped.style.cursor = 'pointer';
+        }
+        if (tapPrompt) {
+          tapPrompt.style.display = 'flex';
+          tapPrompt.style.opacity = '1';
+        }
+        syncIVScrubBar(2);
+      } else if (clamped === 3) {
+        currentStep = 4;
+        isBandageRemoved = true;
+        if (stepBadgeText) stepBadgeText.textContent = 'Step 4: Wipe Away Lotion';
+        if (lotionImg) {
+          lotionImg.style.transform = 'translate(-50%, -50%) scale(1)';
+          lotionImg.style.opacity = '1';
+        }
+        const washclothWrapper = document.getElementById('gameWashclothWrapper');
+        if (washclothWrapper) {
+          washclothWrapper.style.display = 'block';
+          washclothWrapper.classList.add('visible');
+          washclothWrapper.style.opacity = '1';
+        }
+        syncIVScrubBar(3);
+      } else if (clamped === 4) {
+        currentStep = 5;
+        if (stepBadgeText) stepBadgeText.textContent = 'Step 5: Place Tourniquet Band';
+        if (elbowZone) elbowZone.style.display = 'none';
+        if (armZone) armZone.style.display = 'block';
+        const bandWrapper = document.getElementById('gameBandWrapper');
+        if (bandWrapper) {
+          bandWrapper.style.display = 'block';
+          bandWrapper.style.opacity = '1';
+        }
+        syncIVScrubBar(4);
+      } else if (clamped === 5) {
+        if (elbowZone) elbowZone.style.display = 'none';
+        if (armWithBand) armWithBand.style.opacity = '1';
+        if (armBase) armBase.style.opacity = '0';
+        initCleanWipeStep();
+      } else if (clamped === 6) {
+        if (elbowZone) elbowZone.style.display = 'none';
+        if (armWithBand) armWithBand.style.opacity = '1';
+        if (armBase) armBase.style.opacity = '0';
+        initIVNeedleStep();
+      } else if (clamped === 7) {
+        if (elbowZone) elbowZone.style.display = 'none';
+        if (armWithBand) armWithBand.style.opacity = '1';
+        if (armBase) armBase.style.opacity = '0';
+        const ivWrapper = document.getElementById('gameIVWrapper');
+        const needleImg = document.getElementById('gameIVNeedleImg');
+        const catheterImg = document.getElementById('gameIVCatheterImg');
+        const stage = document.getElementById('gameStage');
+        if (ivWrapper && stage) {
+          const sRect = stage.getBoundingClientRect();
+          const sw = sRect.width || 1366;
+          const sh = sRect.height || 1024;
+          lockedVeinDeltaX = sw * (0.697 - 0.255);
+          lockedVeinDeltaY = sh * (0.608 - 0.1775);
+          ivWrapper.style.display = 'block';
+          ivWrapper.style.opacity = '1';
+          ivWrapper.classList.add('locked-vein', 'is-inserted');
+          ivWrapper.style.transform = `translate3d(${lockedVeinDeltaX + 16}px, ${lockedVeinDeltaY - 10}px, 0)`;
+          if (needleImg) needleImg.style.display = 'none';
+          if (catheterImg) {
+            catheterImg.style.display = 'block';
+            catheterImg.style.opacity = '1';
+          }
+          isIVInserted = true;
+        }
+        initTapeStep();
+      }
+    }
+
+    function startDragIVScrubBar(e) {
+      startDragPrepScrubBar(e, 'ivScrubBar', 'ivScrubTrack', 'ivScrubFill', 'ivScrubThumb', 7, jumpToIVSection);
     }
 
     // Arrow Scrolling Logic
@@ -31919,16 +32760,55 @@
       document.removeEventListener('pointerdown', onBurnStagePokePointerDown, { capture: true });
     }
 
-    function syncBurnScrubBar(stepIdx, customPct) {
-      const clamped = Math.max(0, Math.min(8, stepIdx));
-      const pct = typeof customPct === 'number' ? Math.max(0, Math.min(100, customPct)) : (clamped / 8) * 100;
-      const fill = document.getElementById('burnScrubFill');
-      const thumb = document.getElementById('burnScrubThumb');
-      if (fill) fill.style.width = pct + '%';
-      if (thumb) thumb.style.left = pct + '%';
-      document.querySelectorAll('#burnScrubBar .burn-scrub-dot').forEach((dot, i) => {
+    function syncPrepScrubBar(barId, fillId, thumbId, stepIdx, maxIdx, customPct) {
+      const clamped = Math.max(0, Math.min(maxIdx, stepIdx));
+      const pct = typeof customPct === 'number'
+        ? Math.max(0, Math.min(100, customPct))
+        : (maxIdx > 0 ? (clamped / maxIdx) * 100 : 0);
+      const fill = document.getElementById(fillId);
+      const thumb = document.getElementById(thumbId);
+      if (fill) fill.style.width = `${pct}%`;
+      if (thumb) thumb.style.left = `${pct}%`;
+      document.querySelectorAll(`#${barId} .burn-scrub-dot`).forEach((dot, i) => {
         dot.classList.toggle('active', i === clamped);
       });
+    }
+
+    function startDragPrepScrubBar(e, barId, trackId, fillId, thumbId, maxIdx, jumpFn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const bar = document.getElementById(barId);
+      const track = document.getElementById(trackId);
+      if (!bar || !track) return;
+
+      bar.classList.add('dragging');
+      let targetIdx = 0;
+
+      const updateScrub = (clientX) => {
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        targetIdx = Math.round(ratio * maxIdx);
+        syncPrepScrubBar(barId, fillId, thumbId, targetIdx, maxIdx, ratio * 100);
+      };
+
+      updateScrub(e.clientX);
+
+      const onMove = (ev) => updateScrub(ev.clientX);
+      const onUp = () => {
+        bar.classList.remove('dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        if (typeof jumpFn === 'function') jumpFn(targetIdx);
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function syncBurnScrubBar(stepIdx, customPct) {
+      syncPrepScrubBar('burnScrubBar', 'burnScrubFill', 'burnScrubThumb', stepIdx, 8, customPct);
     }
 
     function jumpToBurnSection(idx) {
@@ -33700,15 +34580,7 @@
     }
 
     function syncCatheterScrubBar(stepIdx, customPct) {
-      const clamped = Math.max(0, Math.min(6, stepIdx));
-      const pct = typeof customPct === 'number' ? Math.max(0, Math.min(100, customPct)) : (clamped / 6) * 100;
-      const fill = document.getElementById('catheterScrubFill');
-      const thumb = document.getElementById('catheterScrubThumb');
-      if (fill) fill.style.width = pct + '%';
-      if (thumb) thumb.style.left = pct + '%';
-      document.querySelectorAll('#catheterScrubBar .burn-scrub-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === clamped);
-      });
+      syncPrepScrubBar('catheterScrubBar', 'catheterScrubFill', 'catheterScrubThumb', stepIdx, 6, customPct);
     }
 
     function setCatheterPrompt(text) {
@@ -35526,6 +36398,58 @@
 
       // Start directly on the relaxing medicine decision prompt
       askNGTubeRelaxMedicine();
+      syncNGTubeScrubBar(0);
+    }
+
+    function syncNGTubeScrubBar(stepIdx, customPct) {
+      syncPrepScrubBar('ngTubeScrubBar', 'ngTubeScrubFill', 'ngTubeScrubThumb', stepIdx, 6, customPct);
+    }
+
+    function jumpToNGTubeSection(idx) {
+      const clamped = Math.max(0, Math.min(6, idx));
+      startNGTubeWelcomeSequence();
+      if (clamped === 0) return;
+
+      clearNGTubeTimers();
+      const decisionOverlay = document.getElementById('ngTubeDecisionOverlay');
+      if (decisionOverlay) decisionOverlay.classList.remove('active');
+      const tapHint = document.getElementById('ngTubeTapHint');
+      if (tapHint) tapHint.style.display = 'none';
+
+      const drinksEl = document.getElementById('ngTubeDrinksItem');
+      if (clamped === 1) {
+        promptForDrinkPreparation();
+      } else if (clamped === 2) {
+        if (drinksEl) drinksEl.style.display = 'block';
+        promptForMeasuringTape();
+      } else if (clamped === 3) {
+        if (drinksEl) drinksEl.style.display = 'block';
+        startNGTubePrepStep();
+      } else if (clamped === 4) {
+        if (drinksEl) drinksEl.style.display = 'block';
+        showNGTubeMazeIntro();
+      } else if (clamped === 5) {
+        startNGTubeFaceTapeStep();
+      } else if (clamped === 6) {
+        isNGTubeFaceTapeSecured = true;
+        const patientWithTube = document.getElementById('ngTubePatientWithTube');
+        if (patientWithTube) patientWithTube.style.display = 'block';
+        const tapeItem = document.getElementById('ngTubeFaceTapeItem');
+        if (tapeItem) {
+          tapeItem.style.display = 'block';
+          tapeItem.classList.remove('dragging');
+          tapeItem.classList.add('snapped');
+          tapeItem.style.left = `${NG_TUBE_CHEEK_TARGET_X}%`;
+          tapeItem.style.top = `${NG_TUBE_CHEEK_TARGET_Y}%`;
+          const tapeImg = tapeItem.querySelector('img');
+          if (tapeImg) tapeImg.src = 'assets/NGTubeFaceTapeSecured.png';
+        }
+        startNGTubeCupsSwipeStep();
+      }
+    }
+
+    function startDragNGTubeScrubBar(e) {
+      startDragPrepScrubBar(e, 'ngTubeScrubBar', 'ngTubeScrubTrack', 'ngTubeScrubFill', 'ngTubeScrubThumb', 6, jumpToNGTubeSection);
     }
 
     function askNGTubeRelaxMedicine() {
@@ -35772,6 +36696,7 @@
     function promptForDrinkPreparation() {
       clearNGTubeTimers();
       ngTubeCurrentStep = 'waiting_drink_tap';
+      syncNGTubeScrubBar(1);
 
       const promptText = document.getElementById('ngTubePromptText');
       const promptBar = document.getElementById('ngTubePromptBar') || document.getElementById('ngTubeBottomPromptBar');
@@ -35824,6 +36749,7 @@
     function promptForMeasuringTape() {
       clearNGTubeTimers();
       ngTubeCurrentStep = 'drag_measuring_tape';
+      syncNGTubeScrubBar(2);
       isDraggingNGTubeTape = false;
       isNGTubeTapeMeasured = false;
       ngTubeTapeProgress = 0.0;
@@ -36056,6 +36982,7 @@
 
     function startNGTubePrepStep() {
       ngTubeCurrentStep = 'prep_tube_jelly';
+      syncNGTubeScrubBar(3);
       isNGTubeJellyApplied = false;
 
       const promptText = document.getElementById('ngTubePromptText');
@@ -36122,6 +37049,7 @@
     function showNGTubeMazeIntro() {
       clearNGTubeTimers();
       ngTubeCurrentStep = 'maze_intro';
+      syncNGTubeScrubBar(4);
 
       const promptText = document.getElementById('ngTubePromptText');
       const promptBar = document.getElementById('ngTubePromptBar') || document.getElementById('ngTubeBottomPromptBar');
@@ -36745,6 +37673,7 @@
       clearNGTubeTimers();
       stopNGTubeMazeConfetti();
       ngTubeCurrentStep = 'secure_face_tape';
+      syncNGTubeScrubBar(5);
       isDraggingNGTubeFaceTape = false;
       isNGTubeFaceTapeSecured = false;
 
@@ -36984,6 +37913,7 @@
     // =========================================================
     function startNGTubeCupsSwipeStep() {
       ngTubeCurrentStep = 'swipe_cups';
+      syncNGTubeScrubBar(6);
       isNGTubeDrinksSwiped = false;
       isNGTubeDrinksSwiping = false;
 
@@ -37789,6 +38719,7 @@
       clearPortAccessTimers();
       playPortBackgroundMusic();
       portAccessCurrentStep = 'welcome';
+      syncPortScrubBar(0);
       isDraggingPortGown = false;
       isDraggingPortLMX = false;
       isDraggingPortBandage = false;
@@ -38418,6 +39349,7 @@
     // Sequence 5: LMX Cream Tube Appearance
     function showPortLMXTube() {
       portAccessCurrentStep = 'lmx_ready';
+      syncPortScrubBar(1);
       isPortOverPort = false;
       isPortSqueezing = false;
       portSqueezeProgress = 0;
@@ -38998,6 +39930,7 @@
     // Sequence 8: 30-Minute Timer Popup & Fluid Green Sweep Animation
     function startPortTimerAnimation() {
       portAccessCurrentStep = 'timer_running';
+      syncPortScrubBar(2);
       setPortAccessPrompt("Keep it on for 30 minutes to numb the port area.");
 
       const modal = document.getElementById('portTimerModal');
@@ -39221,6 +40154,7 @@
 
     function showPortMaskStep() {
       portAccessCurrentStep = 'mask_step';
+      syncPortScrubBar(3);
       setPortAccessPrompt("Tap the mask to put one on yourself and your patient so everyone is safe!");
 
       const maskItem = document.getElementById('portMaskItem');
@@ -39277,6 +40211,7 @@
     // Sequence 9: Gauze Pad Wipe to Ensure Port Area is Dry
     function showPortGauzeStep() {
       portAccessCurrentStep = 'gauze_ready';
+      syncPortScrubBar(4);
       portGauzeSweepCount = 0;
       portGauzeCursorSide = null;
       portGauzeCursorSideY = null;
@@ -39929,6 +40864,7 @@
 
     function showPortNeedleStep() {
       portAccessCurrentStep = 'needle_ready';
+      syncPortScrubBar(5);
       isDraggingPortNeedle = false;
       isPortNeedleAccessed = false;
       isNeedleOverPort = false;
@@ -40165,6 +41101,7 @@
 
     function showPortSwabStep() {
       portAccessCurrentStep = 'swab_ready';
+      syncPortScrubBar(6);
       isDraggingPortSwab = false;
       isPortSwabComplete = false;
       portSwabLastTipX = null;
@@ -40453,6 +41390,7 @@
 
     function showPortTegadermStep() {
       portAccessCurrentStep = 'tegaderm_ready';
+      syncPortScrubBar(7);
       isDraggingPortTegaderm = false;
       isPortTegadermApplied = false;
       isTegadermOverPort = false;
@@ -41067,6 +42005,75 @@
       }
     }
 
+    function syncPortScrubBar(stepIdx, customPct) {
+      syncPrepScrubBar('portScrubBar', 'portScrubFill', 'portScrubThumb', stepIdx, 7, customPct);
+    }
+
+    function jumpToPortSection(idx) {
+      const clamped = Math.max(0, Math.min(7, idx));
+      if (typeof stopPortConfetti === 'function') stopPortConfetti();
+      initPortAccess();
+      clearPortAccessTimers();
+
+      if (clamped === 0) {
+        showPortFoldedGown(false);
+        return;
+      }
+
+      const welcomePhase = document.getElementById('portWelcomePhase');
+      const chestPhase = document.getElementById('portChestPhase');
+      const bdImg = document.getElementById('portBackdropImg');
+      const maskLayer = document.getElementById('portPatientMaskLayer');
+      const needleTubeLayer = document.getElementById('portNeedleWithTubeLayer');
+
+      if (bdImg) bdImg.src = 'assets/PortAccess/Chest Screen BG.png';
+      if (welcomePhase) {
+        welcomePhase.style.display = 'none';
+        welcomePhase.style.opacity = '0';
+      }
+      if (chestPhase) {
+        chestPhase.style.display = 'block';
+        chestPhase.style.opacity = '1';
+        chestPhase.style.transform = 'scale(1)';
+        chestPhase.style.transition = '';
+      }
+
+      if (clamped >= 4 && maskLayer) {
+        maskLayer.style.display = 'block';
+        maskLayer.style.opacity = '1';
+      }
+      if (clamped >= 6 && needleTubeLayer) {
+        needleTubeLayer.style.display = 'block';
+        needleTubeLayer.style.opacity = '1';
+      }
+
+      if (clamped === 1) {
+        showPortLMXTube();
+      } else if (clamped === 2) {
+        preloadPortOintmentImages();
+        const bandageLayer = document.getElementById('portClearBandageLayer');
+        if (bandageLayer) {
+          bandageLayer.style.display = 'block';
+          bandageLayer.style.opacity = '1';
+        }
+        startPortTimerAnimation();
+      } else if (clamped === 3) {
+        showPortMaskStep();
+      } else if (clamped === 4) {
+        showPortGauzeStep();
+      } else if (clamped === 5) {
+        showPortNeedleStep();
+      } else if (clamped === 6) {
+        showPortSwabStep();
+      } else if (clamped === 7) {
+        showPortTegadermStep();
+      }
+    }
+
+    function startDragPortScrubBar(e) {
+      startDragPrepScrubBar(e, 'portScrubBar', 'portScrubTrack', 'portScrubFill', 'portScrubThumb', 7, jumpToPortSection);
+    }
+
     // =========================================================
     // MRI PROCEDURE & ROOM EXPLORATION
     // =========================================================
@@ -41351,6 +42358,7 @@
     function startMRIWelcomeSequence() {
       clearMRITimers();
       updateResponsiveLayout();
+      syncMRIScrubBar(0);
       mriHasTransitioned = false;
       mriAllSpotsClicked = false;
       mriLightsOff = false;
@@ -41631,6 +42639,7 @@
 
     function showMRITurnOffLightsPrompt() {
       if (mriLightsOff) return;
+      syncMRIScrubBar(1);
       const promptBar = document.getElementById('mriBottomPromptBar');
       const promptText = document.getElementById('mriPromptText');
       const promptDot = document.getElementById('mriPromptDot');
@@ -41762,6 +42771,7 @@
     function triggerMRIInsideTransition() {
       if (mriInsideActive) return;
       mriInsideActive = true;
+      syncMRIScrubBar(3);
       if (mriInsideTimer) {
         clearTimeout(mriInsideTimer);
         mriInsideTimer = null;
@@ -42171,6 +43181,7 @@
 
       // Transition to MRI Bed Empty Screen
       mriBedActive = true;
+      syncMRIScrubBar(4);
       mriBedFull = false;
       mriBedSlidIn = false;
       mriBedDragActive = false;
@@ -42313,6 +43324,7 @@
 
     function showMRIHoldingStillPrompt() {
       if (mriStillGameActive || mriStillGameDone) return;
+      syncMRIScrubBar(5);
       setMRIStillPrompt(null, "Your most important job during the MRI is to hold perfectly still!");
       const stillIntro = document.getElementById('mriStillIntroOverlay');
       if (stillIntro) {
@@ -43048,6 +44060,7 @@
 
     function transitionToMRIGlowAndDraggableBed() {
       if (!mriBedActive) return;
+      syncMRIScrubBar(6);
       const glowBgImg = document.getElementById('mriGlowBgImg');
       const draggableBed = document.getElementById('mriDraggableBed');
       const glowTopImg = document.getElementById('mriGlowTopImg');
@@ -43399,6 +44412,7 @@
       }
       mriContrastActive = true;
       mriContrastPercent = 50;
+      syncMRIScrubBar(2);
       triggerHapticFeedback(true);
 
       const overlay = document.getElementById('mriContrastOverlay');
@@ -43699,6 +44713,111 @@
         successOverlay.setAttribute('aria-hidden', 'true');
       }
       goToPreparations();
+    }
+
+    function syncMRIScrubBar(stepIdx, customPct) {
+      syncPrepScrubBar('mriScrubBar', 'mriScrubFill', 'mriScrubThumb', stepIdx, 6, customPct);
+    }
+
+    function jumpToMRISection(idx) {
+      const clamped = Math.max(0, Math.min(6, idx));
+      if (typeof stopMRIConfetti === 'function') stopMRIConfetti();
+      if (typeof stopMRISalsaMusic === 'function') stopMRISalsaMusic();
+      const successOverlay = document.getElementById('mriSuccessOverlay');
+      if (successOverlay) {
+        successOverlay.classList.remove('visible');
+        successOverlay.setAttribute('aria-hidden', 'true');
+      }
+      const allDoneBtn = document.getElementById('mriAllDoneBtn');
+      if (allDoneBtn) allDoneBtn.classList.remove('visible');
+
+      mriStillGameActive = false;
+      mriStillGameDone = false;
+      mriBedActive = false;
+      mriBedFull = false;
+      mriBedSlidIn = false;
+      mriBedCanSlideOut = false;
+      mriBedSlidOut = false;
+      mriContrastActive = false;
+
+      startMRIWelcomeSequence();
+      clearMRITimers();
+
+      const welcomeScreen = document.getElementById('mriWelcomeScreen');
+      const roomLightsOn = document.getElementById('mriRoomLightsOn');
+      const highlights = document.getElementById('mriPartsHighlights');
+      const tapPrompt = document.getElementById('mriTapToStart');
+      const backdropImg = document.querySelector('#mriBackdrop img');
+
+      if (clamped === 0) {
+        triggerMRIRoomTransition();
+        syncMRIScrubBar(0);
+        return;
+      }
+
+      if (tapPrompt) tapPrompt.style.display = 'none';
+      if (welcomeScreen) welcomeScreen.classList.add('transition-out');
+      mriHasTransitioned = true;
+
+      if (clamped === 1) {
+        if (highlights) {
+          highlights.style.display = 'block';
+          highlights.style.pointerEvents = 'auto';
+        }
+        ['mriSpotScanner', 'mriSpotBed', 'mriSpotMonitors'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+        mriClickedSpots.clear();
+        MRI_DISCOVERY_PARTS.forEach((p) => mriClickedSpots.add(p));
+        mriAllSpotsClicked = true;
+        showMRITurnOffLightsPrompt();
+      } else if (clamped === 2) {
+        mriAllSpotsClicked = true;
+        turnOffMRILights();
+        startMRIContrastComparison();
+      } else if (clamped === 3) {
+        mriLightsOff = true;
+        mriMonitorsDone = true;
+        if (roomLightsOn) roomLightsOn.classList.add('lights-turned-off');
+        if (backdropImg) backdropImg.src = 'assets/MRIRoomLightsOn.png';
+        triggerMRIInsideTransition();
+      } else if (clamped === 4) {
+        mriLightsOff = true;
+        mriMonitorsDone = true;
+        if (roomLightsOn) roomLightsOn.classList.add('lights-turned-off');
+        if (backdropImg) backdropImg.src = 'assets/MRIRoomLightsOn.png';
+        onMRIAllDoneTap();
+      } else if (clamped === 5 || clamped === 6) {
+        mriLightsOff = true;
+        mriMonitorsDone = true;
+        if (roomLightsOn) roomLightsOn.classList.add('lights-turned-off');
+        if (backdropImg) backdropImg.src = 'assets/MRIRoomLightsOn.png';
+        onMRIAllDoneTap();
+        const bedHotspot = document.getElementById('mriBedHotspot');
+        const staticBedEmpty = document.getElementById('mriStaticBedEmptyImg');
+        const draggableBed = document.getElementById('mriDraggableBed');
+        if (bedHotspot) { bedHotspot.style.display = 'none'; bedHotspot.style.pointerEvents = 'none'; }
+        if (staticBedEmpty) { staticBedEmpty.style.opacity = '0'; staticBedEmpty.style.pointerEvents = 'none'; staticBedEmpty.classList.remove('bed-tap-glow'); }
+        if (draggableBed) {
+          draggableBed.classList.remove('slid-in', 'dragging');
+          draggableBed.style.transform = 'translateY(22%)';
+          draggableBed.style.opacity = '1';
+          draggableBed.style.pointerEvents = 'auto';
+        }
+        mriBedFull = true;
+        if (clamped === 5) {
+          showMRIHoldingStillPrompt();
+        } else {
+          mriStillGameDone = true;
+          transitionToMRIGlowAndDraggableBed();
+          setMRIStillPrompt(null, "Drag the bed up into the machine!");
+        }
+      }
+    }
+
+    function startDragMRIScrubBar(e) {
+      startDragPrepScrubBar(e, 'mriScrubBar', 'mriScrubTrack', 'mriScrubFill', 'mriScrubThumb', 6, jumpToMRISection);
     }
 
     function handleMRIStageTap(event) {
@@ -44600,6 +45719,7 @@
     function renderPICCStage() {
       const total = PICC_STEPS.length;
       const isDone = piccStepIndex >= total;
+      syncPICCScrubBar(Math.min(total - 1, Math.max(0, piccStepIndex)));
       const step = isDone ? PICC_STEPS[total - 1] : PICC_STEPS[piccStepIndex];
       const stepId = step ? step.id : '';
 
@@ -44703,6 +45823,19 @@
       advancePICCStep();
     }
 
+    function syncPICCScrubBar(stepIdx, customPct) {
+      syncPrepScrubBar('piccScrubBar', 'piccScrubFill', 'piccScrubThumb', stepIdx, 7, customPct);
+    }
+
+    function jumpToPICCSection(idx) {
+      piccStepIndex = Math.max(0, Math.min(7, idx));
+      renderPICCStage();
+    }
+
+    function startDragPICCScrubBar(e) {
+      startDragPrepScrubBar(e, 'piccScrubBar', 'piccScrubTrack', 'piccScrubFill', 'piccScrubThumb', 7, jumpToPICCSection);
+    }
+
     // =========================================================
     // OR ANESTHESIA INDUCTION PREPARATION (UNIVERSAL)
     // =========================================================
@@ -44715,7 +45848,6 @@
     let orMaskScent = 'Bubblegum';
     let orInductionCount = 0;
     let orWokeUp = false;
-    let orFamilyJoined = false;
     let orStepTimer = null;
     let orStepTimer2 = null;
     let orConfettiAnimId = null;
@@ -44948,6 +46080,7 @@
       if (orStepTimer) { clearTimeout(orStepTimer); orStepTimer = null; }
       if (orStepTimer2) { clearTimeout(orStepTimer2); orStepTimer2 = null; }
       if (orHallwayAnimId) { cancelAnimationFrame(orHallwayAnimId); orHallwayAnimId = null; }
+      if (typeof resetORPovBlink === 'function') resetORPovBlink();
       if (typeof orMaskBreathTimer !== 'undefined' && orMaskBreathTimer) {
         clearTimeout(orMaskBreathTimer);
         orMaskBreathTimer = null;
@@ -44997,6 +46130,7 @@
       if (el) el.textContent = text;
       const bar = document.getElementById('orAnesthesiaPromptBar');
       if (bar) {
+        if (orCurrentStep !== 'recovery') bar.style.display = '';
         bar.classList.remove('highlight-advance');
         if (pulse) {
           void bar.offsetWidth;
@@ -45053,7 +46187,6 @@
       orMaskScent = 'Bubblegum';
       orInductionCount = 0;
       orWokeUp = false;
-      orFamilyJoined = false;
 
       enterORPreopStep();
       if (typeof updateResponsiveLayout === 'function') updateResponsiveLayout();
@@ -45513,6 +46646,7 @@
       if (maskPanel) maskPanel.style.display = 'none';
       if (ivPanel) ivPanel.style.display = 'none';
       if (veil) veil.classList.remove('visible');
+      if (typeof resetORPovBlink === 'function') resetORPovBlink();
       resetORMaskCondensedState();
       if (typeof resetORIVPrepState === 'function') resetORIVPrepState();
 
@@ -46378,7 +47512,7 @@
     // 1. Alcohol Clean Wipe (2 passes over elbow)
     // 2. Guide IV to Vein & Tap to Insert Soft Straw
     // 3. Tape IV Down
-    // 4. Send Sleepy Medicine (3 gentle taps)
+    // 4. Send Sleepy Medicine (1 gentle tap)
     // =========================================================
     const OR_IV_WIPE_TARGET = 2;
 
@@ -46498,10 +47632,9 @@
       }
 
       if (sleepCtrls) sleepCtrls.style.display = 'none';
-      document.querySelectorAll('#orIVDropDots .or-progress-pip').forEach((p) => p.classList.remove('filled'));
       if (dropBtn) {
         dropBtn.disabled = false;
-        dropBtn.textContent = 'Send Sleepy Medicine (1 of 3)';
+        dropBtn.textContent = 'Send Sleepy Medicine';
       }
     }
 
@@ -46513,7 +47646,10 @@
       const elbow = document.getElementById('orIVElbowZone');
 
       if (wipePrompt) wipePrompt.textContent = 'Wipe the arm clean!';
-      if (elbow) elbow.classList.add('active');
+      if (elbow) {
+        elbow.style.display = 'block';
+        elbow.classList.add('active');
+      }
       if (wipeWrap) {
         wipeWrap.style.display = 'block';
         const t = setTimeout(() => {
@@ -47081,23 +48217,20 @@
       orInductionCount = 0;
       const sleepCtrls = document.getElementById('orIVSleepControls');
       const dropBtn = document.getElementById('orIVDropBtn');
-      document.querySelectorAll('#orIVDropDots .or-progress-pip').forEach((p) => p.classList.remove('filled'));
       if (dropBtn) {
         dropBtn.disabled = false;
-        dropBtn.textContent = 'Send Sleepy Medicine (1 of 3)';
+        dropBtn.textContent = 'Send Sleepy Medicine';
       }
       if (sleepCtrls) sleepCtrls.style.display = 'flex';
-      setORPrompt('Step 4: Your tiny IV straw is cozy and ready! Tap 3 times to send gentle sleepy medicine.');
+      setORPrompt('Step 4: Your tiny IV straw is cozy and ready! Tap below to send gentle sleepy medicine.');
     }
 
     function giveORIVSleepDrop() {
-      if (orIVStep !== 'sleep' || orInductionCount >= 3) return;
-      orInductionCount += 1;
+      if (orIVStep !== 'sleep' || orInductionCount >= 1) return;
+      orInductionCount = 1;
       const pulse = document.getElementById('orIVSleepPulse');
-      const dots = document.querySelectorAll('#orIVDropDots .or-progress-pip');
       const btn = document.getElementById('orIVDropBtn');
 
-      if (dots[orInductionCount - 1]) dots[orInductionCount - 1].classList.add('filled');
       if (pulse) {
         pulse.classList.remove('active');
         void pulse.offsetWidth;
@@ -47106,72 +48239,163 @@
       if (typeof playSparkleSound === 'function') playSparkleSound();
       if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(true);
 
-      if (orInductionCount < 3) {
-        if (btn) btn.textContent = `Send Sleepy Medicine (${orInductionCount + 1} of 3)`;
-      } else {
-        if (btn) { btn.disabled = true; btn.textContent = 'Fast Asleep!'; }
-        triggerORSleepTransition();
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Fast Asleep!';
       }
+      const tSleep = setTimeout(triggerORSleepTransition, 360);
+      orIVSeqTimers.push(tSleep);
+    }
+
+    let orSleepTimers = [];
+
+    function clearORSleepTimers() {
+      orSleepTimers.forEach((t) => clearTimeout(t));
+      orSleepTimers = [];
+    }
+
+    function resetORPovBlink() {
+      clearORSleepTimers();
+      ['orPovBlinkOverlay', 'orWakePovOverlay'].forEach((id) => {
+        const pov = document.getElementById(id);
+        if (pov) {
+          pov.classList.remove('active', 'instant-on', 'blink-closed', 'heavy-lids', 'fade-to-black', 'asleep');
+          pov.setAttribute('aria-hidden', 'true');
+        }
+      });
+      const veil = document.getElementById('orSleepVeil');
+      if (veil) veil.classList.remove('visible');
     }
 
     function triggerORSleepTransition() {
+      resetORPovBlink();
+      const pov = document.getElementById('orPovBlinkOverlay');
       const veil = document.getElementById('orSleepVeil');
-      if (veil) veil.classList.add('visible');
+
+      setORPrompt('Rest your eyes and take a deep breath...');
       if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
-      setORPrompt('Sweet dreams! You are fast asleep while your surgical team takes wonderful care of you.');
-      orStepTimer = setTimeout(enterORRecoveryStep, 2100);
+
+      if (pov) {
+        pov.classList.add('active');
+        pov.setAttribute('aria-hidden', 'false');
+
+        // 1. First sleepy blink closed at +0.85s
+        const t1 = setTimeout(() => {
+          pov.classList.add('blink-closed');
+        }, 850);
+        orSleepTimers.push(t1);
+
+        // 2. Reopen with heavy drowsy eyelids at +1.20s
+        const t2 = setTimeout(() => {
+          pov.classList.remove('blink-closed');
+          pov.classList.add('heavy-lids');
+        }, 1200);
+        orSleepTimers.push(t2);
+
+        // 3. Final slow blink & fade to black + "Sweet Dreams!" at +2.05s
+        const t3 = setTimeout(() => {
+          pov.classList.remove('heavy-lids');
+          pov.classList.add('fade-to-black');
+          if (veil) veil.classList.add('visible');
+          setORPrompt('Sweet dreams! You are fast asleep while your surgical team takes wonderful care of you.');
+        }, 2050);
+        orSleepTimers.push(t3);
+
+        // 4. Transition smoothly to Recovery Room at +4.25s
+        orStepTimer = setTimeout(enterORRecoveryStep, 4250);
+      } else {
+        if (veil) veil.classList.add('visible');
+        setORPrompt('Sweet dreams! You are fast asleep while your surgical team takes wonderful care of you.');
+        orStepTimer = setTimeout(enterORRecoveryStep, 2200);
+      }
     }
 
     function enterORRecoveryStep() {
       clearORAnesthesiaTimers();
       orCurrentStep = 'recovery';
       orWokeUp = false;
-      orFamilyJoined = false;
       hideAllORScenes();
       syncORScrubBar(4);
-      setORBackdrop('assets/GalleryRoomSedation.png');
+      setORBackdrop('assets/ORRecoveryRoomBG.png');
 
+      const recPanel = document.getElementById('orRecoveryPanel');
       const title = document.getElementById('orRecoveryTitle');
       const desc = document.getElementById('orRecoveryDesc');
-      const familyBanner = document.getElementById('orFamilyBanner');
-      const wakeBtn = document.getElementById('orWakeUpBtn');
-      const familyBtn = document.getElementById('orInviteFamilyBtn');
-      if (title) title.textContent = 'Surgery Is All Finished!';
-      if (desc) desc.textContent = "You're waking up slowly in the cozy recovery room under a warm blanket. Tap below to stretch and open your eyes!";
-      if (familyBanner) familyBanner.style.display = 'none';
-      if (wakeBtn) { wakeBtn.style.display = 'inline-flex'; wakeBtn.disabled = false; }
-      if (familyBtn) { familyBtn.style.display = 'none'; familyBtn.disabled = false; }
+      const finishBtn = document.getElementById('orFinishPrepBtn');
+      const promptBar = document.getElementById('orAnesthesiaPromptBar');
+      if (promptBar) promptBar.style.display = 'none';
+      if (recPanel) recPanel.classList.remove('wake-visible');
+      if (title) title.textContent = "You're Awake!";
+      if (desc) desc.textContent = "Right after waking up, you might feel a little weird or not quite like yourself — maybe groggy, disoriented, sleepy, or dizzy. Don't worry, because that is only temporary, which means it only lasts for a little bit. You will feel like yourself again in the next few hours!";
+      if (finishBtn) finishBtn.disabled = false;
 
       const scene = document.getElementById('orRecoveryScene');
       if (scene) scene.classList.add('active');
-      setORPrompt('Now you wake up safely in the recovery room! Tap to wake up and bring your family in to join you.');
+
+      startORWakeUpBlinkSequence();
+    }
+
+    function startORWakeUpBlinkSequence() {
+      const wakePov = document.getElementById('orWakePovOverlay');
+      const recPanel = document.getElementById('orRecoveryPanel');
+
+      if (!wakePov) {
+        if (recPanel) recPanel.classList.add('wake-visible');
+        wakeUpInORRecovery();
+        return;
+      }
+
+      // Start immediately from closed dark eyes (reverse of falling asleep) with zero flash
+      wakePov.classList.remove('blink-closed', 'heavy-lids', 'asleep');
+      wakePov.classList.add('instant-on', 'active', 'fade-to-black');
+      wakePov.setAttribute('aria-hidden', 'false');
+      setORPrompt("You're starting to wake up softly in the recovery room...");
+
+      // Allow instant black paint first, then re-enable smooth transitions
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          wakePov.classList.remove('instant-on');
+        });
+      });
+
+      // 1. +0.35s: Black fades away and drowsy heavy eyelids begin to part open
+      const w1 = setTimeout(() => {
+        wakePov.classList.remove('fade-to-black');
+        wakePov.classList.add('heavy-lids');
+      }, 350);
+      orSleepTimers.push(w1);
+
+      // 2. +1.45s: Quick sleepy blink closed as eyes adjust to the morning light
+      const w2 = setTimeout(() => {
+        wakePov.classList.remove('heavy-lids');
+        wakePov.classList.add('blink-closed');
+      }, 1450);
+      orSleepTimers.push(w2);
+
+      // 3. +1.75s: Eyelids open wide revealing the cozy sunlit recovery room
+      const w3 = setTimeout(() => {
+        wakePov.classList.remove('blink-closed');
+      }, 1750);
+      orSleepTimers.push(w3);
+
+      // 4. +2.35s: Fade out POV eye vignette & reveal comforting wake-up explanation
+      const w4 = setTimeout(() => {
+        wakePov.classList.remove('active');
+        wakePov.setAttribute('aria-hidden', 'true');
+        if (recPanel) recPanel.classList.add('wake-visible');
+        wakeUpInORRecovery();
+      }, 2350);
+      orSleepTimers.push(w4);
     }
 
     function wakeUpInORRecovery() {
       if (orWokeUp) return;
       orWokeUp = true;
-      const title = document.getElementById('orRecoveryTitle');
-      const desc = document.getElementById('orRecoveryDesc');
-      const wakeBtn = document.getElementById('orWakeUpBtn');
-      const familyBtn = document.getElementById('orInviteFamilyBtn');
+      const recPanel = document.getElementById('orRecoveryPanel');
+      const promptBar = document.getElementById('orAnesthesiaPromptBar');
+      if (promptBar) promptBar.style.display = 'none';
       if (typeof playSparkleSound === 'function') playSparkleSound();
-      if (title) title.textContent = 'Good Morning! You Did Amazing!';
-      if (desc) desc.textContent = 'Your nurse is right beside you, and your family is waiting right outside to see you!';
-      if (wakeBtn) wakeBtn.style.display = 'none';
-      if (familyBtn) familyBtn.style.display = 'inline-flex';
-      setORPrompt("You're awake in the recovery room! Tap to invite your family in to join you.");
-    }
-
-    function inviteFamilyToORRecovery() {
-      if (orFamilyJoined) return;
-      orFamilyJoined = true;
-      const familyBanner = document.getElementById('orFamilyBanner');
-      const familyBtn = document.getElementById('orInviteFamilyBtn');
-      if (familyBanner) familyBanner.style.display = 'flex';
-      if (familyBtn) familyBtn.disabled = true;
-      if (typeof playYouDidItChimeSound === 'function') playYouDidItChimeSound();
-      setORPrompt('Yay! Your family joined you in the recovery room!');
-      orStepTimer = setTimeout(enterORDoneStep, 1800);
+      if (recPanel) recPanel.classList.add('wake-visible');
     }
 
     function enterORDoneStep() {

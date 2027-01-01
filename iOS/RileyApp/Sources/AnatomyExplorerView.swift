@@ -1,5 +1,50 @@
 import SwiftUI
 import AVFoundation
+#if canImport(UIKit)
+import UIKit
+#endif
+
+private final class AnatomyAlphaHitCache {
+    static let shared = AnatomyAlphaHitCache()
+    private var cache: [String: (width: Int, height: Int, alpha: [UInt8])] = [:]
+
+    func sampleAlpha(imageName: String, u: CGFloat, v: CGFloat) -> UInt8 {
+        guard u >= 0, u <= 1, v >= 0, v <= 1 else { return 0 }
+        guard let entry = mask(for: imageName) else { return 255 }
+        let ix = min(entry.width - 1, max(0, Int(u * CGFloat(entry.width))))
+        let iy = min(entry.height - 1, max(0, Int(v * CGFloat(entry.height))))
+        return entry.alpha[iy * entry.width + ix]
+    }
+
+    private func mask(for imageName: String) -> (width: Int, height: Int, alpha: [UInt8])? {
+        if let existing = cache[imageName] { return existing }
+        #if canImport(UIKit)
+        guard let uiImage = UIImage(named: imageName), let cgImage = uiImage.cgImage else {
+            return nil
+        }
+        let size = 96
+        var alphaBytes = [UInt8](repeating: 0, count: size * size)
+        guard let ctx = CGContext(
+            data: &alphaBytes,
+            width: size,
+            height: size,
+            bitsPerComponent: 8,
+            bytesPerRow: size,
+            space: CGColorSpaceCreateDeviceGray(),
+            bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue
+        ) else {
+            return nil
+        }
+        ctx.interpolationQuality = .medium
+        ctx.draw(cgImage, in: CGRect(x: 0, y: 0, width: size, height: size))
+        let entry = (width: size, height: size, alpha: alphaBytes)
+        cache[imageName] = entry
+        return entry
+        #else
+        return nil
+        #endif
+    }
+}
 
 public struct AnatomicalOrganItem: Identifiable {
     public let id: String
@@ -66,6 +111,30 @@ public struct AnatomicalBonePiece: Identifiable {
         self.width = width
         self.height = height
         self.rotationAngle = rotationAngle
+        self.zIndex = zIndex
+        self.imageName = imageName
+    }
+}
+
+public struct AnatomicalMuscleGroupPiece: Identifiable {
+    public let id: String
+    public let groupId: String
+    public let name: String
+    public let left: CGFloat
+    public let top: CGFloat
+    public let width: CGFloat
+    public let height: CGFloat
+    public let zIndex: Double
+    public let imageName: String
+
+    public init(id: String, groupId: String, name: String, left: CGFloat, top: CGFloat, width: CGFloat, height: CGFloat, zIndex: Double, imageName: String) {
+        self.id = id
+        self.groupId = groupId
+        self.name = name
+        self.left = left
+        self.top = top
+        self.width = width
+        self.height = height
         self.zIndex = zIndex
         self.imageName = imageName
     }
@@ -144,6 +213,7 @@ public struct AnatomyExplorerView: View {
     @State private var isPromptVisible = false
     @State private var chasePhase = 0
     @State private var chaseTimer: Timer? = nil
+    @State private var pendingWorkItems: [DispatchWorkItem] = []
     @State private var selectedCharacter: String? = nil
     @State private var isConfirmed = false
     @State private var isMagnifierActive = false
@@ -161,6 +231,7 @@ public struct AnatomyExplorerView: View {
     @State private var isDraggingSkinTone = false
     @State private var selectedOrganId: String? = nil
     @State private var selectedBoneId: String? = nil
+    @State private var selectedMuscleId: String? = nil
     @State private var activeStudioOrgan: OrganStudioItem? = nil
     @State private var selectedStudioColor: StudioColor = .blue
     @State private var selectedStudioTool: StudioTool = .pencil
@@ -438,6 +509,7 @@ public struct AnatomyExplorerView: View {
                                     isSystemSelectionSecondary = false
                                     selectedOrganId = nil
                                     selectedBoneId = nil
+                                    selectedMuscleId = nil
                                 }
                             } else {
                                 onBackToHome()
@@ -479,6 +551,35 @@ public struct AnatomyExplorerView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                         .allowsHitTesting(selectedCharacter != nil && !isConfirmed)
                 }
+
+                // 6. Skip Intro Button (Visible while curtains / sign intro is active)
+                if !curtainsCleared && !isConfirmed && activeStudioOrgan == nil {
+                    Button(action: {
+                        skipAnimationSequence()
+                    }) {
+                        Text("Skip")
+                            .font(.system(size: 13.5, weight: .semibold, design: .rounded))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 8)
+                            .background(
+                                Capsule()
+                                    .fill(Color(red: 15/255, green: 23/255, blue: 42/255).opacity(0.55))
+                                    .background(.ultraThinMaterial, in: Capsule())
+                            )
+                            .overlay(
+                                Capsule()
+                                    .stroke(Color.white.opacity(0.45), lineWidth: 1)
+                            )
+                            .shadow(color: Color.black.opacity(0.35), radius: 8, y: 3)
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                    .padding(.trailing, max(proxy.safeAreaInsets.trailing, 18) + 16)
+                    .padding(.bottom, isPromptVisible ? 70 : (max(proxy.safeAreaInsets.bottom, 18) + 16))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    .zIndex(40)
+                    .transition(.opacity)
+                }
             }
         }
         .ignoresSafeArea(.all)
@@ -486,6 +587,7 @@ public struct AnatomyExplorerView: View {
             startAnimationSequence()
         }
         .onDisappear {
+            cancelPendingSequence()
             stopChaseTimer()
         }
     }
@@ -645,7 +747,39 @@ public struct AnatomyExplorerView: View {
     }
     
     // MARK: - Animation Sequence
+    private func scheduleAfter(_ delay: TimeInterval, _ action: @escaping () -> Void) {
+        let work = DispatchWorkItem(block: action)
+        pendingWorkItems.append(work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    }
+
+    private func cancelPendingSequence() {
+        for item in pendingWorkItems {
+            item.cancel()
+        }
+        pendingWorkItems.removeAll()
+    }
+
+    private func skipAnimationSequence() {
+        cancelPendingSequence()
+        stopChaseTimer()
+        HapticManager.shared.lightTap()
+        withAnimation(.easeOut(duration: 0.25)) {
+            isMarqueeChasing = false
+            isRisingUp = true
+            vignetteOpacity = 0.0
+            curtainBackdropOpacity = 0.0
+            curtainClosedOpacity = 0.0
+            curtainPartedOpacity = 0.0
+            isParting = true
+            curtainsCleared = true
+            isPromptVisible = true
+            areCharactersInteractive = true
+        }
+    }
+
     private func startAnimationSequence() {
+        cancelPendingSequence()
         stopChaseTimer()
         isLowered = false
         isRisingUp = false
@@ -666,28 +800,29 @@ public struct AnatomyExplorerView: View {
         isSystemSelectionSecondary = false
         selectedOrganId = nil
         selectedBoneId = nil
+        selectedMuscleId = nil
         
         // 1. Lower sign from rafters
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+        scheduleAfter(0.1) {
             withAnimation(.spring(response: 1.4, dampingFraction: 0.82)) {
                 isLowered = true
             }
         }
         
         // 2. Once centered (~1.4s), start clockwise sequential bulb flicker
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
+        scheduleAfter(1.4) {
             let bulbCount = bulbCoords.count
             let step = 0.038
             
             for i in 0..<bulbCount {
-                DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * step) {
+                scheduleAfter(Double(i) * step) {
                     flickeringBulbs.insert(i)
                     if i % 4 == 0 {
                         HapticManager.shared.lightTap()
                     }
                     
                     // Settle to lit after 0.32s
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.32) {
+                    scheduleAfter(0.32) {
                         flickeringBulbs.remove(i)
                         litBulbs.insert(i)
                     }
@@ -696,7 +831,7 @@ public struct AnatomyExplorerView: View {
             
             // 3. Once all bulbs go around the sign one time, begin alternating blinking!
             let totalCircuitTime = Double(bulbCount) * step + 0.05
-            DispatchQueue.main.asyncAfter(deadline: .now() + totalCircuitTime) {
+            scheduleAfter(totalCircuitTime) {
                 flickeringBulbs.removeAll()
                 litBulbs = Set(0..<bulbCount)
                 
@@ -706,7 +841,7 @@ public struct AnatomyExplorerView: View {
                 startChaseTimer()
                 
                 // 4. Alternating blinking runs briefly (~1.0s), then sign hoists up & curtains part slowly!
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                scheduleAfter(1.0) {
                     stopChaseTimer()
                     isMarqueeChasing = false
                         
@@ -721,7 +856,7 @@ public struct AnatomyExplorerView: View {
                         }
                         
                         // Reveal character selection prompt bar as curtains sweep open (~0.6s)
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                        scheduleAfter(0.6) {
                             withAnimation(.easeInOut(duration: 0.75)) {
                                 isPromptVisible = true
                                 areCharactersInteractive = true
@@ -745,7 +880,7 @@ public struct AnatomyExplorerView: View {
                         }
                         
                         // 6. Curtains cleared
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 3.25) {
+                        scheduleAfter(3.25) {
                             curtainsCleared = true
                         }
                     }
@@ -784,7 +919,13 @@ public struct AnatomyExplorerView: View {
     @ViewBuilder
     private var bottomPromptBar: some View {
         Button(action: {
-            if let boneId = selectedBoneId {
+            if let muscleId = selectedMuscleId {
+                let studio = studioDefinition(for: muscleId)
+                withAnimation(.spring(response: 0.38, dampingFraction: 0.8)) {
+                    activeStudioOrgan = studio
+                }
+                HapticManager.shared.lightTap()
+            } else if let boneId = selectedBoneId {
                 let studio = studioDefinition(for: boneId)
                 withAnimation(.spring(response: 0.38, dampingFraction: 0.8)) {
                     activeStudioOrgan = studio
@@ -846,12 +987,14 @@ public struct AnatomyExplorerView: View {
             .shadow(color: Color.black.opacity(0.32), radius: 10, y: -3)
         }
         .buttonStyle(PlainButtonStyle())
-        .allowsHitTesting(selectedBoneId != nil || selectedOrganId != nil || (selectedCharacter != nil && !isConfirmed))
+        .allowsHitTesting(selectedMuscleId != nil || selectedBoneId != nil || selectedOrganId != nil || (selectedCharacter != nil && !isConfirmed))
     }
 
     private var promptText: String {
         if let _ = activeStudioOrgan {
             return "Pick a tool and color, then draw with your finger!"
+        } else if let muscle = selectedMuscleName {
+            return "\(muscle) - Tap again to see and draw!"
         } else if let bone = selectedBoneName {
             return "\(bone) - Tap again to see and draw!"
         } else if let organ = selectedOrganName {
@@ -871,13 +1014,17 @@ public struct AnatomyExplorerView: View {
 
     private var selectedOrganName: String? {
         guard let id = selectedOrganId else { return nil }
-        let isOlder = (selectedCharacter == "older-boy" || selectedCharacter == "older-girl")
-        return (isOlder ? sideOrgans : frontalOrgans).first(where: { $0.id == id })?.name
+        return frontalOrgans.first(where: { $0.id == id })?.name
     }
 
     private var selectedBoneName: String? {
         guard let id = selectedBoneId else { return nil }
         return bones.first(where: { $0.id == id })?.name
+    }
+
+    private var selectedMuscleName: String? {
+        guard let gid = selectedMuscleId else { return nil }
+        return musclePieces(for: selectedCharacter ?? "younger-boy").first(where: { $0.groupId == gid })?.name
     }
 
     // MARK: - Character Selection & Spotlight Helpers
@@ -940,6 +1087,7 @@ public struct AnatomyExplorerView: View {
                 hasInteractedWithSkinTone = false
                 selectedOrganId = nil
                 selectedBoneId = nil
+                selectedMuscleId = nil
                 activeStudioOrgan = nil
                 selectedSystemId = nil
                 isSystemSelectionSecondary = false
@@ -955,6 +1103,7 @@ public struct AnatomyExplorerView: View {
                 hasInteractedWithSkinTone = false
                 selectedOrganId = nil
                 selectedBoneId = nil
+                selectedMuscleId = nil
                 activeStudioOrgan = nil
                 selectedSystemId = nil
                 isSystemSelectionSecondary = false
@@ -1040,24 +1189,20 @@ public struct AnatomyExplorerView: View {
                 let currentCenterY = dockY + magnifierOffset.height - (magHeight * 0.216)
                 let lensRadius = magWidth * 0.376
                 
-                let isOlder = (charId == "older-boy" || charId == "older-girl")
-                let organBoxW = isOlder ? (organH * (303.0 / 1042.0)) : (organH * (477.0 / 1583.0))
-                let organList = isOlder ? sideOrgans : frontalOrgans
+                let organBoxW = organH * (477.0 / 1583.0)
+                let organList = frontalOrgans
                 
                 ZStack {
                     ForEach(organList) { organ in
                         let isSel = (selectedOrganId == organ.id)
-                        let isYoungerBoyBrain = (charId == "younger-boy" && organ.id == "brain")
-                        let w = organBoxW * (isYoungerBoyBrain ? 0.7255 : organ.width)
-                        let h = organH * (isYoungerBoyBrain ? 0.2116 : organ.height)
-                        let leftPct: CGFloat = isYoungerBoyBrain ? 0.1393 : organ.left
-                        let topPct: CGFloat = isYoungerBoyBrain ? -0.0233 : organ.top
-                        let ox = -organBoxW / 2 + (organBoxW * leftPct) + w / 2
-                        let oy = -organH / 2 + (organH * topPct) + h / 2
+                        let f = adjustedOrganFactors(for: organ, charId: charId)
+                        let w = organBoxW * f.width
+                        let h = organH * f.height
+                        let ox = -organBoxW / 2 + (organBoxW * f.left) + w / 2
+                        let oy = -organH / 2 + (organH * f.top) + h / 2
                         
                         Image(organ.imageName)
                             .resizable()
-                            .aspectRatio(contentMode: .fit)
                             .frame(width: w, height: h)
                             .scaleEffect(isSel ? 1.07 : 1.0)
                             .shadow(color: isSel ? Color(hex: "ffd700") : Color.clear, radius: isSel ? 10 : 0)
@@ -1105,9 +1250,8 @@ public struct AnatomyExplorerView: View {
                         
                         Image(piece.imageName)
                             .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .rotationEffect(.degrees(piece.rotationAngle))
                             .frame(width: pw, height: ph)
+                            .rotationEffect(.degrees(piece.rotationAngle))
                             .opacity((hasSel && !isSel) ? 0.25 : 1.0)
                             .grayscale((hasSel && !isSel) ? 0.8 : 0.0)
                             .scaleEffect(isSel ? 1.06 : 1.0)
@@ -1135,8 +1279,53 @@ public struct AnatomyExplorerView: View {
                 .allowsHitTesting(isMagnifierOverCharacter)
             }
 
-            // Assembled Muscular / Nervous Layer (Revealed through magnifying glass lens when active)
-            if selectedSystemId == "muscular" || selectedSystemId == "nervous" {
+            // Assembled Interactive Functional Muscle Groups Layer (Revealed through magnifying glass lens when active)
+            if selectedSystemId == "muscular" {
+                let currentCenterX = dockX + magnifierOffset.width - (magWidth * 0.031)
+                let currentCenterY = dockY + magnifierOffset.height - (magHeight * 0.216)
+                let lensRadius = magWidth * 0.376
+                let charAspect = characterAspect(for: charId)
+                let charW = charHeight * charAspect
+                let groups = musclePieces(for: charId)
+
+                ZStack {
+                    ForEach(groups) { group in
+                        let isSel = (selectedMuscleId == group.groupId)
+                        let gw = charW * group.width
+                        let gh = charHeight * group.height
+                        let ox = -charW / 2.0 + (charW * group.left) + gw / 2.0
+                        let oy = -charHeight / 2.0 + (charHeight * group.top) + gh / 2.0
+
+                        Image(group.imageName)
+                            .resizable()
+                            .frame(width: gw, height: gh)
+                            .scaleEffect(isSel ? 1.05 : 1.0)
+                            .shadow(color: isSel ? Color(hex: "ffd700") : Color.clear, radius: isSel ? 10 : 0)
+                            .shadow(color: isSel ? Color(hex: "ffea00").opacity(0.85) : Color.clear, radius: isSel ? 18 : 0)
+                            .offset(x: ox, y: oy)
+                            .zIndex(isSel ? 35 : group.zIndex)
+                            .animation(.spring(response: 0.35, dampingFraction: 0.68), value: isSel)
+                            .onTapGesture {
+                                handleMuscleTap(group.groupId, muscleName: group.name)
+                            }
+                    }
+                }
+                .frame(width: charW, height: charHeight)
+                .position(x: charCenterX, y: charCenterY)
+                .frame(width: proxy.size.width, height: proxy.size.height)
+                .mask(
+                    Circle()
+                        .frame(width: lensRadius * 2, height: lensRadius * 2)
+                        .position(x: currentCenterX, y: currentCenterY)
+                )
+                .opacity(isMagnifierOverCharacter ? 1.0 : 0.0)
+                .animation(.easeInOut(duration: 0.15), value: isMagnifierOverCharacter)
+                .zIndex(15)
+                .allowsHitTesting(isMagnifierOverCharacter)
+            }
+
+            // Assembled Nervous Layer (Revealed through magnifying glass lens when active)
+            if selectedSystemId == "nervous" {
                 let charSuffix: String = {
                     switch charId {
                     case "younger-girl": return "YoungerGirl"
@@ -1145,14 +1334,13 @@ public struct AnatomyExplorerView: View {
                     default: return "YoungerBoy"
                     }
                 }()
-                let systemPrefix = selectedSystemId == "muscular" ? "AnatomyMuscular" : "AnatomyNervous"
                 let currentCenterX = dockX + magnifierOffset.width - (magWidth * 0.031)
                 let currentCenterY = dockY + magnifierOffset.height - (magHeight * 0.216)
                 let lensRadius = magWidth * 0.376
                 let charAspect = characterAspect(for: charId)
                 let charW = charHeight * charAspect
 
-                Image("\(systemPrefix)\(charSuffix)")
+                Image("AnatomyNervous\(charSuffix)")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: charW, height: charHeight)
@@ -1205,7 +1393,7 @@ public struct AnatomyExplorerView: View {
             .position(x: dockX, y: dockY)
             .offset(magnifierOffset)
             .gesture(
-                DragGesture(minimumDistance: 0)
+                DragGesture(minimumDistance: 0, coordinateSpace: .named("anatomyExplorationSpace"))
                     .onChanged { value in
                         if !isDraggingMagnifier {
                             isDraggingMagnifier = true
@@ -1254,13 +1442,15 @@ public struct AnatomyExplorerView: View {
                         
                         let dist = hypot(magnifierOffset.width, magnifierOffset.height)
                         let dragDist = hypot(value.translation.width, value.translation.height)
-                        if dragDist < 6 {
-                            // Tap on lens over character
+                        if dragDist < 9 {
+                            // Tap on lens over character using exact tap location
                             if isMagnifierOverCharacter {
                                 if isSystemSelectionSecondary {
-                                    hitTestOrganAtLens(charId: charId, proxy: proxy)
+                                    hitTestOrganAtPoint(value.location, charId: charId, proxy: proxy)
                                 } else if selectedSystemId == "skeletal" {
-                                    hitTestBoneAtLens(charId: charId, proxy: proxy)
+                                    hitTestBoneAtPoint(value.location, charId: charId, proxy: proxy)
+                                } else if selectedSystemId == "muscular" {
+                                    hitTestMuscleAtPoint(value.location, charId: charId, proxy: proxy)
                                 }
                             }
                         } else if dist < 60 {
@@ -1272,6 +1462,7 @@ public struct AnatomyExplorerView: View {
                                 isMagnifierOverCharacter = false
                                 selectedOrganId = nil
                                 selectedBoneId = nil
+                                selectedMuscleId = nil
                             }
                         }
                         HapticManager.shared.lightTap()
@@ -1289,7 +1480,7 @@ public struct AnatomyExplorerView: View {
 
             // Bottom Organ Tap Prompt Banner (Persists even after tap to voice)
             if let selectedId = selectedOrganId,
-               let organ = (charId == "older-boy" || charId == "older-girl" ? sideOrgans : frontalOrgans).first(where: { $0.id == selectedId }) {
+               let organ = frontalOrgans.first(where: { $0.id == selectedId }) {
                 Button(action: {
                     let studio = studioDefinition(for: organ.id)
                     withAnimation(.spring(response: 0.38, dampingFraction: 0.8)) {
@@ -1382,7 +1573,56 @@ public struct AnatomyExplorerView: View {
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .zIndex(40)
             }
+
+            // Bottom Muscle Group Tap Prompt Banner
+            if let selectedMId = selectedMuscleId,
+               let muscle = musclePieces(for: charId).first(where: { $0.groupId == selectedMId }) {
+                Button(action: {
+                    let studio = studioDefinition(for: muscle.groupId)
+                    withAnimation(.spring(response: 0.38, dampingFraction: 0.8)) {
+                        activeStudioOrgan = studio
+                    }
+                    HapticManager.shared.lightTap()
+                }) {
+                    HStack(spacing: 12) {
+                        Circle()
+                            .fill(Color(hex: "ffd700"))
+                            .frame(width: 10, height: 10)
+                            .shadow(color: Color(hex: "ffd700"), radius: 6)
+
+                        Text("\(muscle.name) - Tap again to see and draw!")
+                            .font(.system(size: 15, weight: .semibold, design: .rounded))
+                            .foregroundColor(.white)
+
+                        Image(systemName: "paintpalette.fill")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundColor(Color(hex: "ffd700"))
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 12)
+                    .background(
+                        Capsule()
+                            .fill(
+                                LinearGradient(
+                                    colors: [Color(hex: "1a0e34").opacity(0.92), Color(hex: "2a1450").opacity(0.98)],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                            )
+                            .overlay(
+                                Capsule()
+                                    .stroke(Color(hex: "ffd700").opacity(0.75), lineWidth: 1.5)
+                            )
+                            .shadow(color: Color(hex: "ffd700").opacity(0.35), radius: 16)
+                    )
+                }
+                .buttonStyle(PlainButtonStyle())
+                .position(x: proxy.size.width * 0.50, y: proxy.size.height * 0.94)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .zIndex(40)
+            }
         }
+        .coordinateSpace(name: "anatomyExplorationSpace")
     }
     
     private func handleOrganTap(_ organId: String, organName: String) {
@@ -1411,58 +1651,117 @@ public struct AnatomyExplorerView: View {
         speechSynthesizer.speak(utterance)
     }
 
-    private func hitTestOrganAtLens(charId: String, proxy: GeometryProxy) {
-        let isOlder = (charId == "older-boy" || charId == "older-girl")
-        let organList = isOlder ? sideOrgans : frontalOrgans
+    private static let organCharOverrides: [String: [String: (left: CGFloat, top: CGFloat, width: CGFloat, height: CGFloat)]] = [
+        "younger-boy": [
+            "brain": (0.1393, -0.0233, 0.7255, 0.2116)
+        ],
+        "younger-girl": [
+            "brain":      (0.1600, -0.0120, 0.6800, 0.2040),
+            "thyroid":    (0.3690,  0.2280, 0.2700, 0.0880),
+            "lungs":      (0.0250,  0.2950, 0.9500, 0.3050),
+            "heart":      (0.4550,  0.4050, 0.3600, 0.1480),
+            "liver":      (0.1100,  0.5350, 0.7800, 0.1600),
+            "stomach":    (0.3700,  0.6020, 0.5100, 0.1450),
+            "kidneys":    (0.1400,  0.6720, 0.7100, 0.1220),
+            "intestines": (0.0400,  0.6550, 0.9000, 0.2850),
+            "bladder":    (0.2850,  0.8450, 0.4300, 0.1500)
+        ],
+        "older-boy": [
+            "brain":      (0.2200, -0.0030, 0.5600, 0.2080),
+            "thyroid":    (0.3600,  0.2450, 0.2800, 0.0860),
+            "lungs":      (0.0200,  0.3180, 0.9600, 0.2900),
+            "heart":      (0.4600,  0.4220, 0.3450, 0.1350),
+            "liver":      (0.0900,  0.5400, 0.8200, 0.1650),
+            "stomach":    (0.3850,  0.6300, 0.4900, 0.1380),
+            "kidneys":    (0.1350,  0.7000, 0.7200, 0.1180),
+            "intestines": (0.0500,  0.7100, 0.8900, 0.2380),
+            "bladder":    (0.2850,  0.8220, 0.4300, 0.1420)
+        ],
+        "older-girl": [
+            "brain":      (0.2050, -0.0030, 0.5900, 0.2120),
+            "thyroid":    (0.3600,  0.2480, 0.2800, 0.0860),
+            "lungs":      (0.0250,  0.3200, 0.9500, 0.2880),
+            "heart":      (0.4600,  0.4240, 0.3400, 0.1340),
+            "liver":      (0.0950,  0.5420, 0.8100, 0.1650),
+            "stomach":    (0.3850,  0.6320, 0.4850, 0.1360),
+            "kidneys":    (0.1400,  0.7020, 0.7100, 0.1160),
+            "intestines": (0.0550,  0.7120, 0.8800, 0.2360),
+            "bladder":    (0.2900,  0.8250, 0.4200, 0.1400)
+        ]
+    ]
+
+    private func adjustedOrganFactors(for organ: AnatomicalOrganItem, charId: String) -> (left: CGFloat, top: CGFloat, width: CGFloat, height: CGFloat) {
+        if let ov = Self.organCharOverrides[charId]?[organ.id] {
+            return ov
+        }
+        return (organ.left, organ.top, organ.width, organ.height)
+    }
+
+    private func organRect(for organ: AnatomicalOrganItem, charId: String, organBoxX0: CGFloat, organBoxY0: CGFloat, organBoxW: CGFloat, organH: CGFloat) -> CGRect {
+        let f = adjustedOrganFactors(for: organ, charId: charId)
+        return CGRect(
+            x: organBoxX0 + (organBoxW * f.left),
+            y: organBoxY0 + (organH * f.top),
+            width: organBoxW * f.width,
+            height: organH * f.height
+        )
+    }
+
+    private func hitTestOrganAtPoint(_ point: CGPoint, charId: String, proxy: GeometryProxy) {
         let organCfg = organLayoutConfig(for: charId)
         let charHeight = proxy.size.height * 0.903
         let organH = charHeight * organCfg.scale
         let charTopY = (proxy.size.height * 0.495) - (charHeight / 2)
         let organBoxY0 = charTopY + (charHeight * organCfg.offsetY)
-        let organBoxW = isOlder ? (organH * (303.0 / 1042.0)) : (organH * (477.0 / 1583.0))
+        let organBoxW = organH * (477.0 / 1583.0)
         let organBoxX0 = (proxy.size.width * 0.50) + (proxy.size.width * organCfg.offsetX) - (organBoxW / 2)
-        
-        let dockX = proxy.size.width * 0.185
-        let dockY = proxy.size.height * 0.48
-        let magScale = min((proxy.size.width * 0.249) / 1066.0, (proxy.size.height * 0.542) / 1751.0)
-        let magWidth = 1066.0 * magScale
-        let magHeight = 1751.0 * magScale
-        let currentLensX = dockX + magnifierOffset.width - (magWidth * 0.031)
-        let currentLensY = dockY + magnifierOffset.height - (magHeight * 0.216)
-        
-        let sortedOrgans = organList.sorted { a, b in
-            let aPriority: Double = (a.id == "brain") ? 10.0 : ((a.id == "stomach") ? 5.5 : ((a.id == "kidneys") ? 5.2 : Double(a.zIndex)))
-            let bPriority: Double = (b.id == "brain") ? 10.0 : ((b.id == "stomach") ? 5.5 : ((b.id == "kidneys") ? 5.2 : Double(b.zIndex)))
-            return aPriority > bPriority
-        }
-        
+
+        let sortedOrgans = frontalOrgans.sorted { $0.zIndex > $1.zIndex }
+
+        // Pass 1: exact visible non-transparent pixel under tap
         for organ in sortedOrgans {
-            let isBrain = (organ.id == "brain")
-            let isStomach = (organ.id == "stomach")
-            let isKidneys = (organ.id == "kidneys")
-            let padX = isBrain ? (organBoxW * 0.20) : (isStomach ? (organBoxW * 0.12) : (isKidneys ? (organBoxW * 0.10) : (organBoxW * 0.04)))
-            let padTop = isBrain ? (organH * 0.10) : (isKidneys ? (organH * 0.03) : (organH * 0.02))
-            let padBottom = isBrain ? (organH * 0.05) : ((isStomach || isKidneys) ? (organH * 0.04) : (organH * 0.02))
+            let rect = organRect(for: organ, charId: charId, organBoxX0: organBoxX0, organBoxY0: organBoxY0, organBoxW: organBoxW, organH: organH)
+            if rect.width > 0 && rect.height > 0 {
+                let u = (point.x - rect.minX) / rect.width
+                let v = (point.y - rect.minY) / rect.height
+                if u >= 0 && u <= 1 && v >= 0 && v <= 1 &&
+                    AnatomyAlphaHitCache.shared.sampleAlpha(imageName: organ.imageName, u: u, v: v) > 25 {
+                    handleOrganTap(organ.id, organName: organ.name)
+                    return
+                }
+            }
+        }
 
-            let ox0 = organBoxX0 + (organBoxW * organ.left) - padX
-            let oy0 = organBoxY0 + (organH * organ.top) - padTop
-            let ow = (organBoxW * organ.width) + (padX * 2)
-            let oh = (organH * organ.height) + padTop + padBottom
-
-            if currentLensX >= ox0 && currentLensX <= (ox0 + ow) &&
-               currentLensY >= oy0 && currentLensY <= (oy0 + oh) {
-                handleOrganTap(organ.id, organName: organ.name)
-                return
+        // Pass 2: forgiving 22pt touch radius finding nearest visible opaque organ
+        let radii: [CGFloat] = [6, 12, 18, 22]
+        let angles = 12
+        for r in radii {
+            for a in 0..<angles {
+                let theta = (CGFloat(a) / CGFloat(angles)) * .pi * 2
+                let sx = point.x + cos(theta) * r
+                let sy = point.y + sin(theta) * r
+                for organ in sortedOrgans {
+                    let rect = organRect(for: organ, charId: charId, organBoxX0: organBoxX0, organBoxY0: organBoxY0, organBoxW: organBoxW, organH: organH)
+                    if rect.width > 0 && rect.height > 0 {
+                        let u = (sx - rect.minX) / rect.width
+                        let v = (sy - rect.minY) / rect.height
+                        if u >= 0 && u <= 1 && v >= 0 && v <= 1 &&
+                            AnatomyAlphaHitCache.shared.sampleAlpha(imageName: organ.imageName, u: u, v: v) > 25 {
+                            handleOrganTap(organ.id, organName: organ.name)
+                            return
+                        }
+                    }
+                }
             }
         }
     }
 
     private func characterAspect(for charId: String) -> CGFloat {
         switch charId {
-        case "older-boy": return 220.0 / 681.0
+        case "older-boy": return 200.0 / 681.0
         case "younger-boy": return 186.0 / 538.0
-        case "older-girl": return 193.0 / 681.0
-        case "younger-girl": return 177.0 / 544.0
+        case "older-girl": return 209.0 / 681.0
+        case "younger-girl": return 199.0 / 544.0
         default: return 186.0 / 538.0
         }
     }
@@ -1488,62 +1787,62 @@ public struct AnatomyExplorerView: View {
                 AnatomicalBonePiece(id: "fibula_tibia_r", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 71.5, y: 89.4, width: 12.9, height: 17.9, rotationAngle: 0.0, zIndex: 7, imageName: "AnatomyBoneYoungerBoyFibulaTibiaRight"),
                 AnatomicalBonePiece(id: "feet_r", parentBoneId: "feet", name: "Feet", x: 77.2, y: 98.3, width: 22.1, height: 2.7, rotationAngle: 0.0, zIndex: 8, imageName: "AnatomyBoneYoungerBoyFeetRight")
             ]
-        case "younger-girl":
+                                        case "younger-girl":
             return [
-                AnatomicalBonePiece(id: "spine", parentBoneId: "spine", name: "Spine", x: 50.0, y: 31.0, width: 9.0, height: 26.0, rotationAngle: 0.0, zIndex: 1, imageName: "AnatomyBoneSpine"),
-                AnatomicalBonePiece(id: "pelvis", parentBoneId: "pelvis", name: "Pelvis", x: 50.0, y: 49.0, width: 37.0, height: 11.5, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBonePelvis"),
-                AnatomicalBonePiece(id: "ribcage", parentBoneId: "ribcage", name: "Ribcage", x: 50.0, y: 31.0, width: 41.0, height: 15.0, rotationAngle: 0.0, zIndex: 3, imageName: "AnatomyBoneRibcage"),
-                AnatomicalBonePiece(id: "skull", parentBoneId: "skull", name: "Skull", x: 50.0, y: 12.0, width: 32.0, height: 16.0, rotationAngle: 0.0, zIndex: 10, imageName: "AnatomyBoneSkull"),
-                AnatomicalBonePiece(id: "humerus_l", parentBoneId: "humerus", name: "Humerus", x: 23.0, y: 33.0, width: 13.0, height: 14.0, rotationAngle: 15.0, zIndex: 4, imageName: "AnatomyBoneHumerusLeft"),
-                AnatomicalBonePiece(id: "radius_ulna_l", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 13.5, y: 43.5, width: 9.5, height: 11.5, rotationAngle: 12.0, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaLeft"),
-                AnatomicalBonePiece(id: "hands_l", parentBoneId: "hands", name: "Hands", x: 8.0, y: 55.0, width: 8.5, height: 8.0, rotationAngle: 12.0, zIndex: 6, imageName: "AnatomyBoneHandsLeft"),
-                AnatomicalBonePiece(id: "humerus_r", parentBoneId: "humerus", name: "Humerus", x: 76.0, y: 33.0, width: 12.5, height: 14.0, rotationAngle: -15.0, zIndex: 4, imageName: "AnatomyBoneHumerusRight"),
-                AnatomicalBonePiece(id: "radius_ulna_r", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 87.0, y: 43.0, width: 8.5, height: 11.0, rotationAngle: -17.0, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaRight"),
-                AnatomicalBonePiece(id: "hands_r", parentBoneId: "hands", name: "Hands", x: 92.0, y: 55.0, width: 9.0, height: 8.0, rotationAngle: -12.0, zIndex: 6, imageName: "AnatomyBoneHandsRight"),
-                AnatomicalBonePiece(id: "femur_l", parentBoneId: "femur", name: "Femur", x: 42.0, y: 62.0, width: 13.0, height: 18.0, rotationAngle: 3.0, zIndex: 2, imageName: "AnatomyBoneFemurLeft"),
-                AnatomicalBonePiece(id: "fibula_tibia_l", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 40.0, y: 81.0, width: 10.0, height: 16.0, rotationAngle: 2.0, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaLeft"),
-                AnatomicalBonePiece(id: "feet_l", parentBoneId: "feet", name: "Feet", x: 34.0, y: 95.5, width: 14.0, height: 4.5, rotationAngle: -4.0, zIndex: 8, imageName: "AnatomyBoneFeetLeft"),
-                AnatomicalBonePiece(id: "femur_r", parentBoneId: "femur", name: "Femur", x: 58.0, y: 62.0, width: 13.0, height: 18.0, rotationAngle: -3.0, zIndex: 2, imageName: "AnatomyBoneFemurRight"),
-                AnatomicalBonePiece(id: "fibula_tibia_r", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 63.5, y: 81.0, width: 10.0, height: 16.0, rotationAngle: -2.0, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaRight"),
-                AnatomicalBonePiece(id: "feet_r", parentBoneId: "feet", name: "Feet", x: 64.0, y: 95.5, width: 14.0, height: 4.5, rotationAngle: 4.0, zIndex: 8, imageName: "AnatomyBoneFeetRight")
+                AnatomicalBonePiece(id: "skull", parentBoneId: "skull", name: "Skull", x: 50.0, y: 12.6, width: 36.27, height: 16.8, rotationAngle: 0.0, zIndex: 10, imageName: "AnatomyBoneSkull"),
+                AnatomicalBonePiece(id: "spine", parentBoneId: "spine", name: "Spine", x: 50.0, y: 34.8, width: 12.72, height: 34.0, rotationAngle: 0.0, zIndex: 1, imageName: "AnatomyBoneSpineFull"),
+                AnatomicalBonePiece(id: "ribcage", parentBoneId: "ribcage", name: "Ribcage", x: 50.0, y: 32.5, width: 60.56, height: 18.0, rotationAngle: 0.0, zIndex: 3, imageName: "AnatomyBoneRibcageFrontal"),
+                AnatomicalBonePiece(id: "pelvis", parentBoneId: "pelvis", name: "Pelvis", x: 50.0, y: 53.6, width: 44.89, height: 11.8, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBonePelvis"),
+                AnatomicalBonePiece(id: "humerus_l", parentBoneId: "humerus", name: "Humerus", x: 17.9, y: 33.7, width: 15.93, height: 15.2, rotationAngle: 3.1, zIndex: 4, imageName: "AnatomyBoneHumerusLeft"),
+                AnatomicalBonePiece(id: "radius_ulna_l", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 10.5, y: 46.4, width: 16.61, height: 13.2, rotationAngle: 3.8, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaLeft"),
+                AnatomicalBonePiece(id: "hands_l", parentBoneId: "hands", name: "Hands", x: 6.3, y: 56.1, width: 8.98, height: 7.6, rotationAngle: -2.0, zIndex: 6, imageName: "AnatomyBoneHandsFrontalLeft"),
+                AnatomicalBonePiece(id: "humerus_r", parentBoneId: "humerus", name: "Humerus", x: 82.1, y: 33.7, width: 15.57, height: 15.2, rotationAngle: -3.1, zIndex: 4, imageName: "AnatomyBoneHumerusRight"),
+                AnatomicalBonePiece(id: "radius_ulna_r", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 89.5, y: 46.4, width: 16.67, height: 13.2, rotationAngle: -3.8, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaRight"),
+                AnatomicalBonePiece(id: "hands_r", parentBoneId: "hands", name: "Hands", x: 93.7, y: 56.1, width: 8.98, height: 7.6, rotationAngle: 2.0, zIndex: 6, imageName: "AnatomyBoneHandsFrontalRight"),
+                AnatomicalBonePiece(id: "femur_l", parentBoneId: "femur", name: "Femur", x: 39.4, y: 65.4, width: 16.45, height: 19.6, rotationAngle: 8.1, zIndex: 1, imageName: "AnatomyBoneFemurLeft"),
+                AnatomicalBonePiece(id: "fibula_tibia_l", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 38.1, y: 83.2, width: 14.9, height: 20.0, rotationAngle: -0.1, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaLeft"),
+                AnatomicalBonePiece(id: "feet_l", parentBoneId: "feet", name: "Feet", x: 35.0, y: 95.0, width: 14.37, height: 5.6, rotationAngle: 1.0, zIndex: 8, imageName: "AnatomyBoneFeetFrontalLeft"),
+                AnatomicalBonePiece(id: "femur_r", parentBoneId: "femur", name: "Femur", x: 60.6, y: 65.4, width: 16.45, height: 19.6, rotationAngle: -8.1, zIndex: 1, imageName: "AnatomyBoneFemurRight"),
+                AnatomicalBonePiece(id: "fibula_tibia_r", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 61.9, y: 83.2, width: 14.99, height: 20.0, rotationAngle: 0.1, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaRight"),
+                AnatomicalBonePiece(id: "feet_r", parentBoneId: "feet", name: "Feet", x: 65.0, y: 95.0, width: 14.37, height: 5.6, rotationAngle: -1.0, zIndex: 8, imageName: "AnatomyBoneFeetFrontalRight")
             ]
         case "older-boy":
             return [
-                AnatomicalBonePiece(id: "skull", parentBoneId: "skull", name: "Skull", x: 47.5, y:  9.0, width: 40.5, height: 15.0, rotationAngle: 0.0, zIndex: 10, imageName: "AnatomyBoneOlderBoySkull"),
-                AnatomicalBonePiece(id: "spine", parentBoneId: "spine", name: "Spine", x: 41.1, y: 36.1, width: 23.2, height: 45.5, rotationAngle: 0.0, zIndex: 1, imageName: "AnatomyBoneOlderBoySpine"),
-                AnatomicalBonePiece(id: "ribcage", parentBoneId: "ribcage", name: "Ribcage", x: 41.6, y: 32.7, width: 58.6, height: 22.9, rotationAngle: 0.0, zIndex: 3, imageName: "AnatomyBoneOlderBoyRibcage"),
-                AnatomicalBonePiece(id: "pelvis", parentBoneId: "pelvis", name: "Pelvis", x: 47.5, y: 52.6, width: 45.9, height: 17.0, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyPelvis"),
-                AnatomicalBonePiece(id: "humerus_l", parentBoneId: "humerus", name: "Humerus", x: 13.0, y: 30.9, width: 20.5, height: 16.3, rotationAngle: 0.0, zIndex: 4, imageName: "AnatomyBoneOlderBoyHumerusLeft"),
-                AnatomicalBonePiece(id: "radius_ulna_l", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 13.9, y: 45.4, width: 21.4, height: 12.3, rotationAngle: 0.0, zIndex: 5, imageName: "AnatomyBoneOlderBoyRadiusUlnaLeft"),
-                AnatomicalBonePiece(id: "hands_l", parentBoneId: "hands", name: "Hands", x: 21.1, y: 55.6, width:  6.8, height:  8.1, rotationAngle: 0.0, zIndex: 6, imageName: "AnatomyBoneOlderBoyHandsLeft"),
-                AnatomicalBonePiece(id: "humerus_r", parentBoneId: "humerus", name: "Humerus", x: 69.3, y: 35.2, width: 11.4, height: 11.6, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyHumerusRight"),
-                AnatomicalBonePiece(id: "radius_ulna_r", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 72.5, y: 46.5, width: 15.9, height: 11.2, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyRadiusUlnaRight"),
-                AnatomicalBonePiece(id: "hands_r", parentBoneId: "hands", name: "Hands", x: 77.5, y: 55.9, width: 14.1, height:  7.5, rotationAngle: 0.0, zIndex: 6, imageName: "AnatomyBoneOlderBoyHandsRight"),
-                AnatomicalBonePiece(id: "femur_l", parentBoneId: "femur", name: "Femur", x: 28.0, y: 65.9, width: 22.3, height: 15.7, rotationAngle: 0.0, zIndex: 4, imageName: "AnatomyBoneOlderBoyFemurLeft"),
-                AnatomicalBonePiece(id: "fibula_tibia_l", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 24.1, y: 83.6, width: 16.4, height: 19.8, rotationAngle: 0.0, zIndex: 7, imageName: "AnatomyBoneOlderBoyFibulaTibiaLeft"),
-                AnatomicalBonePiece(id: "feet_l", parentBoneId: "feet", name: "Feet", x: 29.3, y: 97.2, width: 28.6, height:  5.0, rotationAngle: 0.0, zIndex: 8, imageName: "AnatomyBoneOlderBoyFeetLeft"),
-                AnatomicalBonePiece(id: "femur_r", parentBoneId: "femur", name: "Femur", x: 58.2, y: 65.8, width: 25.5, height: 15.6, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyFemurRight"),
-                AnatomicalBonePiece(id: "fibula_tibia_r", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 62.5, y: 82.6, width: 12.3, height: 18.1, rotationAngle: 0.0, zIndex: 6, imageName: "AnatomyBoneOlderBoyFibulaTibiaRight"),
-                AnatomicalBonePiece(id: "feet_r", parentBoneId: "feet", name: "Feet", x: 70.0, y: 95.4, width: 44.5, height:  7.5, rotationAngle: 0.0, zIndex: 7, imageName: "AnatomyBoneOlderBoyFeetRight"),
+                AnatomicalBonePiece(id: "skull", parentBoneId: "skull", name: "Skull", x: 50.0, y: 9.2, width: 36.09, height: 13.7, rotationAngle: 0.0, zIndex: 10, imageName: "AnatomyBoneSkull"),
+                AnatomicalBonePiece(id: "spine", parentBoneId: "spine", name: "Spine", x: 50.0, y: 31.5, width: 15.03, height: 34.5, rotationAngle: 0.0, zIndex: 1, imageName: "AnatomyBoneSpineFull"),
+                AnatomicalBonePiece(id: "ribcage", parentBoneId: "ribcage", name: "Ribcage", x: 50.0, y: 29.8, width: 70.79, height: 17.8, rotationAngle: 0.0, zIndex: 3, imageName: "AnatomyBoneRibcageFrontal"),
+                AnatomicalBonePiece(id: "pelvis", parentBoneId: "pelvis", name: "Pelvis", x: 50.0, y: 49.6, width: 51.82, height: 11.4, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBonePelvis"),
+                AnatomicalBonePiece(id: "humerus_l", parentBoneId: "humerus", name: "Humerus", x: 15.9, y: 31.8, width: 19.09, height: 16.5, rotationAngle: 3.7, zIndex: 4, imageName: "AnatomyBoneHumerusLeft"),
+                AnatomicalBonePiece(id: "radius_ulna_l", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 9.1, y: 45.1, width: 18.09, height: 13.1, rotationAngle: -1.7, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaLeft"),
+                AnatomicalBonePiece(id: "hands_l", parentBoneId: "hands", name: "Hands", x: 7.7, y: 54.6, width: 10.07, height: 7.5, rotationAngle: -2.0, zIndex: 6, imageName: "AnatomyBoneHandsFrontalLeft"),
+                AnatomicalBonePiece(id: "humerus_r", parentBoneId: "humerus", name: "Humerus", x: 84.1, y: 31.8, width: 18.66, height: 16.5, rotationAngle: -3.7, zIndex: 4, imageName: "AnatomyBoneHumerusRight"),
+                AnatomicalBonePiece(id: "radius_ulna_r", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 90.9, y: 45.1, width: 18.15, height: 13.1, rotationAngle: 1.7, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaRight"),
+                AnatomicalBonePiece(id: "hands_r", parentBoneId: "hands", name: "Hands", x: 92.3, y: 54.6, width: 10.07, height: 7.5, rotationAngle: 2.0, zIndex: 6, imageName: "AnatomyBoneHandsFrontalRight"),
+                AnatomicalBonePiece(id: "femur_l", parentBoneId: "femur", name: "Femur", x: 36.1, y: 60.8, width: 19.58, height: 20.6, rotationAngle: 9.9, zIndex: 1, imageName: "AnatomyBoneFemurLeft"),
+                AnatomicalBonePiece(id: "fibula_tibia_l", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 30.9, y: 81.1, width: 18.55, height: 24.7, rotationAngle: 2.2, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaLeft"),
+                AnatomicalBonePiece(id: "feet_l", parentBoneId: "feet", name: "Feet", x: 26.6, y: 94.8, width: 16.41, height: 5.6, rotationAngle: 1.5, zIndex: 8, imageName: "AnatomyBoneFeetFrontalLeft"),
+                AnatomicalBonePiece(id: "femur_r", parentBoneId: "femur", name: "Femur", x: 63.9, y: 60.8, width: 19.58, height: 20.6, rotationAngle: -9.9, zIndex: 1, imageName: "AnatomyBoneFemurRight"),
+                AnatomicalBonePiece(id: "fibula_tibia_r", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 68.7, y: 81.1, width: 18.67, height: 24.7, rotationAngle: -2.2, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaRight"),
+                AnatomicalBonePiece(id: "feet_r", parentBoneId: "feet", name: "Feet", x: 73.4, y: 94.8, width: 16.41, height: 5.6, rotationAngle: -1.5, zIndex: 8, imageName: "AnatomyBoneFeetFrontalRight")
             ]
         case "older-girl":
             return [
-                AnatomicalBonePiece(id: "skull", parentBoneId: "skull", name: "Skull", x: 52.5, y:  9.2, width: 41.0, height: 14.8, rotationAngle: 0.0, zIndex: 10, imageName: "AnatomyBoneOlderBoySkull"),
-                AnatomicalBonePiece(id: "spine", parentBoneId: "spine", name: "Spine", x: 47.0, y: 36.5, width: 22.0, height: 45.0, rotationAngle: 0.0, zIndex: 1, imageName: "AnatomyBoneOlderBoySpine"),
-                AnatomicalBonePiece(id: "ribcage", parentBoneId: "ribcage", name: "Ribcage", x: 46.5, y: 33.0, width: 56.0, height: 22.5, rotationAngle: 0.0, zIndex: 3, imageName: "AnatomyBoneOlderBoyRibcage"),
-                AnatomicalBonePiece(id: "pelvis", parentBoneId: "pelvis", name: "Pelvis", x: 49.0, y: 52.8, width: 45.0, height: 16.5, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyPelvis"),
-                AnatomicalBonePiece(id: "humerus_l", parentBoneId: "humerus", name: "Humerus", x: 16.5, y: 31.2, width: 20.0, height: 16.0, rotationAngle: 0.0, zIndex: 4, imageName: "AnatomyBoneOlderBoyHumerusLeft"),
-                AnatomicalBonePiece(id: "radius_ulna_l", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 14.5, y: 45.5, width: 20.5, height: 12.2, rotationAngle: 0.0, zIndex: 5, imageName: "AnatomyBoneOlderBoyRadiusUlnaLeft"),
-                AnatomicalBonePiece(id: "hands_l", parentBoneId: "hands", name: "Hands", x: 20.5, y: 55.6, width:  9.5, height:  8.0, rotationAngle: 0.0, zIndex: 6, imageName: "AnatomyBoneOlderGirlHandsLeft"),
-                AnatomicalBonePiece(id: "humerus_r", parentBoneId: "humerus", name: "Humerus", x: 68.5, y: 35.5, width: 11.4, height: 11.6, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyHumerusRight"),
-                AnatomicalBonePiece(id: "radius_ulna_r", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 71.0, y: 46.8, width: 15.9, height: 11.2, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyRadiusUlnaRight"),
-                AnatomicalBonePiece(id: "hands_r", parentBoneId: "hands", name: "Hands", x: 75.5, y: 56.2, width: 14.1, height:  7.5, rotationAngle: 0.0, zIndex: 6, imageName: "AnatomyBoneOlderBoyHandsRight"),
-                AnatomicalBonePiece(id: "femur_l", parentBoneId: "femur", name: "Femur", x: 31.0, y: 66.2, width: 22.0, height: 15.7, rotationAngle: 0.0, zIndex: 4, imageName: "AnatomyBoneOlderBoyFemurLeft"),
-                AnatomicalBonePiece(id: "fibula_tibia_l", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 26.5, y: 83.8, width: 16.4, height: 19.8, rotationAngle: 0.0, zIndex: 7, imageName: "AnatomyBoneOlderBoyFibulaTibiaLeft"),
-                AnatomicalBonePiece(id: "feet_l", parentBoneId: "feet", name: "Feet", x: 30.5, y: 97.2, width: 28.0, height:  5.0, rotationAngle: 0.0, zIndex: 8, imageName: "AnatomyBoneOlderGirlFeetLeft"),
-                AnatomicalBonePiece(id: "femur_r", parentBoneId: "femur", name: "Femur", x: 61.5, y: 66.0, width: 25.0, height: 15.6, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBoneOlderBoyFemurRight"),
-                AnatomicalBonePiece(id: "fibula_tibia_r", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 66.0, y: 82.8, width: 12.3, height: 18.1, rotationAngle: 0.0, zIndex: 6, imageName: "AnatomyBoneOlderBoyFibulaTibiaRight"),
-                AnatomicalBonePiece(id: "feet_r", parentBoneId: "feet", name: "Feet", x: 73.5, y: 95.6, width: 38.0, height:  7.5, rotationAngle: 0.0, zIndex: 7, imageName: "AnatomyBoneOlderBoyFeetRight")
+                AnatomicalBonePiece(id: "skull", parentBoneId: "skull", name: "Skull", x: 50.0, y: 9.2, width: 36.3, height: 14.4, rotationAngle: 0.0, zIndex: 10, imageName: "AnatomyBoneSkull"),
+                AnatomicalBonePiece(id: "spine", parentBoneId: "spine", name: "Spine", x: 50.0, y: 31.6, width: 14.38, height: 34.5, rotationAngle: 0.0, zIndex: 1, imageName: "AnatomyBoneSpineFull"),
+                AnatomicalBonePiece(id: "ribcage", parentBoneId: "ribcage", name: "Ribcage", x: 50.0, y: 29.9, width: 68.5, height: 18.0, rotationAngle: 0.0, zIndex: 3, imageName: "AnatomyBoneRibcageFrontal"),
+                AnatomicalBonePiece(id: "pelvis", parentBoneId: "pelvis", name: "Pelvis", x: 50.0, y: 49.0, width: 50.45, height: 11.6, rotationAngle: 0.0, zIndex: 2, imageName: "AnatomyBonePelvis"),
+                AnatomicalBonePiece(id: "humerus_l", parentBoneId: "humerus", name: "Humerus", x: 16.8, y: 31.8, width: 18.16, height: 16.4, rotationAngle: 2.0, zIndex: 4, imageName: "AnatomyBoneHumerusLeft"),
+                AnatomicalBonePiece(id: "radius_ulna_l", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 10.3, y: 45.0, width: 17.05, height: 12.9, rotationAngle: 1.3, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaLeft"),
+                AnatomicalBonePiece(id: "hands_l", parentBoneId: "hands", name: "Hands", x: 6.9, y: 54.4, width: 9.51, height: 7.4, rotationAngle: -2.0, zIndex: 6, imageName: "AnatomyBoneHandsFrontalLeft"),
+                AnatomicalBonePiece(id: "humerus_r", parentBoneId: "humerus", name: "Humerus", x: 83.2, y: 31.8, width: 17.75, height: 16.4, rotationAngle: -2.0, zIndex: 4, imageName: "AnatomyBoneHumerusRight"),
+                AnatomicalBonePiece(id: "radius_ulna_r", parentBoneId: "radius_ulna", name: "Radius and Ulna", x: 89.7, y: 45.0, width: 17.11, height: 12.9, rotationAngle: -1.3, zIndex: 5, imageName: "AnatomyBoneRadiusUlnaRight"),
+                AnatomicalBonePiece(id: "hands_r", parentBoneId: "hands", name: "Hands", x: 93.1, y: 54.4, width: 9.51, height: 7.4, rotationAngle: 2.0, zIndex: 6, imageName: "AnatomyBoneHandsFrontalRight"),
+                AnatomicalBonePiece(id: "femur_l", parentBoneId: "femur", name: "Femur", x: 37.9, y: 60.4, width: 19.01, height: 20.9, rotationAngle: 6.6, zIndex: 1, imageName: "AnatomyBoneFemurLeft"),
+                AnatomicalBonePiece(id: "fibula_tibia_l", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 36.3, y: 80.9, width: 16.68, height: 24.7, rotationAngle: -0.1, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaLeft"),
+                AnatomicalBonePiece(id: "feet_l", parentBoneId: "feet", name: "Feet", x: 33.4, y: 94.8, width: 15.7, height: 5.6, rotationAngle: 1.5, zIndex: 8, imageName: "AnatomyBoneFeetFrontalLeft"),
+                AnatomicalBonePiece(id: "femur_r", parentBoneId: "femur", name: "Femur", x: 62.1, y: 60.4, width: 19.01, height: 20.9, rotationAngle: -6.6, zIndex: 1, imageName: "AnatomyBoneFemurRight"),
+                AnatomicalBonePiece(id: "fibula_tibia_r", parentBoneId: "fibula_tibia", name: "Tibia and Fibula", x: 63.7, y: 80.9, width: 16.79, height: 24.7, rotationAngle: 0.1, zIndex: 7, imageName: "AnatomyBoneFibulaTibiaRight"),
+                AnatomicalBonePiece(id: "feet_r", parentBoneId: "feet", name: "Feet", x: 66.6, y: 94.8, width: 15.7, height: 5.6, rotationAngle: -1.5, zIndex: 8, imageName: "AnatomyBoneFeetFrontalRight")
             ]
         default:
             return []
@@ -1575,7 +1874,23 @@ public struct AnatomyExplorerView: View {
         speechSynthesizer.speak(utterance)
     }
 
-    private func hitTestBoneAtLens(charId: String, proxy: GeometryProxy) {
+    private func boneLocalUV(piece: AnatomicalBonePiece, point: CGPoint, charLeft: CGFloat, charTop: CGFloat, charW: CGFloat, charHeight: CGFloat) -> (CGFloat, CGFloat) {
+        let cx = charLeft + charW * (piece.x / 100.0)
+        let cy = charTop + charHeight * (piece.y / 100.0)
+        let pw = charW * (piece.width / 100.0)
+        let ph = charHeight * (piece.height / 100.0)
+        guard pw > 0, ph > 0 else { return (-1, -1) }
+        let dx = point.x - cx
+        let dy = point.y - cy
+        let rad = -piece.rotationAngle * .pi / 180.0
+        let cosR = cos(rad)
+        let sinR = sin(rad)
+        let lx = dx * cosR - dy * sinR
+        let ly = dx * sinR + dy * cosR
+        return (lx / pw + 0.5, ly / ph + 0.5)
+    }
+
+    private func hitTestBoneAtPoint(_ point: CGPoint, charId: String, proxy: GeometryProxy) {
         let charHeight = proxy.size.height * 0.903
         let charCenterX = proxy.size.width * 0.50
         let charCenterY = proxy.size.height * 0.495
@@ -1585,35 +1900,182 @@ public struct AnatomyExplorerView: View {
         let charLeft = charCenterX - (charW / 2.0)
         let charTop = charCenterY - (charHeight / 2.0)
 
-        let dockX = proxy.size.width * 0.185
-        let dockY = proxy.size.height * 0.48
-        let magScale = min((proxy.size.width * 0.249) / 1066.0, (proxy.size.height * 0.542) / 1751.0)
-        let magWidth = 1066.0 * magScale
-        let magHeight = 1751.0 * magScale
-        let currentLensX = dockX + magnifierOffset.width - (magWidth * 0.031)
-        let currentLensY = dockY + magnifierOffset.height - (magHeight * 0.216)
-
         guard charW > 0, charHeight > 0 else { return }
-        let nx = (currentLensX - charLeft) / charW
-        let ny = (currentLensY - charTop) / charHeight
-
-        if currentLensX < (charLeft - 30) || currentLensX > (charLeft + charW + 30) ||
-           currentLensY < (charTop - 30) || currentLensY > (charTop + charHeight + 30) {
+        if point.x < (charLeft - 30) || point.x > (charLeft + charW + 30) ||
+           point.y < (charTop - 30) || point.y > (charTop + charHeight + 30) {
             return
         }
 
         let pieces = skeletonPieces(for: charId).sorted { $0.zIndex > $1.zIndex }
+
+        // Pass 1: exact visible non-transparent pixel under tap
         for piece in pieces {
-            let px = piece.x / 100.0
-            let py = piece.y / 100.0
-            let pw = piece.width / 100.0
-            let ph = piece.height / 100.0
-            let padX: CGFloat = 0.05
-            let padY: CGFloat = 0.04
-            if nx >= (px - pw/2 - padX) && nx <= (px + pw/2 + padX) &&
-               ny >= (py - ph/2 - padY) && ny <= (py + ph/2 + padY) {
+            let (u, v) = boneLocalUV(piece: piece, point: point, charLeft: charLeft, charTop: charTop, charW: charW, charHeight: charHeight)
+            if u >= 0 && u <= 1 && v >= 0 && v <= 1 &&
+                AnatomyAlphaHitCache.shared.sampleAlpha(imageName: piece.imageName, u: u, v: v) > 25 {
                 handleBoneTap(piece.parentBoneId, boneName: piece.name)
                 return
+            }
+        }
+
+        // Pass 2: forgiving 22pt touch radius finding nearest visible opaque bone
+        let radii: [CGFloat] = [6, 12, 18, 22]
+        let angles = 12
+        for r in radii {
+            for a in 0..<angles {
+                let theta = (CGFloat(a) / CGFloat(angles)) * .pi * 2
+                let samplePt = CGPoint(x: point.x + cos(theta) * r, y: point.y + sin(theta) * r)
+                for piece in pieces {
+                    let (u, v) = boneLocalUV(piece: piece, point: samplePt, charLeft: charLeft, charTop: charTop, charW: charW, charHeight: charHeight)
+                    if u >= 0 && u <= 1 && v >= 0 && v <= 1 &&
+                        AnatomyAlphaHitCache.shared.sampleAlpha(imageName: piece.imageName, u: u, v: v) > 25 {
+                        handleBoneTap(piece.parentBoneId, boneName: piece.name)
+                        return
+                    }
+                }
+            }
+        }
+    }
+
+    private func handleMuscleTap(_ muscleId: String, muscleName: String) {
+        if selectedMuscleId == muscleId {
+            let studio = studioDefinition(for: muscleId)
+            withAnimation(.spring(response: 0.38, dampingFraction: 0.8)) {
+                activeStudioOrgan = studio
+            }
+            HapticManager.shared.lightTap()
+        } else {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.72)) {
+                selectedMuscleId = muscleId
+            }
+            speakBone(muscleName)
+            HapticManager.shared.lightTap()
+        }
+    }
+
+    private func musclePieces(for charId: String) -> [AnatomicalMuscleGroupPiece] {
+        switch charId {
+        case "younger-girl":
+            return [
+                AnatomicalMuscleGroupPiece(id: "face_neck", groupId: "face_neck", name: "Facial and Neck Muscles", left: 0.2638, top: 0.0211, width: 0.4724, height: 0.2362, zIndex: 1.0, imageName: "AnatomyMuscularYoungerGirl_face_neck"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_left", groupId: "shoulders", name: "Shoulder Muscles", left: 0.1307, top: 0.2436, width: 0.201, height: 0.1158, zIndex: 2.0, imageName: "AnatomyMuscularYoungerGirl_shoulders_left"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_right", groupId: "shoulders", name: "Shoulder Muscles", left: 0.6683, top: 0.2436, width: 0.201, height: 0.1158, zIndex: 2.0, imageName: "AnatomyMuscularYoungerGirl_shoulders_right"),
+                AnatomicalMuscleGroupPiece(id: "chest", groupId: "chest", name: "Chest Muscles", left: 0.2538, top: 0.2325, width: 0.495, height: 0.1232, zIndex: 3.0, imageName: "AnatomyMuscularYoungerGirl_chest"),
+                AnatomicalMuscleGroupPiece(id: "abs", groupId: "abs", name: "Core and Abdominal Muscles", left: 0.2538, top: 0.3419, width: 0.4925, height: 0.2215, zIndex: 6.0, imageName: "AnatomyMuscularYoungerGirl_abs"),
+                AnatomicalMuscleGroupPiece(id: "arms_left", groupId: "arms", name: "Arm and Hand Muscles", left: 0.0251, top: 0.3336, width: 0.2563, height: 0.3272, zIndex: 4.0, imageName: "AnatomyMuscularYoungerGirl_arms_left"),
+                AnatomicalMuscleGroupPiece(id: "arms_right", groupId: "arms", name: "Arm and Hand Muscles", left: 0.7186, top: 0.3327, width: 0.2563, height: 0.329, zIndex: 4.0, imageName: "AnatomyMuscularYoungerGirl_arms_right"),
+                AnatomicalMuscleGroupPiece(id: "thighs_left", groupId: "thighs", name: "Upper Leg Muscles", left: 0.2337, top: 0.4945, width: 0.2663, height: 0.2353, zIndex: 5.0, imageName: "AnatomyMuscularYoungerGirl_thighs_left"),
+                AnatomicalMuscleGroupPiece(id: "thighs_right", groupId: "thighs", name: "Upper Leg Muscles", left: 0.5, top: 0.4945, width: 0.2663, height: 0.2353, zIndex: 5.0, imageName: "AnatomyMuscularYoungerGirl_thighs_right"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_left", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.2513, top: 0.7178, width: 0.2312, height: 0.273, zIndex: 7.0, imageName: "AnatomyMuscularYoungerGirl_calves_feet_left"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_right", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.5201, top: 0.7178, width: 0.2286, height: 0.273, zIndex: 7.0, imageName: "AnatomyMuscularYoungerGirl_calves_feet_right")
+            ]
+        case "older-boy":
+            return [
+                AnatomicalMuscleGroupPiece(id: "face_neck", groupId: "face_neck", name: "Facial and Neck Muscles", left: 0.29, top: 0.0191, width: 0.42, height: 0.2063, zIndex: 1.0, imageName: "AnatomyMuscularOlderBoy_face_neck"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_left", groupId: "shoulders", name: "Shoulder Muscles", left: 0.06, top: 0.1916, width: 0.2825, height: 0.1476, zIndex: 2.0, imageName: "AnatomyMuscularOlderBoy_shoulders_left"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_right", groupId: "shoulders", name: "Shoulder Muscles", left: 0.66, top: 0.1924, width: 0.28, height: 0.1468, zIndex: 2.0, imageName: "AnatomyMuscularOlderBoy_shoulders_right"),
+                AnatomicalMuscleGroupPiece(id: "chest", groupId: "chest", name: "Chest Muscles", left: 0.2225, top: 0.1997, width: 0.555, height: 0.1351, zIndex: 3.0, imageName: "AnatomyMuscularOlderBoy_chest"),
+                AnatomicalMuscleGroupPiece(id: "abs", groupId: "abs", name: "Core and Abdominal Muscles", left: 0.2175, top: 0.3194, width: 0.565, height: 0.2239, zIndex: 6.0, imageName: "AnatomyMuscularOlderBoy_abs"),
+                AnatomicalMuscleGroupPiece(id: "arms_left", groupId: "arms", name: "Arm and Hand Muscles", left: 0.0025, top: 0.3128, width: 0.255, height: 0.3231, zIndex: 4.0, imageName: "AnatomyMuscularOlderBoy_arms_left"),
+                AnatomicalMuscleGroupPiece(id: "arms_right", groupId: "arms", name: "Arm and Hand Muscles", left: 0.7425, top: 0.312, width: 0.255, height: 0.3238, zIndex: 4.0, imageName: "AnatomyMuscularOlderBoy_arms_right"),
+                AnatomicalMuscleGroupPiece(id: "thighs_left", groupId: "thighs", name: "Upper Leg Muscles", left: 0.1825, top: 0.4743, width: 0.3175, height: 0.2416, zIndex: 5.0, imageName: "AnatomyMuscularOlderBoy_thighs_left"),
+                AnatomicalMuscleGroupPiece(id: "thighs_right", groupId: "thighs", name: "Upper Leg Muscles", left: 0.5, top: 0.4743, width: 0.315, height: 0.2416, zIndex: 5.0, imageName: "AnatomyMuscularOlderBoy_thighs_right"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_left", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.145, top: 0.7048, width: 0.2975, height: 0.2856, zIndex: 7.0, imageName: "AnatomyMuscularOlderBoy_calves_feet_left"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_right", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.56, top: 0.7048, width: 0.295, height: 0.2856, zIndex: 7.0, imageName: "AnatomyMuscularOlderBoy_calves_feet_right")
+            ]
+        case "older-girl":
+            return [
+                AnatomicalMuscleGroupPiece(id: "face_neck", groupId: "face_neck", name: "Facial and Neck Muscles", left: 0.2703, top: 0.0176, width: 0.4617, height: 0.2093, zIndex: 1.0, imageName: "AnatomyMuscularOlderGirl_face_neck"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_left", groupId: "shoulders", name: "Shoulder Muscles", left: 0.1005, top: 0.1982, width: 0.2512, height: 0.141, zIndex: 2.0, imageName: "AnatomyMuscularOlderGirl_shoulders_left"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_right", groupId: "shoulders", name: "Shoulder Muscles", left: 0.6507, top: 0.1982, width: 0.2536, height: 0.141, zIndex: 2.0, imageName: "AnatomyMuscularOlderGirl_shoulders_right"),
+                AnatomicalMuscleGroupPiece(id: "chest", groupId: "chest", name: "Chest Muscles", left: 0.244, top: 0.2019, width: 0.5144, height: 0.1358, zIndex: 3.0, imageName: "AnatomyMuscularOlderGirl_chest"),
+                AnatomicalMuscleGroupPiece(id: "abs", groupId: "abs", name: "Core and Abdominal Muscles", left: 0.2201, top: 0.3238, width: 0.5622, height: 0.2173, zIndex: 6.0, imageName: "AnatomyMuscularOlderGirl_abs"),
+                AnatomicalMuscleGroupPiece(id: "arms_left", groupId: "arms", name: "Arm and Hand Muscles", left: 0.0096, top: 0.312, width: 0.2608, height: 0.3238, zIndex: 4.0, imageName: "AnatomyMuscularOlderGirl_arms_left"),
+                AnatomicalMuscleGroupPiece(id: "arms_right", groupId: "arms", name: "Arm and Hand Muscles", left: 0.7321, top: 0.3113, width: 0.2584, height: 0.3231, zIndex: 4.0, imageName: "AnatomyMuscularOlderGirl_arms_right"),
+                AnatomicalMuscleGroupPiece(id: "thighs_left", groupId: "thighs", name: "Upper Leg Muscles", left: 0.1866, top: 0.4714, width: 0.3134, height: 0.2416, zIndex: 5.0, imageName: "AnatomyMuscularOlderGirl_thighs_left"),
+                AnatomicalMuscleGroupPiece(id: "thighs_right", groupId: "thighs", name: "Upper Leg Muscles", left: 0.5, top: 0.4714, width: 0.3182, height: 0.2416, zIndex: 5.0, imageName: "AnatomyMuscularOlderGirl_thighs_right"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_left", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.2273, top: 0.7019, width: 0.244, height: 0.2893, zIndex: 7.0, imageName: "AnatomyMuscularOlderGirl_calves_feet_left"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_right", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.5311, top: 0.7019, width: 0.244, height: 0.2893, zIndex: 7.0, imageName: "AnatomyMuscularOlderGirl_calves_feet_right")
+            ]
+        default: // younger-boy
+            return [
+                AnatomicalMuscleGroupPiece(id: "face_neck", groupId: "face_neck", name: "Facial and Neck Muscles", left: 0.2608, top: 0.0195, width: 0.4624, height: 0.25, zIndex: 1.0, imageName: "AnatomyMuscularYoungerBoy_face_neck"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_left", groupId: "shoulders", name: "Shoulder Muscles", left: 0.1075, top: 0.2472, width: 0.2231, height: 0.1264, zIndex: 2.0, imageName: "AnatomyMuscularYoungerBoy_shoulders_left"),
+                AnatomicalMuscleGroupPiece(id: "shoulders_right", groupId: "shoulders", name: "Shoulder Muscles", left: 0.6828, top: 0.2546, width: 0.1882, height: 0.1171, zIndex: 2.0, imageName: "AnatomyMuscularYoungerBoy_shoulders_right"),
+                AnatomicalMuscleGroupPiece(id: "chest", groupId: "chest", name: "Chest Muscles", left: 0.2339, top: 0.2407, width: 0.5349, height: 0.1273, zIndex: 3.0, imageName: "AnatomyMuscularYoungerBoy_chest"),
+                AnatomicalMuscleGroupPiece(id: "abs", groupId: "abs", name: "Core and Abdominal Muscles", left: 0.2312, top: 0.3541, width: 0.5349, height: 0.2249, zIndex: 6.0, imageName: "AnatomyMuscularYoungerBoy_abs"),
+                AnatomicalMuscleGroupPiece(id: "arms_left", groupId: "arms", name: "Arm and Hand Muscles", left: 0.0349, top: 0.3476, width: 0.2043, height: 0.2955, zIndex: 4.0, imageName: "AnatomyMuscularYoungerBoy_arms_left"),
+                AnatomicalMuscleGroupPiece(id: "arms_right", groupId: "arms", name: "Arm and Hand Muscles", left: 0.7446, top: 0.3467, width: 0.207, height: 0.2955, zIndex: 4.0, imageName: "AnatomyMuscularYoungerBoy_arms_right"),
+                AnatomicalMuscleGroupPiece(id: "thighs_left", groupId: "thighs", name: "Upper Leg Muscles", left: 0.1935, top: 0.5149, width: 0.3065, height: 0.2212, zIndex: 5.0, imageName: "AnatomyMuscularYoungerBoy_thighs_left"),
+                AnatomicalMuscleGroupPiece(id: "thighs_right", groupId: "thighs", name: "Upper Leg Muscles", left: 0.5, top: 0.5149, width: 0.2957, height: 0.2212, zIndex: 5.0, imageName: "AnatomyMuscularYoungerBoy_thighs_right"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_left", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.1344, top: 0.7249, width: 0.3306, height: 0.2658, zIndex: 7.0, imageName: "AnatomyMuscularYoungerBoy_calves_feet_left"),
+                AnatomicalMuscleGroupPiece(id: "calves_feet_right", groupId: "calves_feet", name: "Lower Leg and Foot Muscles", left: 0.5484, top: 0.7249, width: 0.3306, height: 0.2658, zIndex: 7.0, imageName: "AnatomyMuscularYoungerBoy_calves_feet_right")
+            ]
+        }
+    }
+
+    private func hitTestMuscleAtPoint(_ point: CGPoint, charId: String, proxy: GeometryProxy) {
+        let charHeight = proxy.size.height * 0.903
+        let charCenterX = proxy.size.width * 0.50
+        let charCenterY = proxy.size.height * 0.495
+
+        let charAspect = characterAspect(for: charId)
+        let charW = charHeight * charAspect
+        let charLeft = charCenterX - (charW / 2.0)
+        let charTop = charCenterY - (charHeight / 2.0)
+
+        guard charW > 0, charHeight > 0 else { return }
+        if point.x < (charLeft - 30) || point.x > (charLeft + charW + 30) ||
+           point.y < (charTop - 30) || point.y > (charTop + charHeight + 30) {
+            return
+        }
+
+        let pieces = musclePieces(for: charId).sorted { $0.zIndex > $1.zIndex }
+
+        // Pass 1: exact visible non-transparent pixel under tap
+        for piece in pieces {
+            let rect = CGRect(
+                x: charLeft + charW * piece.left,
+                y: charTop + charHeight * piece.top,
+                width: charW * piece.width,
+                height: charHeight * piece.height
+            )
+            if rect.width > 0 && rect.height > 0 {
+                let u = (point.x - rect.minX) / rect.width
+                let v = (point.y - rect.minY) / rect.height
+                if u >= 0 && u <= 1 && v >= 0 && v <= 1 &&
+                    AnatomyAlphaHitCache.shared.sampleAlpha(imageName: piece.imageName, u: u, v: v) > 25 {
+                    handleMuscleTap(piece.groupId, muscleName: piece.name)
+                    return
+                }
+            }
+        }
+
+        // Pass 2: forgiving 22pt touch radius
+        let radii: [CGFloat] = [6, 12, 18, 22]
+        let angles = 12
+        for r in radii {
+            for a in 0..<angles {
+                let theta = (CGFloat(a) / CGFloat(angles)) * .pi * 2
+                let sx = point.x + cos(theta) * r
+                let sy = point.y + sin(theta) * r
+                for piece in pieces {
+                    let rect = CGRect(
+                        x: charLeft + charW * piece.left,
+                        y: charTop + charHeight * piece.top,
+                        width: charW * piece.width,
+                        height: charHeight * piece.height
+                    )
+                    if rect.width > 0 && rect.height > 0 {
+                        let u = (sx - rect.minX) / rect.width
+                        let v = (sy - rect.minY) / rect.height
+                        if u >= 0 && u <= 1 && v >= 0 && v <= 1 &&
+                            AnatomyAlphaHitCache.shared.sampleAlpha(imageName: piece.imageName, u: u, v: v) > 25 {
+                            handleMuscleTap(piece.groupId, muscleName: piece.name)
+                            return
+                        }
+                    }
+                }
             }
         }
     }
@@ -1727,6 +2189,9 @@ public struct AnatomyExplorerView: View {
                 }
                 if selectedSystemId != "skeletal" {
                     selectedBoneId = nil
+                }
+                if selectedSystemId != "muscular" {
+                    selectedMuscleId = nil
                 }
             }
             HapticManager.shared.lightTap()
@@ -1862,11 +2327,11 @@ public struct AnatomyExplorerView: View {
     private func organLayoutConfig(for charId: String) -> (scale: CGFloat, offsetX: CGFloat, offsetY: CGFloat) {
         switch charId {
         case "older-boy":
-            return (scale: 0.548, offsetX: -0.012, offsetY: 0.022)
+            return (scale: 0.550, offsetX: 0.0, offsetY: 0.024)
         case "older-girl":
-            return (scale: 0.548, offsetX: -0.006, offsetY: 0.022)
+            return (scale: 0.550, offsetX: 0.0, offsetY: 0.022)
         case "younger-girl":
-            return (scale: 0.60, offsetX: 0.0, offsetY: 0.04)
+            return (scale: 0.595, offsetX: 0.0, offsetY: 0.040)
         default: // younger-boy
             return (scale: 0.61, offsetX: 0.002, offsetY: 0.04)
         }
@@ -2026,6 +2491,62 @@ public struct AnatomyExplorerView: View {
                 isDual: false,
                 imageNames: ["AnatomyBoneFeet"],
                 labels: ["Feet"]
+            )
+        case "face_neck":
+            return OrganStudioItem(
+                id: "face_neck",
+                name: "Facial and Neck Muscles",
+                isDual: false,
+                imageNames: ["AnatomyMuscleFaceNeck"],
+                labels: ["Facial and Neck Muscles"]
+            )
+        case "shoulders":
+            return OrganStudioItem(
+                id: "shoulders",
+                name: "Shoulder Muscles",
+                isDual: false,
+                imageNames: ["AnatomyMuscleShoulders"],
+                labels: ["Shoulder Muscles"]
+            )
+        case "chest":
+            return OrganStudioItem(
+                id: "chest",
+                name: "Chest Muscles",
+                isDual: false,
+                imageNames: ["AnatomyMuscleChest"],
+                labels: ["Chest Muscles"]
+            )
+        case "abs":
+            return OrganStudioItem(
+                id: "abs",
+                name: "Core and Abdominal Muscles",
+                isDual: false,
+                imageNames: ["AnatomyMuscleAbs"],
+                labels: ["Core and Abdominal Muscles"]
+            )
+        case "arms":
+            return OrganStudioItem(
+                id: "arms",
+                name: "Arm and Hand Muscles",
+                isDual: false,
+                imageNames: ["AnatomyMuscleArms"],
+                labels: ["Arm and Hand Muscles"]
+            )
+        case "thighs":
+            return OrganStudioItem(
+                id: "thighs",
+                name: "Upper Leg Muscles",
+                isDual: false,
+                imageNames: ["AnatomyMuscleThighs"],
+                labels: ["Upper Leg Muscles"]
+            )
+        case "calves_feet":
+            return OrganStudioItem(
+                id: "calves_feet",
+                name: "Lower Leg and Foot Muscles",
+                isDual: false,
+                imageNames: ["AnatomyMuscleCalvesFeet"],
+                labels: ["Lower Leg and Foot Muscles"]
             )
         default:
             return OrganStudioItem(
